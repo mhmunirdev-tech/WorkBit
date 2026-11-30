@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: "A transparent marketplace for legitimate, provider-confirmed reward offers.",
   referrer: "no-referrer-when-downgrade",
   other: {
+    "Takeads-verification": "50113fcf-8daf-47da-b679-26536a6944f6",
     "mitgo-verification": "c4f3a11a-562c-4640-836a-9fdfcad8008a",
     "offerwall-verification": "ow-b83eb7451b057e11c305",
     coinzilla: "896b0c141c35883782f9a8f44ee465e4",
