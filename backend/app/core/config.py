@@ -40,6 +40,8 @@ class Settings(BaseSettings):
     admitad_client_id: str | None = None
     admitad_client_secret: str | None = None
     admitad_website_id: str | None = None
+    takeads_enabled: bool = False
+    takeads_public_key: str | None = None
     offerwall_me_enabled: bool = False
     offerwall_me_postback_enabled: bool = False
     offerwall_me_public_api_key: str | None = None

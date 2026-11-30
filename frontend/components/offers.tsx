@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Clock3, Gamepad2, Grid2X2, Search, Sparkles } from "lucide-react";
 import { AdmitadCatalog } from "./ads/providers/admitad/catalog";
+import { TakeadsCatalog } from "./ads/providers/takeads/catalog";
 import { AdsPlacements } from "./ads/ads-placements";
 import { MixedOfferCatalog } from "./ads/mixed-offer-catalog";
 import { api } from "../lib/api";
@@ -122,7 +123,7 @@ function OffersCatalog() {
         <p>More offers are coming soon. We are adding new offer partners and advertisers.</p>
       </section>
       <nav className="offers-tabs" aria-label="Offer sections">
-        <a className="is-active" href="#partner-shopping">Admitad partner deals</a>
+        <a className="is-active" href="#partner-shopping">Partner deals</a>
         <a href="#earn-offers">Earn with offers</a>
         <a href="#sponsored-ads">Sponsored ads</a>
       </nav>
@@ -132,6 +133,7 @@ function OffersCatalog() {
           <h2 id="partner-shopping-title">Stores & deals</h2>
           <p className="muted">Browse external partner stores. These purchases are not WorkBit earning tasks.</p>
         </header>
+        <TakeadsCatalog />
         <AdmitadCatalog />
       </section>
       <section className="offers-category-section" id="earn-offers" aria-labelledby="earn-offers-title">

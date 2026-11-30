@@ -41,6 +41,8 @@ from app.integrations.offer_providers.theoremreach import (
 from app.services.admitad_catalog import admitad_catalog_service
 from app.models import Offer, RewardDecision, User, Wallet
 from app.schemas.admitad import AdmitadCampaignsRead
+from app.schemas.takeads import TakeadsMerchantsRead
+from app.services.takeads_catalog import takeads_catalog_service
 from app.schemas.offerwall_gg import OfferwallGGOffersRead
 from app.schemas.offerwall_me import OfferwallMeOffersRead
 from app.schemas.moonetix import MoonetixOffersRead
@@ -105,6 +107,38 @@ async def admitad_campaign_link(
         raise HTTPException(404, "Admitad is not enabled.")
     link_url = await admitad_catalog_service.campaign_link(
         campaign_id,
+        _offerwall_user_country(request, user),
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return {"link_url": link_url}
+
+
+@router.get("/providers/takeads/catalog", response_model=TakeadsMerchantsRead)
+async def takeads_catalog(
+    request: Request,
+    response: Response,
+    user: User = Depends(current_user),
+) -> TakeadsMerchantsRead:
+    if not settings.takeads_enabled:
+        raise HTTPException(404, "Takeads is not enabled.")
+    result = await takeads_catalog_service.list_merchants(
+        _offerwall_user_country(request, user)
+    )
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@router.get("/providers/takeads/merchants/{merchant_id}/link")
+async def takeads_merchant_link(
+    request: Request,
+    merchant_id: int,
+    response: Response,
+    user: User = Depends(current_user),
+) -> dict[str, str]:
+    if not settings.takeads_enabled:
+        raise HTTPException(404, "Takeads is not enabled.")
+    link_url = await takeads_catalog_service.merchant_link(
+        merchant_id,
         _offerwall_user_country(request, user),
     )
     response.headers["Cache-Control"] = "no-store"

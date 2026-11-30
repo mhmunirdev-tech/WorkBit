@@ -83,3 +83,18 @@ The backend obtains OAuth bearer tokens using the client-credentials flow and ke
 Admitad program terms, allowed traffic types, country eligibility, and commission approval remain controlled by Admitad and each advertiser. Do not promise users cashback or rewards, or turn affiliate commissions into wallet credits, unless both Admitad and the advertiser explicitly approve that incentive model and a separately verified conversion flow is implemented.
 
 Official references: [Client authorization](https://developers.mitgo.com/hc/en-us/articles/34481345606546-Client-authorization), [API access settings](https://developers.mitgo.com/hc/en-us/articles/34481337268626-Help-on-access-settings), [Affiliate programs](https://developers.mitgo.com/hc/en-us/articles/34481349447058-Affiliate-programs), and [Deeplink generator](https://developers.mitgo.com/hc/en-us/articles/34481332881938-Deeplink-generator).
+
+## Takeads partner stores
+
+Takeads uses its server-to-server Take API, not the JavaScript integration shown in its dashboard. Enable the server-to-server option in Takeads and copy the platform's Public Key. Configure the backend environment:
+
+```env
+TAKEADS_ENABLED=true
+TAKEADS_PUBLIC_KEY=
+```
+
+The backend sends the key as `Authorization: Bearer ...`, loads active merchants that allow deeplinks, and requests tracked links from Takeads when a signed-in user visits a store. The key is never sent to the browser. The catalog displays up to 500 merchants returned by the API in a single request; merchant country availability is filtered using the visitor's country. If the key is regenerated in Takeads, update the backend environment and redeploy.
+
+Takeads partner purchases do not earn WorkBit rewards or cashback. Takeads controls merchant availability, country eligibility, tracking, and commissions; WorkBit does not credit affiliate revenue to user wallets.
+
+Official references: [Authorization](https://developers.mitgo.com/hc/en-us/articles/34481257475474-Authorization), [Get list of merchants](https://developers.mitgo.com/hc/en-us/articles/34481234598802-Get-list-of-merchants), and [Get affiliate link](https://developers.mitgo.com/hc/en-us/articles/34481252465170-Get-affiliate-link).
