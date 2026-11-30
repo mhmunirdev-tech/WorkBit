@@ -112,6 +112,49 @@ def test_takeads_catalog_filters_merchants_and_keeps_key_server_side(client, mon
     assert request["headers"]["Authorization"] == f"Bearer {PUBLIC_KEY}"
 
 
+def test_takeads_catalog_accepts_nullable_optional_merchant_fields(client, monkeypatch):
+    configure_takeads(monkeypatch)
+    login(client)
+    mock_takeads(
+        monkeypatch,
+        [
+            {
+                **MERCHANT,
+                "imageUri": None,
+                "description": None,
+                "currencyCode": None,
+                "countryCodes": None,
+            }
+        ],
+    )
+
+    response = client.get(
+        "/api/v1/offers/providers/takeads/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["merchants"][0]["description"] == ""
+    assert response.json()["merchants"][0]["currency"] == ""
+    assert response.json()["merchants"][0]["image_url"] is None
+
+
+def test_takeads_catalog_surfaces_safe_upstream_parse_error(client, monkeypatch):
+    configure_takeads(monkeypatch)
+    login(client)
+    mock_takeads(monkeypatch, None)
+
+    response = client.get(
+        "/api/v1/offers/providers/takeads/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 502
+    assert response.json()["error"]["message"] == (
+        "Takeads returned an invalid merchant catalogue."
+    )
+
+
 def test_takeads_link_is_resolved_for_eligible_store(client, monkeypatch):
     configure_takeads(monkeypatch)
     login(client)

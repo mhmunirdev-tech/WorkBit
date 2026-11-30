@@ -156,29 +156,35 @@ class TakeadsCatalogService:
     def _is_eligible(merchant: TakeadsMerchant, country: str) -> bool:
         if (
             merchant.merchant_id is None
+            or not merchant.name
+            or not merchant.name.strip()
             or not merchant.is_active
             or not merchant.deeplink_allowed
             or TakeadsCatalogService._merchant_url(merchant.default_domain) is None
         ):
             return False
-        countries = {item.strip().upper() for item in merchant.country_codes or []}
+        countries = {
+            item.strip().upper()
+            for item in merchant.country_codes or []
+            if item and item.strip()
+        }
         return not countries or "ALL" in countries or country in countries
 
     @staticmethod
     def _merchant_read(merchant: TakeadsMerchant) -> TakeadsMerchantRead:
-        if merchant.merchant_id is None:
-            raise HTTPException(502, "Takeads returned a merchant without an ID.")
+        if merchant.merchant_id is None or not merchant.name:
+            raise HTTPException(502, "Takeads returned a merchant without required details.")
         return TakeadsMerchantRead(
             id=merchant.merchant_id,
-            name=merchant.name,
-            description=merchant.description[:1000],
+            name=merchant.name[:200],
+            description=(merchant.description or "")[:1000],
             image_url=TakeadsCatalogService._https_url(merchant.image_uri),
-            currency=merchant.currency_code[:16],
+            currency=(merchant.currency_code or "")[:16],
         )
 
     @staticmethod
-    def _merchant_url(domain: str) -> str | None:
-        value = domain.strip()
+    def _merchant_url(domain: str | None) -> str | None:
+        value = (domain or "").strip()
         if not value:
             return None
         candidate = value if "://" in value else f"https://{value}"

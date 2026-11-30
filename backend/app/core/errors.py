@@ -18,8 +18,13 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException) 
         503: ("SERVICE_UNAVAILABLE", "The service is temporarily unavailable."),
         410: ("ENDPOINT_RETIRED", "This endpoint is no longer available."),
     }
-    if exc.status_code == 502 and request.url.path == "/api/v1/offers/providers/offerwall-me/catalog":
-        default = "Offerwall.me could not provide valid offers."
+    upstream_catalog_paths = {
+        "/api/v1/offers/providers/offerwall-me/catalog": "Offerwall.me could not provide valid offers.",
+        "/api/v1/offers/providers/admitad/catalog": "Admitad could not provide valid partner stores.",
+        "/api/v1/offers/providers/takeads/catalog": "Takeads could not provide valid partner stores.",
+    }
+    if exc.status_code == 502 and request.url.path in upstream_catalog_paths:
+        default = upstream_catalog_paths[request.url.path]
         message = exc.detail if isinstance(exc.detail, str) else default
         return error("UPSTREAM_ERROR", message, exc.status_code)
 

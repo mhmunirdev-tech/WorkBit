@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -5,26 +7,22 @@ class TakeadsMerchant(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     merchant_id: int | None = Field(default=None, alias="merchantId", gt=0)
-    name: str = Field(min_length=1, max_length=200)
+    name: str | None = Field(default=None, max_length=200)
     image_uri: str | None = Field(default=None, alias="imageUri")
-    default_domain: str = Field(alias="defaultDomain", min_length=1, max_length=253)
-    description: str = Field(default="", max_length=5000)
-    currency_code: str = Field(default="", alias="currencyCode", max_length=16)
+    default_domain: str | None = Field(
+        default=None, alias="defaultDomain", max_length=253
+    )
+    description: str | None = Field(default="", max_length=5000)
+    currency_code: str | None = Field(default="", alias="currencyCode", max_length=16)
     country_codes: list[str] | None = Field(default_factory=list, alias="countryCodes")
-    is_active: bool = Field(default=False, alias="isActive")
-    deeplink_allowed: bool = Field(default=False, alias="deeplinkAllowed")
-
-
-class TakeadsMerchantMeta(BaseModel):
-    model_config = ConfigDict(extra="ignore")
-
-    next: int | None = None
+    is_active: bool | None = Field(default=False, alias="isActive")
+    deeplink_allowed: bool | None = Field(default=False, alias="deeplinkAllowed")
 
 
 class TakeadsMerchantList(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
-    meta: TakeadsMerchantMeta = Field(default_factory=TakeadsMerchantMeta)
+    meta: dict[str, Any] | None = None
     data: list[TakeadsMerchant] = Field(default_factory=list)
 
 

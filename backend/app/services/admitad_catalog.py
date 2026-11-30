@@ -170,16 +170,16 @@ class AdmitadCatalogService:
         country: str | None = None,
     ) -> bool:
         if (
-            campaign.status.lower() != "active"
-            or campaign.connection_status.lower() != "active"
+            (campaign.status or "").lower() != "active"
+            or (campaign.connection_status or "").lower() != "active"
             or not campaign.allow_deeplink
             or not AdmitadCatalogService._valid_landing_url(campaign.site_url)
         ):
             return False
         action_countries = {
             item.strip().upper()
-            for item in campaign.action_countries
-            if item.strip()
+            for item in campaign.action_countries or []
+            if item and item.strip()
         }
         return (
             country is None
@@ -199,10 +199,10 @@ class AdmitadCatalogService:
         return AdmitadCampaignRead(
             id=campaign.id,
             name=campaign.name,
-            description=campaign.description[:1000],
+            description=(campaign.description or "")[:1000],
             image_url=image_url,
-            currency=campaign.currency[:16],
-            actions=campaign.actions[:8],
+            currency=(campaign.currency or "")[:16],
+            actions=campaign.actions[:8] if campaign.actions else [],
         )
 
     @staticmethod

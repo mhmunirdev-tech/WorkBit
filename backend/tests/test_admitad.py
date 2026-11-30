@@ -134,6 +134,29 @@ def test_admitad_catalog_returns_only_approved_country_eligible_programs(
     assert catalog_request["headers"]["Authorization"] == "Bearer temporary-token"
 
 
+def test_admitad_catalog_accepts_nullable_optional_campaign_fields(client, monkeypatch):
+    configure_admitad(monkeypatch)
+    login(client)
+    nullable_campaign = {
+        **campaign(),
+        "description": None,
+        "currency": None,
+        "actions": None,
+        "action_countries": None,
+    }
+    mock_admitad(monkeypatch, [nullable_campaign])
+
+    response = client.get(
+        "/api/v1/offers/providers/admitad/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["campaigns"][0]["description"] == ""
+    assert response.json()["campaigns"][0]["currency"] == ""
+    assert response.json()["campaigns"][0]["actions"] == []
+
+
 def test_admitad_link_is_generated_only_for_eligible_campaign(client, monkeypatch):
     configure_admitad(monkeypatch)
     login(client)

@@ -22,15 +22,15 @@ class AdmitadCampaign(BaseModel):
 
     id: int = Field(gt=0)
     name: str = Field(min_length=1, max_length=200)
-    status: str = ""
-    connection_status: str = ""
+    status: str | None = ""
+    connection_status: str | None = ""
     allow_deeplink: bool = False
     site_url: str | None = None
-    description: str = ""
+    description: str | None = ""
     image: str | None = None
-    currency: str = ""
-    actions: list[AdmitadAction] = Field(default_factory=list)
-    action_countries: list[str] = Field(default_factory=list)
+    currency: str | None = ""
+    actions: list[AdmitadAction] | None = Field(default_factory=list)
+    action_countries: list[str] | None = Field(default_factory=list)
     allow_actions_all_countries: bool = False
 
 
