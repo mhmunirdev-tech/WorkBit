@@ -17,6 +17,7 @@ type TakeadsMerchant = {
   description: string;
   image_url: string | null;
   currency: string;
+  link_url: string | null;
 };
 
 type TakeadsCatalogResponse = {
@@ -63,14 +64,15 @@ export function TakeadsCatalog() {
     );
   }, [merchants, search]);
 
-  async function visitMerchant(merchantId: number) {
-    setOpeningId(merchantId);
+  async function visitMerchant(merchant: TakeadsMerchant) {
+    setOpeningId(merchant.id);
     setError("");
     try {
-      const result = await api<{ link_url: string }>(
-        `/offers/providers/takeads/merchants/${merchantId}/link`,
-      );
-      const link = new URL(result.link_url);
+      const linkUrl = merchant.link_url
+        ?? (await api<{ link_url: string }>(
+          `/offers/providers/takeads/merchants/${merchant.id}/link`,
+        )).link_url;
+      const link = new URL(linkUrl);
       if (link.protocol !== "https:" || link.hostname !== "tatrck.com") {
         throw new Error("Takeads returned an invalid partner link.");
       }
@@ -153,7 +155,7 @@ export function TakeadsCatalog() {
                   <Button
                     className="offerwall-gg-start"
                     disabled={openingId !== null}
-                    onClick={() => void visitMerchant(merchant.id)}
+                    onClick={() => void visitMerchant(merchant)}
                     size="sm"
                     type="button"
                   >

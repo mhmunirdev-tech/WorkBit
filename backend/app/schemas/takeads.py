@@ -9,6 +9,7 @@ class TakeadsMerchant(BaseModel):
     merchant_id: int | None = Field(default=None, alias="merchantId", gt=0)
     name: str | None = Field(default=None, max_length=200)
     image_uri: str | None = Field(default=None, alias="imageUri")
+    tracking_link: str | None = Field(default=None, alias="trackingLink")
     default_domain: str | None = Field(
         default=None, alias="defaultDomain", max_length=253
     )
@@ -46,6 +47,7 @@ class TakeadsMerchantRead(BaseModel):
     description: str
     image_url: str | None
     currency: str
+    link_url: str | None
 
 
 class TakeadsMerchantsRead(BaseModel):

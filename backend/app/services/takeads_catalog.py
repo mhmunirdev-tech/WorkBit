@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from typing import Any
 
 import httpx
@@ -217,6 +217,7 @@ class TakeadsCatalogService:
             description=(merchant.description or "")[:1000],
             image_url=TakeadsCatalogService._https_url(merchant.image_uri),
             currency=(merchant.currency_code or "")[:16],
+            link_url=TakeadsCatalogService._tracking_link(merchant.tracking_link),
         )
 
     @staticmethod
@@ -274,6 +275,21 @@ class TakeadsCatalogService:
             )
         except ValueError:
             return False
+
+    @staticmethod
+    def _tracking_link(value: str | None) -> str | None:
+        if not value or not TakeadsCatalogService._valid_tracking_link(value):
+            return None
+        parsed = urlsplit(value)
+        query = [
+            (key, item)
+            for key, item in parse_qsl(parsed.query, keep_blank_values=True)
+            if key != "s"
+        ]
+        query.append(("s", SUB_ID))
+        return urlunsplit(
+            (parsed.scheme, parsed.netloc, parsed.path, urlencode(query), parsed.fragment)
+        )
 
     @staticmethod
     def _log_upstream_status(operation: str, error: httpx.HTTPStatusError) -> None:

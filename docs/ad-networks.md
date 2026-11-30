@@ -93,7 +93,7 @@ TAKEADS_ENABLED=true
 TAKEADS_PUBLIC_KEY=
 ```
 
-The backend sends the key as `Authorization: Bearer ...`, loads active merchants that allow deeplinks, and requests tracked links from Takeads when a signed-in user visits a store. The key is never sent to the browser. The catalog requests up to 100 merchants per API call to keep page loads responsive; merchant country availability is filtered using the visitor's country. If the key is regenerated in Takeads, update the backend environment and redeploy.
+The backend sends the key as `Authorization: Bearer ...` and loads active merchants that allow deeplinks. It uses Takeads' validated merchant tracking link when available and resolves a link on demand otherwise. The key is never sent to the browser. The catalog requests up to 100 merchants per API call to keep page loads responsive; merchant country availability is filtered using the visitor's country. If the key is regenerated in Takeads, update the backend environment and redeploy.
 
 Takeads partner purchases do not earn WorkBit rewards or cashback. Takeads controls merchant availability, country eligibility, tracking, and commissions; WorkBit does not credit affiliate revenue to user wallets.
 

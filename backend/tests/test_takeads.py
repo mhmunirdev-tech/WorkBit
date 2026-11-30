@@ -10,6 +10,7 @@ MERCHANT = {
     "merchantId": 123,
     "name": "Partner store",
     "imageUri": "https://cdn.example/store.png",
+    "trackingLink": "https://tatrck.com/h/merchant123",
     "defaultDomain": "store.example",
     "description": "Offers from this store.",
     "currencyCode": "USD",
@@ -105,6 +106,9 @@ def test_takeads_catalog_filters_merchants_and_keeps_key_server_side(client, mon
     assert response.headers["cache-control"] == "no-store"
     assert [item["id"] for item in response.json()["merchants"]] == [123]
     assert response.json()["merchants"][0]["image_url"] == "https://cdn.example/store.png"
+    assert response.json()["merchants"][0]["link_url"] == (
+        "https://tatrck.com/h/merchant123?s=workbit-offers"
+    )
     assert PUBLIC_KEY not in response.text
 
     request = MockTakeadsClient.requests[0]
@@ -245,6 +249,23 @@ def test_takeads_link_rejects_ineligible_store_and_unsafe_tracker(client, monkey
         headers={"x-vercel-ip-country": "BD"},
     )
     assert unsafe_link.status_code == 502
+
+
+def test_takeads_catalog_does_not_expose_untrusted_tracking_link(client, monkeypatch):
+    configure_takeads(monkeypatch)
+    login(client)
+    mock_takeads(
+        monkeypatch,
+        [{**MERCHANT, "trackingLink": "https://evil.example/track"}],
+    )
+
+    response = client.get(
+        "/api/v1/offers/providers/takeads/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["merchants"][0]["link_url"] is None
 
 
 def test_takeads_requires_platform_public_key(client, monkeypatch):
