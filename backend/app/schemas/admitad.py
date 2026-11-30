@@ -10,11 +10,11 @@ class AdmitadTokenResponse(BaseModel):
 
 
 class AdmitadAction(BaseModel):
-    model_config = ConfigDict(extra="ignore")
+    model_config = ConfigDict(extra="ignore", coerce_numbers_to_str=True)
 
-    name: str = ""
-    type: str = ""
-    payment_size: str = ""
+    name: str | None = ""
+    type: str | None = ""
+    payment_size: str | None = ""
 
 
 class AdmitadCampaign(BaseModel):
@@ -24,14 +24,14 @@ class AdmitadCampaign(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     status: str | None = ""
     connection_status: str | None = ""
-    allow_deeplink: bool = False
+    allow_deeplink: bool | None = False
     site_url: str | None = None
     description: str | None = ""
     image: str | None = None
     currency: str | None = ""
     actions: list[AdmitadAction] | None = Field(default_factory=list)
     action_countries: list[str] | None = Field(default_factory=list)
-    allow_actions_all_countries: bool = False
+    allow_actions_all_countries: bool | None = False
 
 
 class AdmitadMeta(BaseModel):
@@ -44,7 +44,7 @@ class AdmitadCampaignList(BaseModel):
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 
     results: list[AdmitadCampaign] = Field(default_factory=list)
-    meta: AdmitadMeta = Field(default_factory=AdmitadMeta, alias="_meta")
+    meta: AdmitadMeta | None = Field(default_factory=AdmitadMeta, alias="_meta")
 
 
 class AdmitadDeeplink(BaseModel):

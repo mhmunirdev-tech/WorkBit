@@ -15,6 +15,7 @@ from app.integrations.offer_providers.admitad import (
     admitad_credentials,
 )
 from app.schemas.admitad import (
+    AdmitadAction,
     AdmitadCampaign,
     AdmitadCampaignList,
     AdmitadCampaignRead,
@@ -234,7 +235,14 @@ class AdmitadCatalogService:
             description=(campaign.description or "")[:1000],
             image_url=image_url,
             currency=(campaign.currency or "")[:16],
-            actions=campaign.actions[:8] if campaign.actions else [],
+            actions=[
+                AdmitadAction(
+                    name=action.name or "",
+                    type=action.type or "",
+                    payment_size=action.payment_size or "",
+                )
+                for action in campaign.actions[:8]
+            ] if campaign.actions else [],
         )
 
     @staticmethod

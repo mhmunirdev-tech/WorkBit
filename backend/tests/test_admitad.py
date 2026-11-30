@@ -157,6 +157,28 @@ def test_admitad_catalog_accepts_nullable_optional_campaign_fields(client, monke
     assert response.json()["campaigns"][0]["actions"] == []
 
 
+def test_admitad_catalog_normalizes_nullable_and_numeric_action_fields(client, monkeypatch):
+    configure_admitad(monkeypatch)
+    login(client)
+    nullable_campaign = {
+        **campaign(),
+        "actions": [
+            {"name": None, "type": None, "payment_size": 5},
+        ],
+    }
+    mock_admitad(monkeypatch, [nullable_campaign])
+
+    response = client.get(
+        "/api/v1/offers/providers/admitad/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["campaigns"][0]["actions"] == [
+        {"name": "", "type": "", "payment_size": "5"}
+    ]
+
+
 def test_admitad_catalog_keeps_valid_records_when_another_record_is_malformed(
     client, monkeypatch
 ):
