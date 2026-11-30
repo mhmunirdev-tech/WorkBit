@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 from urllib.parse import urlsplit
 
@@ -25,6 +26,7 @@ from app.schemas.admitad import (
 logger = logging.getLogger(__name__)
 API_SCOPE = "advcampaigns_for_website deeplink_generator"
 CAMPAIGN_LIMIT = 100
+UPSTREAM_DEADLINE_SECONDS = 12.0
 
 
 class AdmitadCatalogService:
@@ -35,21 +37,24 @@ class AdmitadCatalogService:
             raise HTTPException(503, "A valid country is required for Admitad partner deals.")
 
         try:
-            async with httpx.AsyncClient(timeout=12.0, follow_redirects=False) as client:
-                token = await self._access_token(client, client_id, client_secret)
-                response = await client.get(
-                    f"{ADMITAD_API_ORIGIN}/advcampaigns/website/{website_id}/",
-                    params={
-                        "limit": CAMPAIGN_LIMIT,
-                        "offset": 0,
-                        "connection_status": "active",
-                        "has_tool": "deeplink",
-                    },
-                    headers={"Authorization": f"Bearer {token}"},
-                )
-                response.raise_for_status()
-                payload = AdmitadCampaignList.model_validate(response.json())
-        except httpx.TimeoutException as error:
+            async with asyncio.timeout(UPSTREAM_DEADLINE_SECONDS):
+                async with httpx.AsyncClient(
+                    timeout=12.0, follow_redirects=False
+                ) as client:
+                    token = await self._access_token(client, client_id, client_secret)
+                    response = await client.get(
+                        f"{ADMITAD_API_ORIGIN}/advcampaigns/website/{website_id}/",
+                        params={
+                            "limit": CAMPAIGN_LIMIT,
+                            "offset": 0,
+                            "connection_status": "active",
+                            "has_tool": "deeplink",
+                        },
+                        headers={"Authorization": f"Bearer {token}"},
+                    )
+                    response.raise_for_status()
+                    payload = self._campaign_list(response.json())
+        except (TimeoutError, httpx.TimeoutException) as error:
             raise HTTPException(503, "Admitad deals are taking too long to load.") from error
         except httpx.HTTPStatusError as error:
             self._log_upstream_status("campaign catalogue", error)
@@ -78,45 +83,48 @@ class AdmitadCatalogService:
             raise HTTPException(503, "A valid country is required for Admitad partner deals.")
 
         try:
-            async with httpx.AsyncClient(timeout=12.0, follow_redirects=False) as client:
-                token = await self._access_token(client, client_id, client_secret)
-                campaign_response = await client.get(
-                    f"{ADMITAD_API_ORIGIN}/advcampaigns/website/{website_id}/",
-                    params={
-                        "limit": CAMPAIGN_LIMIT,
-                        "offset": 0,
-                        "connection_status": "active",
-                        "has_tool": "deeplink",
-                    },
-                    headers={"Authorization": f"Bearer {token}"},
-                )
-                campaign_response.raise_for_status()
-                payload = AdmitadCampaignList.model_validate(campaign_response.json())
-                campaign = next(
-                    (
-                        item
-                        for item in payload.results
-                        if item.id == campaign_id
-                        and self._is_eligible(item, country)
-                    ),
-                    None,
-                )
-                if campaign is None or not self._valid_landing_url(campaign.site_url):
-                    raise HTTPException(404, "Admitad campaign is unavailable.")
+            async with asyncio.timeout(UPSTREAM_DEADLINE_SECONDS):
+                async with httpx.AsyncClient(
+                    timeout=12.0, follow_redirects=False
+                ) as client:
+                    token = await self._access_token(client, client_id, client_secret)
+                    campaign_response = await client.get(
+                        f"{ADMITAD_API_ORIGIN}/advcampaigns/website/{website_id}/",
+                        params={
+                            "limit": CAMPAIGN_LIMIT,
+                            "offset": 0,
+                            "connection_status": "active",
+                            "has_tool": "deeplink",
+                        },
+                        headers={"Authorization": f"Bearer {token}"},
+                    )
+                    campaign_response.raise_for_status()
+                    payload = self._campaign_list(campaign_response.json())
+                    campaign = next(
+                        (
+                            item
+                            for item in payload.results
+                            if item.id == campaign_id
+                            and self._is_eligible(item, country)
+                        ),
+                        None,
+                    )
+                    if campaign is None or not self._valid_landing_url(campaign.site_url):
+                        raise HTTPException(404, "Admitad campaign is unavailable.")
 
-                link_response = await client.get(
-                    f"{ADMITAD_API_ORIGIN}/deeplink/{website_id}/advcampaign/{campaign.id}/",
-                    params={"subid": "workbit-offers", "ulp": campaign.site_url},
-                    headers={"Authorization": f"Bearer {token}"},
-                )
-                link_response.raise_for_status()
-                links = [
-                    AdmitadDeeplink.model_validate(item)
-                    for item in link_response.json()
-                ]
+                    link_response = await client.get(
+                        f"{ADMITAD_API_ORIGIN}/deeplink/{website_id}/advcampaign/{campaign.id}/",
+                        params={"subid": "workbit-offers", "ulp": campaign.site_url},
+                        headers={"Authorization": f"Bearer {token}"},
+                    )
+                    link_response.raise_for_status()
+                    links = [
+                        AdmitadDeeplink.model_validate(item)
+                        for item in link_response.json()
+                    ]
         except HTTPException:
             raise
-        except httpx.TimeoutException as error:
+        except (TimeoutError, httpx.TimeoutException) as error:
             raise HTTPException(503, "Admitad is taking too long to create a partner link.") from error
         except httpx.HTTPStatusError as error:
             self._log_upstream_status("deeplink request", error)
@@ -163,6 +171,30 @@ class AdmitadCatalogService:
             return admitad_credentials()
         except AdmitadConfigurationError as error:
             raise HTTPException(503, str(error)) from error
+
+    @staticmethod
+    def _campaign_list(value: object) -> AdmitadCampaignList:
+        if not isinstance(value, dict) or not isinstance(value.get("results"), list):
+            raise ValueError("Admitad campaign response must contain a results list.")
+        payload = AdmitadCampaignList.model_validate(
+            {"_meta": value.get("_meta"), "results": []}
+        )
+        campaigns: list[AdmitadCampaign] = []
+        invalid_indexes: list[int] = []
+        for index, item in enumerate(value["results"]):
+            try:
+                campaigns.append(AdmitadCampaign.model_validate(item))
+            except ValidationError:
+                invalid_indexes.append(index)
+        if invalid_indexes:
+            logger.warning(
+                "Admitad skipped %s invalid campaign record(s) at indexes %s.",
+                len(invalid_indexes),
+                invalid_indexes[:20],
+            )
+        if value["results"] and not campaigns:
+            raise ValueError("Admitad returned no valid campaign records.")
+        return payload.model_copy(update={"results": campaigns})
 
     @staticmethod
     def _is_eligible(

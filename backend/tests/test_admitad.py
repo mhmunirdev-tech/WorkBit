@@ -157,6 +157,22 @@ def test_admitad_catalog_accepts_nullable_optional_campaign_fields(client, monke
     assert response.json()["campaigns"][0]["actions"] == []
 
 
+def test_admitad_catalog_keeps_valid_records_when_another_record_is_malformed(
+    client, monkeypatch
+):
+    configure_admitad(monkeypatch)
+    login(client)
+    mock_admitad(monkeypatch, [{"id": "invalid"}, campaign()])
+
+    response = client.get(
+        "/api/v1/offers/providers/admitad/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()["campaigns"]] == [42]
+
+
 def test_admitad_link_is_generated_only_for_eligible_campaign(client, monkeypatch):
     configure_admitad(monkeypatch)
     login(client)

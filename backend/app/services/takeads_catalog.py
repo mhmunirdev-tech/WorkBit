@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 import re
 from urllib.parse import urlsplit
+from typing import Any
 
 import httpx
 from fastapi import HTTPException
@@ -23,8 +25,9 @@ from app.schemas.takeads import (
 
 logger = logging.getLogger(__name__)
 COUNTRY_PATTERN = re.compile(r"^[A-Z]{2}$")
-MERCHANT_LIMIT = 500
+MERCHANT_LIMIT = 100
 SUB_ID = "workbit-offers"
+UPSTREAM_DEADLINE_SECONDS = 12.0
 
 
 class TakeadsCatalogService:
@@ -33,19 +36,22 @@ class TakeadsCatalogService:
         country = self._country(country)
 
         try:
-            async with httpx.AsyncClient(timeout=12.0, follow_redirects=False) as client:
-                response = await client.get(
-                    f"{TAKEADS_API_BASE}/merchant",
-                    params={
-                        "limit": MERCHANT_LIMIT,
-                        "isActive": "true",
-                        "deeplinkAllowed": "true",
-                    },
-                    headers=self._headers(public_key),
-                )
-                response.raise_for_status()
-                payload = TakeadsMerchantList.model_validate(response.json())
-        except httpx.TimeoutException as error:
+            async with asyncio.timeout(UPSTREAM_DEADLINE_SECONDS):
+                async with httpx.AsyncClient(
+                    timeout=12.0, follow_redirects=False
+                ) as client:
+                    response = await client.get(
+                        f"{TAKEADS_API_BASE}/merchant",
+                        params={
+                            "limit": MERCHANT_LIMIT,
+                            "isActive": "true",
+                            "deeplinkAllowed": "true",
+                        },
+                        headers=self._headers(public_key),
+                    )
+                    response.raise_for_status()
+                    payload = self._merchant_list(response.json())
+        except (TimeoutError, httpx.TimeoutException) as error:
             raise HTTPException(503, "Takeads stores are taking too long to load.") from error
         except httpx.HTTPStatusError as error:
             self._log_upstream_status("merchant catalogue", error)
@@ -72,46 +78,53 @@ class TakeadsCatalogService:
             raise HTTPException(404, "Takeads store is unavailable.")
 
         try:
-            async with httpx.AsyncClient(timeout=12.0, follow_redirects=False) as client:
-                merchant_response = await client.get(
-                    f"{TAKEADS_API_BASE}/merchant",
-                    params={
-                        "limit": MERCHANT_LIMIT,
-                        "isActive": "true",
-                        "deeplinkAllowed": "true",
-                    },
-                    headers=self._headers(public_key),
-                )
-                merchant_response.raise_for_status()
-                merchant_payload = TakeadsMerchantList.model_validate(
-                    merchant_response.json()
-                )
-                merchant = next(
-                    (
-                        item
-                        for item in merchant_payload.data
-                        if item.merchant_id == merchant_id
-                        and self._is_eligible(item, country)
-                    ),
-                    None,
-                )
-                if merchant is None:
-                    raise HTTPException(404, "Takeads store is unavailable.")
+            async with asyncio.timeout(UPSTREAM_DEADLINE_SECONDS):
+                async with httpx.AsyncClient(
+                    timeout=12.0, follow_redirects=False
+                ) as client:
+                    merchant_response = await client.get(
+                        f"{TAKEADS_API_BASE}/merchant",
+                        params={
+                            "limit": MERCHANT_LIMIT,
+                            "isActive": "true",
+                            "deeplinkAllowed": "true",
+                        },
+                        headers=self._headers(public_key),
+                    )
+                    merchant_response.raise_for_status()
+                    merchant_payload = self._merchant_list(merchant_response.json())
+                    merchant = next(
+                        (
+                            item
+                            for item in merchant_payload.data
+                            if item.merchant_id == merchant_id
+                            and self._is_eligible(item, country)
+                        ),
+                        None,
+                    )
+                    if merchant is None:
+                        raise HTTPException(404, "Takeads store is unavailable.")
 
-                merchant_url = self._merchant_url(merchant.default_domain)
-                if merchant_url is None:
-                    raise HTTPException(502, "Takeads returned an invalid store domain.")
+                    merchant_url = self._merchant_url(merchant.default_domain)
+                    if merchant_url is None:
+                        raise HTTPException(502, "Takeads returned an invalid store domain.")
 
-                link_response = await client.put(
-                    f"{TAKEADS_API_BASE}/resolve",
-                    json={"iris": [merchant_url], "subId": SUB_ID, "withImages": True},
-                    headers=self._headers(public_key),
-                )
-                link_response.raise_for_status()
-                links = TakeadsAffiliateLinkList.model_validate(link_response.json())
+                    link_response = await client.put(
+                        f"{TAKEADS_API_BASE}/resolve",
+                        json={
+                            "iris": [merchant_url],
+                            "subId": SUB_ID,
+                            "withImages": True,
+                        },
+                        headers=self._headers(public_key),
+                    )
+                    link_response.raise_for_status()
+                    links = TakeadsAffiliateLinkList.model_validate(
+                        link_response.json()
+                    )
         except HTTPException:
             raise
-        except httpx.TimeoutException as error:
+        except (TimeoutError, httpx.TimeoutException) as error:
             raise HTTPException(503, "Takeads is taking too long to create a partner link.") from error
         except httpx.HTTPStatusError as error:
             self._log_upstream_status("affiliate link request", error)
@@ -136,6 +149,30 @@ class TakeadsCatalogService:
             return takeads_public_key()
         except TakeadsConfigurationError as error:
             raise HTTPException(503, str(error)) from error
+
+    @staticmethod
+    def _merchant_list(value: Any) -> TakeadsMerchantList:
+        if not isinstance(value, dict) or not isinstance(value.get("data"), list):
+            raise ValueError("Takeads merchant response must contain a data list.")
+        payload = TakeadsMerchantList.model_validate(
+            {"meta": value.get("meta"), "data": []}
+        )
+        merchants: list[TakeadsMerchant] = []
+        invalid_indexes: list[int] = []
+        for index, item in enumerate(value["data"]):
+            try:
+                merchants.append(TakeadsMerchant.model_validate(item))
+            except ValidationError:
+                invalid_indexes.append(index)
+        if invalid_indexes:
+            logger.warning(
+                "Takeads skipped %s invalid merchant record(s) at indexes %s.",
+                len(invalid_indexes),
+                invalid_indexes[:20],
+            )
+        if value["data"] and not merchants:
+            raise ValueError("Takeads returned no valid merchant records.")
+        return payload.model_copy(update={"data": merchants})
 
     @staticmethod
     def _headers(public_key: str) -> dict[str, str]:

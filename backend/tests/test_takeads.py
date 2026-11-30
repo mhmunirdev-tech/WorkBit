@@ -1,7 +1,9 @@
+import asyncio
 import httpx
 
 from app.core.config import settings
 from app.integrations.offer_providers.takeads import TAKEADS_API_BASE
+import app.services.takeads_catalog as takeads_catalog_module
 
 PUBLIC_KEY = "test-takeads-public-key"
 MERCHANT = {
@@ -34,6 +36,7 @@ class MockTakeadsClient:
     merchants = []
     links = []
     requests = []
+    delay_seconds = 0.0
 
     def __init__(self, **_kwargs):
         pass
@@ -49,6 +52,7 @@ class MockTakeadsClient:
         self.requests.append(
             {"method": "GET", "url": url, "params": params, "headers": headers}
         )
+        await asyncio.sleep(type(self).delay_seconds)
         return httpx.Response(
             200,
             json={"meta": {"next": None}, "data": self.merchants},
@@ -75,6 +79,7 @@ def mock_takeads(monkeypatch, merchants, links=None):
             "imageUrl": "https://cdn.example/store.png",
         }
     ]
+    MockTakeadsClient.delay_seconds = 0.0
     monkeypatch.setattr(httpx, "AsyncClient", MockTakeadsClient)
 
 
@@ -105,11 +110,29 @@ def test_takeads_catalog_filters_merchants_and_keeps_key_server_side(client, mon
     request = MockTakeadsClient.requests[0]
     assert request["url"] == f"{TAKEADS_API_BASE}/merchant"
     assert request["params"] == {
-        "limit": 500,
+        "limit": 100,
         "isActive": "true",
         "deeplinkAllowed": "true",
     }
     assert request["headers"]["Authorization"] == f"Bearer {PUBLIC_KEY}"
+
+
+def test_takeads_catalog_deadline_returns_service_error(client, monkeypatch):
+    configure_takeads(monkeypatch)
+    monkeypatch.setattr(takeads_catalog_module, "UPSTREAM_DEADLINE_SECONDS", 0.001)
+    login(client)
+    mock_takeads(monkeypatch, [MERCHANT])
+    MockTakeadsClient.delay_seconds = 0.02
+
+    response = client.get(
+        "/api/v1/offers/providers/takeads/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 503
+    assert response.json()["error"]["message"] == (
+        "Takeads stores are taking too long to load."
+    )
 
 
 def test_takeads_catalog_accepts_nullable_optional_merchant_fields(client, monkeypatch):
@@ -137,6 +160,22 @@ def test_takeads_catalog_accepts_nullable_optional_merchant_fields(client, monke
     assert response.json()["merchants"][0]["description"] == ""
     assert response.json()["merchants"][0]["currency"] == ""
     assert response.json()["merchants"][0]["image_url"] is None
+
+
+def test_takeads_catalog_keeps_valid_records_when_another_record_is_malformed(
+    client, monkeypatch
+):
+    configure_takeads(monkeypatch)
+    login(client)
+    mock_takeads(monkeypatch, [{"merchantId": "invalid"}, MERCHANT])
+
+    response = client.get(
+        "/api/v1/offers/providers/takeads/catalog",
+        headers={"x-vercel-ip-country": "BD"},
+    )
+
+    assert response.status_code == 200
+    assert [item["id"] for item in response.json()["merchants"]] == [123]
 
 
 def test_takeads_catalog_surfaces_safe_upstream_parse_error(client, monkeypatch):
