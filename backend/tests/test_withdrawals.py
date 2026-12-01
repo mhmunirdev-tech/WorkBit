@@ -2,13 +2,10 @@ import base64
 from decimal import Decimal
 
 from fastapi.testclient import TestClient
-from sqlalchemy import select
 
 from app.core.config import settings
-from app.database.session import SessionLocal
-from app.models import User
 from app.services.rate_limit import _hits
-from conftest import configure_payout_rate, security_codes
+from conftest import activate_package, configure_payout_rate, security_codes
 
 
 def login(client, email="workbit-user@example.com"):
@@ -21,16 +18,22 @@ def login(client, email="workbit-user@example.com"):
 
 def fund_wallet(client, transaction_id="withdrawal-test"):
     _hits.clear()
+    activate_package(client, f"TESTWITHDRAWAL{transaction_id}"[:120])
     configure_payout_rate(client)
-    db = SessionLocal()
-    try:
-        user = db.scalar(select(User).where(User.email == "workbit-user@example.com"))
-        assert user is not None and user.wallet is not None
-        user.wallet.available_balance = Decimal("7.00")
-        user.wallet.lifetime_earned = Decimal("7.00")
-        db.commit()
-    finally:
-        db.close()
+    click = client.post("/api/v1/offers/mock-game/click")
+    assert click.status_code == 202
+    response = client.post(
+        "/api/v1/postbacks/mock",
+        json={
+            "transaction_id": transaction_id,
+            "click_id": click.json()["click_id"],
+            "offer_id": "mock-game",
+            "payout": "10.00",
+            "currency": "USD",
+            "status": "APPROVED",
+        },
+    )
+    assert response.status_code == 202
 
 
 def add_payout_account(client, method, destination, account_id=None):
@@ -261,6 +264,7 @@ def test_withdrawal_uses_saved_number_and_admin_can_review_it(client, monkeypatc
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"s" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     fund_wallet(client, "withdrawal-saved-payout-account")
     saved = add_payout_account(client, "NAGAD", "01812345678")
     assert saved.status_code == 200
@@ -284,6 +288,7 @@ def test_withdrawal_otp_is_bound_to_amount_and_does_not_reserve_balance_early(cl
             "withdrawal_encryption_key",
             base64.urlsafe_b64encode(b"e" * 32).decode("ascii"),
         )
+        monkeypatch.setattr(settings, "enable_mock_rewards", True)
         fund_wallet(client, "withdrawal-otp-binding")
         saved = add_payout_account(client, "BKASH", "01712345678")
         assert saved.status_code == 200
@@ -344,6 +349,7 @@ def test_withdrawal_reserves_funds_and_admin_approval_marks_paid(client, monkeyp
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"w" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     fund_wallet(client, "withdrawal-complete-test")
 
     before = client.get("/api/v1/wallet").json()
@@ -398,6 +404,7 @@ def test_admin_approval_marks_withdrawal_paid_without_separate_completion_step(c
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"p" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     fund_wallet(client, "withdrawal-missing-payment-reference")
     created = request_withdrawal(client, "5.00")
     assert created.status_code == 201
@@ -420,6 +427,7 @@ def test_rejected_withdrawal_releases_balance_and_enforces_minimum(client, monke
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"r" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     fund_wallet(client, "withdrawal-reject-test")
     invalid = request_withdrawal(client, "4.99")
     assert invalid.status_code == 400
@@ -455,6 +463,7 @@ def test_payout_exchange_rate_is_admin_configurable_and_snapshotted(client, monk
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"r" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     fund_wallet(client, "withdrawal-rate-snapshot")
 
     summary = client.get("/api/v1/dashboard").json()
@@ -500,6 +509,7 @@ def test_withdrawal_minimum_is_enforced_by_backend(client, monkeypatch):
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"m" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     fund_wallet(client, "withdrawal-minimum-check")
     response = request_withdrawal(client, "4.99")
     assert response.status_code == 400
@@ -511,6 +521,7 @@ def test_admin_manages_withdrawal_minimum_in_database(client, monkeypatch):
         "withdrawal_encryption_key",
         base64.urlsafe_b64encode(b"n" * 32).decode("ascii"),
     )
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
     assert login(client, "workbit-admin@example.com").status_code == 200
 
     updated = client.put(

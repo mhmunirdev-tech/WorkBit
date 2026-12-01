@@ -16,6 +16,7 @@ def test_public_stats_are_database_backed_and_require_no_login(client):
     assert Decimal(stats["total_payouts_bdt"]) == Decimal("0")
     assert stats["active_packages"] == 0
     assert stats["paid_withdrawal_count"] == 0
+    assert stats["offer_approval_rate"] is None
     assert "email" not in stats
 
     activate_package(client, "PUBLICSTATS001")

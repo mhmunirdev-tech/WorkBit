@@ -22,7 +22,7 @@ def add_transaction(db, user, transaction_type, amount, status):
     )
 
 
-def test_ranks_requires_auth_and_scores_approved_historical_rewards_and_packages(client):
+def test_ranks_requires_auth_and_scores_only_approved_ads_and_completed_packages(client):
     assert client.get("/api/v1/ranks").status_code == 401
     login = client.post(
         "/api/v1/auth/login",
