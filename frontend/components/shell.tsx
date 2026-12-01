@@ -15,7 +15,6 @@ import {
   PackageCheck,
   ShoppingBag,
   Settings,
-  Sparkles,
   UserRound,
   Wallet,
   X,
@@ -68,7 +67,6 @@ export const WALLET_UPDATED_EVENT = "workbit:wallet-updated";
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "Dashboard",
-  "/offers": "Explore offers",
   "/referrals": "Referrals",
   "/support": "Support",
   "/packages": "Earning packages",
@@ -83,7 +81,6 @@ const pageTitles: Record<string, string> = {
 
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
-  { href: "/offers", label: "Explore offers", icon: Sparkles },
   { href: "/referrals", label: "Referrals", icon: Gift },
   { href: "/support", label: "Support", icon: UserRound },
   { href: "/packages", label: "Earning packages", icon: PackageCheck },
@@ -125,8 +122,7 @@ export function Shell({
     .map((part) => part[0].toUpperCase())
     .join("");
   const pageTitle =
-    pageTitles[pathname] ??
-    (pathname.startsWith("/offers/") ? "Offer details" : "WorkBit");
+    pageTitles[pathname] ?? "WorkBit";
   const availableBalance = wallet
     ? formatWbcFromUsd(wallet.available_balance, wallet.usd_bdt_rate) ?? formatUsd(wallet.available_balance)
     : null;
@@ -167,7 +163,7 @@ export function Shell({
     };
   }, [refreshWallet]);
   useLiveRefresh(refreshWallet, {
-    intervalMs: pathname.startsWith("/offers") ? 5_000 : 10_000,
+    intervalMs: 10_000,
     eventName: WALLET_UPDATED_EVENT,
   });
 
@@ -266,7 +262,7 @@ export function Shell({
         <Link className="brand" href="/dashboard" onClick={() => setMenuOpen(false)}>
           <i aria-hidden="true">W</i> WorkBit
         </Link>
-        <p className="tagline">Work. Complete. Earn.</p>
+        <p className="tagline">Account. Wallet. Clarity.</p>
         <p className="nav-caption">YOUR SPACE</p>
         <nav id="dashboard-navigation" aria-label="Main navigation">
           {navigation.map((item) => {

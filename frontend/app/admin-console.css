@@ -1935,7 +1935,6 @@
 /* Keep top-level admin sections visually separated on every admin screen. */
 .admin-app-content > :is(
   .admin-analytics-page,
-  .admin-provider-performance,
   .admin-banners-page,
   .admin-console-page
 ) {

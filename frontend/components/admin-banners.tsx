@@ -205,7 +205,7 @@ export function AdminBanners() {
             </div>
             <label className="admin-banner-field">
               <span>Optional destination URL</span>
-              <Input type="text" maxLength={1024} value={form.link_url} onChange={(event) => setForm({ ...form, link_url: event.target.value })} placeholder="/offers or https://example.com" />
+              <Input type="text" maxLength={1024} value={form.link_url} onChange={(event) => setForm({ ...form, link_url: event.target.value })} placeholder="/dashboard or https://example.com" />
               <small>You can also enter a site path beginning with “/”.</small>
             </label>
             <label className="admin-banner-field">

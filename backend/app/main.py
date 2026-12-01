@@ -9,9 +9,7 @@ from app.api.banners import router as banners_router
 from app.api.dashboard import router as dashboard_router
 from app.api.deposits import router as deposits_router
 from app.api.fraud import appeals_router, router as fraud_router
-from app.api.offers import router as offers_router
 from app.api.packages import router as packages_router
-from app.api.postbacks import router as postbacks_router
 from app.api.profile import router as profile_router
 from app.api.ranks import router as ranks_router
 from app.api.wallet import router as wallet_router
@@ -57,9 +55,7 @@ app.include_router(dashboard_router, prefix="/api/v1")
 app.include_router(deposits_router, prefix="/api/v1")
 app.include_router(fraud_router, prefix="/api/v1")
 app.include_router(appeals_router, prefix="/api/v1")
-app.include_router(offers_router, prefix="/api/v1")
 app.include_router(packages_router, prefix="/api/v1")
-app.include_router(postbacks_router, prefix="/api/v1")
 app.include_router(profile_router, prefix="/api/v1")
 app.include_router(ranks_router, prefix="/api/v1")
 app.include_router(wallet_router, prefix="/api/v1")

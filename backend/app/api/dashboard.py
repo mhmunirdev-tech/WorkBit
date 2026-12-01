@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import current_user, require_permission
 from app.core.config import settings
 from app.database.session import get_db
-from app.models import OfferConversion, PackagePurchase, PayoutSettings, RewardDecision, Role, User, Wallet, WalletTransaction, WithdrawalRequest
+from app.models import PackagePurchase, PayoutSettings, Role, User, Wallet, WalletTransaction, WithdrawalRequest
 from app.schemas.dashboard import (
     DashboardEarningDay,
     DashboardRead,
@@ -65,27 +65,11 @@ def public_stats(db: Session = Depends(get_db)) -> PublicStatsRead:
             PackagePurchase.expires_at > now,
         )
     ) or 0
-    decided_offers = db.scalar(
-        select(func.count(RewardDecision.id)).where(
-            RewardDecision.status.in_(("APPROVED", "REJECTED"))
-        )
-    ) or 0
-    approved_offers = db.scalar(
-        select(func.count(RewardDecision.id)).where(
-            RewardDecision.status == "APPROVED"
-        )
-    ) or 0
-
     return PublicStatsRead(
         registered_users=registered_users,
         total_payouts_bdt=total_payouts_bdt,
         paid_withdrawal_count=paid_withdrawal_count,
         active_packages=active_packages,
-        offer_approval_rate=(
-            Decimal(approved_offers) * Decimal("100") / Decimal(decided_offers)
-            if decided_offers
-            else None
-        ),
     )
 
 
@@ -191,45 +175,6 @@ def dashboard(
             User.id.in_(completed_package_purchases),
         )
     ) or 0
-    completed_offers = db.scalar(
-        select(func.count(RewardDecision.id)).where(
-            RewardDecision.user_id == user.id,
-            RewardDecision.status == "APPROVED",
-        )
-    ) or 0
-    daily_offers_completed = db.scalar(
-        select(func.count(func.distinct(OfferConversion.offer_id)))
-        .select_from(RewardDecision)
-        .join(OfferConversion, OfferConversion.id == RewardDecision.conversion_id)
-        .where(
-            RewardDecision.user_id == user.id,
-            RewardDecision.status == "APPROVED",
-            RewardDecision.updated_at >= datetime.combine(today, time.min, timezone.utc),
-            RewardDecision.updated_at < datetime.combine(
-                today + timedelta(days=1), time.min, timezone.utc
-            ),
-        )
-    ) or 0
-    approved_offer_dates = db.scalars(
-        select(RewardDecision.updated_at)
-        .join(OfferConversion, OfferConversion.id == RewardDecision.conversion_id)
-        .where(
-            RewardDecision.user_id == user.id,
-            RewardDecision.status == "APPROVED",
-        )
-    ).all()
-    active_offer_dates = {
-        created_at.astimezone(timezone.utc).date()
-        if created_at.tzinfo
-        else created_at.replace(tzinfo=timezone.utc).date()
-        for created_at in approved_offer_dates
-    }
-    daily_streak_days = 0
-    streak_date = today
-    while streak_date in active_offer_dates:
-        daily_streak_days += 1
-        streak_date -= timedelta(days=1)
-
     return DashboardRead(
         available_balance=wallet.available_balance,
         withdrawable_balance=wallet.available_balance - wallet.deposit_balance,
@@ -261,10 +206,6 @@ def dashboard(
             created_at=user.created_at,
         ),
         stats=DashboardStats(
-            completed_offers=completed_offers,
-            daily_offers_completed=daily_offers_completed,
-            daily_offers_goal=3,
-            daily_streak_days=daily_streak_days,
             referrals=referral_count,
             active_referrals=active_referral_count,
             today_earnings=today_earnings,
@@ -364,26 +305,6 @@ def admin_dashboard(_: User = Depends(require_permission("users.view")), db: Ses
         .where(user_scope)
         .scalar_subquery()
     )
-    approved_ad_payout = (
-        select(func.coalesce(func.sum(RewardDecision.provider_payout), Decimal("0")))
-        .join(User, User.id == RewardDecision.user_id)
-        .where(
-            user_scope,
-            RewardDecision.status == "APPROVED",
-            RewardDecision.currency == "USD",
-        )
-        .scalar_subquery()
-    )
-    platform_ad_revenue = (
-        select(func.coalesce(func.sum(RewardDecision.platform_share), Decimal("0")))
-        .join(User, User.id == RewardDecision.user_id)
-        .where(
-            user_scope,
-            RewardDecision.status == "APPROVED",
-            RewardDecision.currency == "USD",
-        )
-        .scalar_subquery()
-    )
     registered_user_amount = (
         select(func.coalesce(func.sum(PackagePurchase.amount), Decimal("0")))
         .join(User, User.id == PackagePurchase.user_id)
@@ -396,15 +317,13 @@ def admin_dashboard(_: User = Depends(require_permission("users.view")), db: Ses
         .scalar_subquery()
     )
     row = db.execute(
-        select(total, active, pending, balance, approved_ad_payout, platform_ad_revenue, registered_user_amount)
+        select(total, active, pending, balance, registered_user_amount)
     ).one()
     return {
         "total_users": row[0] or 0,
         "active_users": row[1] or 0,
         "pending_verification": row[2] or 0,
         "total_wallet_balance": str(row[3] or Decimal("0")),
-        "approved_ad_payout": str(row[4] or Decimal("0")),
-        "platform_ad_revenue": str(row[5] or Decimal("0")),
-        "registered_user_amount": str(row[6] or Decimal("0")),
+        "registered_user_amount": str(row[4] or Decimal("0")),
         "currency": "USD",
     }

@@ -347,7 +347,6 @@ def test_user_dashboard_is_authenticated_and_returns_own_summary(client):
     assert dashboard["user"]["referral_code"] == "WBUSER001"
     assert dashboard["user"]["referral_url"].endswith("/register?referral=WBUSER001")
     assert dashboard["currency"] == "USD"
-    assert dashboard["stats"]["completed_offers"] == 0
     assert dashboard["stats"]["referrals"] == 1
     assert dashboard["stats"]["active_referrals"] == 0
     assert len(dashboard["earnings_chart"]) == 90

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
-import { Activity, ArrowDownToLine, Banknote, ImagePlus, LayoutDashboard, LogOut, Menu, MessageCircle, PackageCheck, Settings2, ShieldAlert, ShieldCheck, ShoppingBag, Users, X } from "lucide-react";
+import { ArrowDownToLine, Banknote, ImagePlus, LayoutDashboard, LogOut, Menu, MessageCircle, PackageCheck, Settings2, ShieldAlert, ShieldCheck, ShoppingBag, Users, X } from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { Avatar, AvatarFallback } from "./ui/avatar";
@@ -28,7 +28,6 @@ const navigationGroups = [
     label: "Command center",
     items: [
       { href: "/admin", label: "Overview", icon: LayoutDashboard },
-      { href: "/admin/providers", label: "Provider performance", icon: Activity },
     ],
   },
   {
@@ -51,7 +50,7 @@ const navigationGroups = [
     label: "Platform configuration",
     items: [
       { href: "/admin/packages", label: "Package settings", icon: Settings2 },
-      { href: "/admin/banners", label: "Dashboard banners", icon: ImagePlus },
+      { href: "/admin/banners", label: "Dashboard announcements", icon: ImagePlus },
     ],
   },
   {

@@ -11,7 +11,6 @@ type TrustStats = {
   registered_users: number;
   total_payouts_bdt: number | string;
   paid_withdrawal_count: number;
-  offer_approval_rate: number | string | null;
 };
 
 function bdt(value: number | string) {
@@ -40,13 +39,13 @@ export function TrustCenter() {
     <main className="trust-center-page">
       <header className="landing-nav">
         <Link className="brand landing-brand" href="/" aria-label="WorkBit home"><i>W</i><span>WorkBit</span></Link>
-        <nav aria-label="Main navigation"><Link href="/offers">Offers</Link><Link href="/trust" aria-current="page">Trust center</Link><Link href="/withdrawal-policy">Withdrawal policy</Link></nav>
+        <nav aria-label="Main navigation"><Link href="/trust" aria-current="page">Trust center</Link><Link href="/withdrawal-policy">Withdrawal policy</Link></nav>
         <div className="nav-actions"><Link href="/login">Log in</Link><Link className="trust-create-link" href="/register">Get started <ArrowUpRight size={15} /></Link></div>
       </header>
       <section className="trust-hero">
         <span className="eyebrow"><ShieldCheck size={15} /> WORKBIT TRUST CENTER</span>
-        <h1>Know what happens to your rewards.</h1>
-        <p>Offers are subject to provider eligibility and verification. We show reward and payout status clearly, and never promise earnings.</p>
+        <h1>Know what happens to your account.</h1>
+        <p>WorkBit keeps account, wallet, and payout activity visible with clear status updates.</p>
       </section>
       {error && <Alert className="state error-state" variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
       <section className="trust-stats" aria-label="Privacy-safe platform totals">
@@ -57,8 +56,8 @@ export function TrustCenter() {
       <section className="trust-information">
         <Card>
           <BadgeCheck size={21} />
-          <h2>How rewards are verified</h2>
-          <p>Providers report conversions to WorkBit. We validate each callback and apply the configured reward policy before crediting pending or available wallet balance.</p>
+          <h2>How wallet records work</h2>
+          <p>Wallet history reflects transactions recorded by WorkBit. Existing reward records remain available for account history and support.</p>
           <Link href="/reward-policy">Read the reward policy <ArrowUpRight size={14} /></Link>
         </Card>
         <Card>
@@ -75,7 +74,7 @@ export function TrustCenter() {
         </Card>
       </section>
       <footer className="trust-footer">
-        <p>Offer availability varies by country, device, and provider. Package purchase is optional for eligible offer activity.</p>
+        <p>Review package terms and payment status in your account before taking action.</p>
         <Link href="/support">Need help? Contact support</Link>
       </footer>
     </main>

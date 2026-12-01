@@ -32,58 +32,6 @@ class Settings(BaseSettings):
     cloudinary_cloud_name: str | None = None
     cloudinary_api_key: str | None = None
     cloudinary_api_secret: str | None = None
-    offerwall_gg_enabled: bool = False
-    offerwall_gg_public_key: str | None = None
-    offerwall_gg_secret_key: str | None = None
-    offerwall_gg_currency_name: str = "USD"
-    admitad_enabled: bool = False
-    admitad_client_id: str | None = None
-    admitad_client_secret: str | None = None
-    admitad_website_id: str | None = None
-    takeads_enabled: bool = False
-    takeads_public_key: str | None = None
-    offerwall_me_enabled: bool = False
-    offerwall_me_postback_enabled: bool = False
-    offerwall_me_public_api_key: str | None = None
-    offerwall_me_api_token: str | None = None
-    offerwall_me_secret_key: str | None = None
-    offerwall_me_currency_name: str = "Points"
-    offerwall_me_exchange_rate: Decimal = Field(default=Decimal("1000"), gt=0)
-    offerwall_ad_postback_enabled: bool = False
-    offerwall_ad_signing_secret: str | None = None
-    offerwall_ad_hosted_wall_id: str = "647a273b4fe0e4f8c6738cb4cfafb1ba"
-    moonetix_enabled: bool = False
-    moonetix_postback_enabled: bool = False
-    moonetix_app_id: str | None = None
-    moonetix_api_key: str | None = None
-    moonetix_link_hash_salt: str | None = None
-    moonetix_postback_secret: str | None = None
-    moonetix_currency_name: str = "Coins"
-    moonetix_exchange_rate: Decimal = Field(default=Decimal("1000"), gt=0)
-    cpx_research_enabled: bool = False
-    cpx_research_postback_enabled: bool = False
-    cpx_research_app_id: str = "37861"
-    cpx_research_secure_hash: str | None = None
-    theoremreach_enabled: bool = False
-    theoremreach_surveys_api_enabled: bool = False
-    theoremreach_api_key: str | None = None
-    theoremreach_secret_key: str | None = None
-    theoremreach_partner_id: str | None = None
-    theoremreach_placement_id: str | None = None
-    theoremreach_callback_url: str | None = None
-    theoremreach_currency_name_singular: str = "Credit"
-    theoremreach_currency_name_plural: str = "Credits"
-    theoremreach_exchange_rate: Decimal = Field(default=Decimal("10"), ge=10)
-    theoremreach_decimals_to_display: int = Field(default=2, ge=0, le=8)
-    timewall_enabled: bool = False
-    timewall_api_key: str | None = None
-    bitcotasks_enabled: bool = False
-    bitcotasks_postback_enabled: bool = False
-    bitcotasks_api_key: str | None = None
-    bitcotasks_secret_key: str | None = None
-    bitcotasks_currency_name: str = "Points"
-    bitcotasks_exchange_rate: Decimal | None = Field(default=None, gt=0)
-    enable_mock_rewards: bool = False
     package_bkash_number: str = "01839299096"
     package_nagad_number: str = "01811914794"
     withdrawal_minimum_amount: Decimal = Field(default=Decimal("5.00"), gt=0, max_digits=18, decimal_places=8)

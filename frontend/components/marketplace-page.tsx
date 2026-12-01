@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import Image from "next/image";
 import { ArrowRight, Copy, Minus, PackageOpen, Plus, RefreshCw, Search, ShoppingBag, Trash2 } from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
@@ -86,7 +87,7 @@ function ProductArtwork({ product }: { product: Product | CartItem }) {
   if (!images.length && !videoUrl) {
     return <div className="marketplace-product-art" aria-hidden="true"><ShoppingBag size={30} /></div>;
   }
-  return <div className="marketplace-product-media">{images.length > 0 ? <img className="marketplace-product-image" src={images[0]} alt="" /> : <video className="marketplace-product-video" src={videoUrl || undefined} muted playsInline controls preload="metadata" />}{images.length > 1 && <div className="marketplace-product-thumbnails">{images.slice(1).map((image) => <img key={image} src={image} alt="" />)}</div>}{videoUrl && images.length > 0 && <video className="marketplace-product-video" src={videoUrl} muted playsInline controls preload="metadata" />}</div>;
+  return <div className="marketplace-product-media">{images.length > 0 ? <Image className="marketplace-product-image" src={images[0]} alt="" width={600} height={400} unoptimized /> : <video className="marketplace-product-video" src={videoUrl || undefined} muted playsInline controls preload="metadata" />}{images.length > 1 && <div className="marketplace-product-thumbnails">{images.slice(1).map((image) => <Image key={image} src={image} alt="" width={150} height={64} unoptimized />)}</div>}{videoUrl && images.length > 0 && <video className="marketplace-product-video" src={videoUrl} muted playsInline controls preload="metadata" />}</div>;
 }
 
 function MarketplaceContent() {

@@ -3,7 +3,7 @@ import { PolicyPage } from "../../components/policy-page";
 
 export const metadata: Metadata = {
   title: "Reward Policy | WorkBit",
-  description: "WorkBit offer eligibility, provider verification, and reward rules.",
+  description: "How WorkBit preserves historical reward and wallet records.",
 };
 
 export default function RewardPolicyPage() {

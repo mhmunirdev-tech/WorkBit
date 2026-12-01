@@ -3,7 +3,7 @@ import { PolicyPage } from "../../components/policy-page";
 
 export const metadata: Metadata = {
   title: "Terms of Service | WorkBit",
-  description: "WorkBit account, package, offer, wallet, and service terms.",
+  description: "WorkBit account, package, wallet, and service terms.",
 };
 
 export default function TermsPage() {

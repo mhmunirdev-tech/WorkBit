@@ -17,9 +17,7 @@ type AdminDashboardData = {
   active_users: number;
   pending_verification: number;
   total_wallet_balance: string;
-  approved_ad_payout: string;
   registered_user_amount: string;
-  platform_ad_revenue: string;
   currency: string;
 };
 
@@ -82,7 +80,7 @@ export function AdminDashboard() {
           <p>{identity ? `Operational data for ${identity.full_name}.` : "Operational metrics and activity."}</p>
         </div>
         <div className="admin-dashboard-header-actions">
-          <Button variant="outline" asChild><Link href="/admin/banners"><ImagePlus size={16} /> Manage banners</Link></Button>
+          <Button variant="outline" asChild><Link href="/admin/banners"><ImagePlus size={16} /> Manage announcements</Link></Button>
           <div className="admin-dashboard-live"><span />Live platform data</div>
         </div>
       </header>
@@ -117,18 +115,6 @@ export function AdminDashboard() {
           <p>Available balance</p>
           <strong>{data ? formatMoney(data.total_wallet_balance) : "—"}</strong>
           <small className="admin-metric-foot">Combined available wallet funds</small>
-        </article></Card>
-        <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-green"><Banknote size={18} /></span><small>APPROVED ADS</small></div>
-          <p>Gross approved ad payouts</p>
-          <strong>{data ? formatMoney(data.approved_ad_payout) : "—"}</strong>
-          <small className="admin-metric-foot">Total provider payout for approved ads</small>
-        </article></Card>
-        <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-green"><Banknote size={18} /></span><small>PLATFORM SHARE</small></div>
-          <p>Platform ad share retained</p>
-          <strong>{data ? formatMoney(data.platform_ad_revenue) : "—"}</strong>
-          <small className="admin-metric-foot">Recorded share from approved ads</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
           <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-amber"><Banknote size={18} /></span><small>APPROVED PACKAGES</small></div>

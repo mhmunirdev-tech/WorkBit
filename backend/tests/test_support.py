@@ -79,13 +79,3 @@ def test_support_ticket_input_is_validated_and_admin_endpoint_is_protected(clien
         json={"subject": "bad", "category": "OFFER_REWARD", "message": "short"},
     )
     assert invalid.status_code == 422
-
-
-def test_daily_challenge_counts_only_approved_offer_tasks(client):
-    assert login(client).status_code == 200
-    response = client.get("/api/v1/dashboard")
-    assert response.status_code == 200
-    stats = response.json()["stats"]
-    assert stats["daily_offers_completed"] == 0
-    assert stats["daily_offers_goal"] == 3
-    assert stats["daily_streak_days"] == 0

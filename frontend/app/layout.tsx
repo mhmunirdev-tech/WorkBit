@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Toaster } from "@/components/ui/toaster";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
-import { MonetagServiceWorkerCleanup } from "@/components/ads/providers/monetag/service-worker";
+import { LegacyAdServiceWorkerCleanup } from "@/components/legacy-ad-cleanup";
 import "./styles.css";
 import "./dashboard.css";
 import "./admin-console.css";
@@ -10,19 +10,9 @@ import "./landing-modern.css";
 import "./marketplace.css";
 
 export const metadata: Metadata = {
-  title: "WorkBit | Work. Complete. Earn.",
-  description: "A transparent marketplace for legitimate, provider-confirmed reward offers.",
+  title: "WorkBit | Account and wallet management",
+  description: "Manage your WorkBit account, wallet, and activity.",
   referrer: "no-referrer-when-downgrade",
-  other: {
-    "Takeads-verification": "50113fcf-8daf-47da-b679-26536a6944f6",
-    "mitgo-verification": "c4f3a11a-562c-4640-836a-9fdfcad8008a",
-    "offerwall-verification": "ow-b83eb7451b057e11c305",
-    coinzilla: "896b0c141c35883782f9a8f44ee465e4",
-    monetag: "a7f8446bddb7a130f150e5d42760058b",
-    ...(process.env.NEXT_PUBLIC_PROFITON_DOMAIN_VERIFICATION?.trim()
-      ? { "profiton-domain-verification": process.env.NEXT_PUBLIC_PROFITON_DOMAIN_VERIFICATION.trim() }
-      : {}),
-  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -31,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <Toaster />
         <AnalyticsTracker />
-        <MonetagServiceWorkerCleanup />
+        <LegacyAdServiceWorkerCleanup />
         {children}
       </body>
     </html>

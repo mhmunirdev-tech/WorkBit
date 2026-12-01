@@ -20,18 +20,18 @@ const documents: Record<string, PolicyDocument> = {
     eyebrow: "WORKBIT POLICIES",
     title: "Terms of Service",
     intro:
-      "These Terms explain the rules for using WorkBit, buying an earning package, completing offers, and using your wallet. Please read them before creating an account or using the service.",
+      "These Terms explain the rules for using WorkBit accounts, packages, wallets, and withdrawals. Please read them before creating an account or using the service.",
     sections: [
       {
         heading: "1. Who operates WorkBit",
         paragraphs: [
-          "WorkBit is operated under the name WorkBit Ltd, USA (\"WorkBit\", \"we\", \"us\", or \"our\"). These Terms apply to the WorkBit website, account features, wallet, and offer catalog.",
+          "WorkBit is operated under the name WorkBit Ltd, USA (\"WorkBit\", \"we\", \"us\", or \"our\"). These Terms apply to the WorkBit website, account features, wallet, and package catalog.",
         ],
       },
       {
         heading: "2. Your account",
         paragraphs: [
-          "Provide accurate registration information, keep your sign-in details secure, and use only an account that belongs to you. Email verification and an active account are required for earning and withdrawal features. You are responsible for activity carried out through your account.",
+          "Provide accurate registration information, keep your sign-in details secure, and use only an account that belongs to you. Email verification and an active account are required for account and withdrawal features. You are responsible for activity carried out through your account.",
           "You must be at least 18 years old, or the age of majority where you live if it is higher, to use WorkBit. Do not create an account if you are not legally eligible to participate.",
         ],
       },
@@ -39,7 +39,7 @@ const documents: Record<string, PolicyDocument> = {
         heading: "3. Packages and access",
         paragraphs: [
           "WorkBit's package catalog displays each package's current price and access duration. Choose a package, pay its displayed BDT amount through the listed bKash or Nagad account, and submit the transaction reference. Package access starts after administrator approval. A renewal made before the current package expires extends from its existing expiry date; otherwise, the new term starts when the purchase is approved.",
-          "Buying a package gives access to eligible earning features during its term; it does not guarantee that offers will be available, completed, approved, or produce a particular amount of earnings. Package catalog and prices may change. Review the purchase screen before paying.",
+          "Package details describe the access currently available through WorkBit. Buying a package does not guarantee earnings or a financial return. Package catalog and prices may change. Review the purchase screen before paying.",
         ],
       },
       {
@@ -49,21 +49,21 @@ const documents: Record<string, PolicyDocument> = {
         ],
       },
       {
-        heading: "5. Offers and rewards",
+        heading: "5. Wallet rewards",
         paragraphs: [
-          "Offer availability, eligibility, instructions, and rewards are determined by each offer provider and may vary by country, device, and time. Read the full provider requirements before starting. A displayed amount is not a promise of payment: a provider must report a valid completion and WorkBit must validate it before a reward is recorded.",
-          "The default reward policy allocates 70% of eligible provider payout to the user and 30% to WorkBit. WorkBit may configure different percentages or other policy limits; the applicable reward details are shown where available. Development/demo offers are identified as such and do not create real rewards.",
+          "WorkBit has removed its external advertising, affiliate-store, and offer-provider integrations. No new provider-based rewards can be earned through those services.",
+          "Reward and wallet transactions recorded before the integrations were removed remain in account history and may be retained for accounting, support, or audit purposes. This change does not erase or alter historical transaction records.",
         ],
       },
       {
         heading: "6. Fair use and prohibited activity",
         bullets: [
-          "Complete offers honestly and follow the provider's terms, eligibility rules, and instructions.",
-          "Do not use bots, fabricated completion evidence, multiple accounts, identity or location spoofing, or other methods to manipulate offers or rewards.",
-          "Do not interfere with WorkBit, another user's account, a provider's systems, or payment and verification processes.",
+          "Use only an account that belongs to you and provide accurate account and payment information.",
+          "Do not use bots, multiple accounts, identity spoofing, or other methods to manipulate WorkBit or its account, payment, and verification processes.",
+          "Do not interfere with WorkBit, another user's account, or payment and verification processes.",
         ],
         paragraphs: [
-          "We may investigate suspicious activity, pause a reward or transaction while reviewing it, and restrict or close accounts when we reasonably identify fraud, abuse, or a material breach of these Terms. Where a provider reverses or rejects a conversion, the related reward may be denied or reversed.",
+          "We may investigate suspicious activity, pause a transaction while reviewing it, and restrict or close accounts when we reasonably identify fraud, abuse, or a material breach of these Terms.",
         ],
       },
       {
@@ -75,14 +75,13 @@ const documents: Record<string, PolicyDocument> = {
       {
         heading: "8. Third-party services",
         paragraphs: [
-          "Offers and payment services may be provided by third parties and are subject to their own terms and privacy notices. WorkBit cannot guarantee a third party's availability, decision, or processing time. Your use of a third-party service is also governed by its terms.",
-          "AyeT Studios is not represented as an active WorkBit partner unless and until the integration is approved, configured, and made available. If WorkBit later enables ayeT offers, we will identify the provider and make its applicable privacy notice and offer terms available before you start. Provider-specific information may be shared only as needed to attribute and verify offer activity, prevent abuse, process rewards or reversals, and reconcile transactions; the exact data depends on the approved integration.",
+          "Payment, email, hosting, and storage services may be provided by third parties and are subject to their own terms and privacy notices. WorkBit cannot guarantee a third party's availability or processing time. Your use of a third-party service is also governed by its terms.",
         ],
       },
       {
         heading: "9. Service availability and changes",
         paragraphs: [
-          "We may update, suspend, or discontinue parts of the service, package catalog, or offer catalog. We will make reasonable efforts to communicate material changes when appropriate. Changes do not alter transaction snapshots already recorded in your account.",
+          "We may update, suspend, or discontinue parts of the service or package catalog. We will make reasonable efforts to communicate material changes when appropriate. Changes do not alter transaction snapshots already recorded in your account.",
         ],
       },
       {
@@ -114,8 +113,8 @@ const documents: Record<string, PolicyDocument> = {
       {
         heading: "1. Who we are",
         paragraphs: [
-          "WorkBit Ltd, USA (\"WorkBit\", \"we\", \"us\", or \"our\") operates the WorkBit website and rewards service. WorkBit determines how information collected through its Service is used. Privacy contact / Data Protection Officer: workbitbd@gmail.com. You may also submit a request through WorkBit Support.",
-          "This Policy covers information WorkBit handles. Offer providers, survey companies, advertising partners, and other third parties may handle information under their own privacy notices when you use their services.",
+          "WorkBit Ltd, USA (\"WorkBit\", \"we\", \"us\", or \"our\") operates the WorkBit website and account service. WorkBit determines how information collected through its Service is used. Privacy contact / Data Protection Officer: workbitbd@gmail.com. You may also submit a request through WorkBit Support.",
+          "This Policy covers information WorkBit handles. Payment, email, hosting, and storage service providers may handle information under their own privacy notices as needed to provide their services.",
         ],
       },
       {
@@ -124,37 +123,34 @@ const documents: Record<string, PolicyDocument> = {
           "Account identifiers and contact details: name, email, country, optional phone number, account ID, referral details, account status, verification records, and password hash.",
           "Optional profile details, such as avatar and time zone.",
           "Wallet and transaction records: package and payment references, deposits, rewards, balances, withdrawal requests, payout method and destination, transaction history, and review notes. Saved mobile-banking payout destinations are encrypted for storage and masked in user-facing records.",
-          "Offer and provider information: provider, offer, campaign, click, and transaction identifiers; timestamps; completion, reward, validation, and reversal status; and provider callback data.",
-          "Technical and usage data: IP address and browser/device details in requests and offer activity, pages visited, and timestamps. First-party analytics uses a random browser identifier stored in local storage; the server records keyed hashes of that identifier and request IP, plus page and event data. Failed sign-in records use a masked email and keyed IP hash.",
+          "Historical reward information: previously recorded reward, transaction, validation, and reversal status and related identifiers, retained as part of wallet and audit history.",
+          "Technical and usage data: IP address and browser/device details in requests, pages visited, and timestamps. First-party analytics uses a random browser identifier stored in local storage; the server records keyed hashes of that identifier and request IP, plus page and event data. Failed sign-in records use a masked email and keyed IP hash.",
           "Support and appeal information: support tickets, messages, and account-appeal statements.",
         ],
         paragraphs: [
-          "We receive account and profile information mainly from you, technical data from your browser and use of the Service, and conversion or validation information from enabled offer and survey providers. WorkBit does not request date of birth or identity documents as part of ordinary account registration.",
+          "We receive account and profile information mainly from you and technical data from your browser and use of the Service. Historical transaction information may remain in wallet and audit records. WorkBit does not request date of birth or identity documents as part of ordinary account registration.",
         ],
       },
       {
         heading: "3. How and why we use information",
         bullets: [
-          "Create and secure accounts; provide wallet, package, offer, support, and withdrawal features; and communicate service updates.",
-          "Verify email and transactions, attribute and validate provider activity, calculate and record rewards, and process provider reversals.",
+          "Create and secure accounts; provide wallet, package, support, and withdrawal features; and communicate service updates.",
+          "Verify email and payment transactions, maintain wallet and historical transaction records, and process support requests.",
           "Prevent abuse, maintain service analytics, resolve disputes, and comply with legal obligations.",
           "Where European data-protection law applies, rely on contract to provide requested services; legitimate interests for security, abuse prevention, reliability, and aggregate usage analytics; legal obligations where applicable; and consent where the law requires it. Consent may be withdrawn for future processing based on that consent.",
         ],
       },
       {
-        heading: "4. Offer providers, TheoremReach, and other disclosures",
+        heading: "4. Service providers and other disclosures",
         paragraphs: [
-          "When an offer provider is enabled, WorkBit shares provider-specific information needed to open or attribute an offer and verify completion. This can include your WorkBit account ID or provider identifier, offer or campaign ID, country, click or transaction ID, timestamps, completion or reward status, and technical information such as IP address or browser/device details. Providers may also collect information directly through their own offerwalls, surveys, cookies, or tracking technologies.",
-          "For TheoremReach, WorkBit sends a WorkBit user identifier and transaction, placement, and reward-currency configuration in the survey entry link. When loading its survey catalog, WorkBit also sends the account identifier, country, and request IP address. WorkBit receives provider callback and reward-related metadata; survey answers are collected by TheoremReach and handled under its own privacy policy. TheoremReach says surveys may collect device and usage information and responses that can include demographic or sensitive topics, and that responses may be shared with its survey customers. Participation is optional. Review TheoremReach's Privacy Policy before starting; requests about information it controls should also be sent to TheoremReach.",
-          "When BitcoTasks is enabled, WorkBit passes a provider-specific 32-character user identifier to its SDK so BitcoTasks can show eligible offers and attribute activity. The SDK runs in your browser and BitcoTasks may process your IP address, browser/device information, and offer activity under its own terms and privacy notice. WorkBit receives callback and reward-related metadata, not survey answers or task proof submitted directly to BitcoTasks.",
-          "WorkBit may disclose information to service providers that host or secure the Service, deliver transactional email, store profile images, support payments or payouts, or provide advertising and analytics tools. We may also disclose information when required by law, to protect users and the Service, or as part of a business reorganization or transfer.",
-          "WorkBit does not sell personal information for money. Some advertising partners may receive or collect online identifiers, device/browser information, IP address, or ad interaction data when ad placements load. Depending on the use, an ad-related disclosure for cross-context behavioral advertising may be considered \"sharing\" under California law. You may request an opt-out where applicable using the rights process below and may also use controls offered by the advertising provider.",
+          "WorkBit may disclose information to service providers that host or secure the Service, deliver transactional email, store profile images, or support package payments and payouts. We may also disclose information when required by law, to protect users and the Service, or as part of a business reorganization or transfer.",
+          "WorkBit has removed external advertising and offer-provider integrations. It does not load third-party ad placements or offerwalls as part of the current service.",
         ],
       },
       {
-        heading: "5. Cookies, local storage, and advertising",
+        heading: "5. Cookies and local storage",
         paragraphs: [
-          "WorkBit uses an essential session cookie to keep you signed in. WorkBit also stores a random identifier in browser local storage for first-party page-usage analytics; the server stores a keyed hash rather than the raw visitor identifier. Offer providers and advertising partners may use their own cookies, local storage, device identifiers, or similar technologies when you use their services or view their placements. Browser controls can limit some storage, but this may affect sign-in, offer attribution, or provider features. Where consent is legally required for a non-essential technology, it must be obtained before that technology is used.",
+          "WorkBit uses an essential session cookie to keep you signed in. WorkBit also stores a random identifier in browser local storage for first-party page-usage analytics; the server stores a keyed hash rather than the raw visitor identifier. Browser controls can limit some storage, but this may affect sign-in or analytics.",
         ],
       },
       {
@@ -180,83 +176,74 @@ const documents: Record<string, PolicyDocument> = {
       {
         heading: "9. California privacy rights",
         paragraphs: [
-          "If the California Consumer Privacy Act, as amended, applies to WorkBit and to you, you may have the right to know/access personal information collected, disclosed, or sold; request deletion or correction; opt out of sale or sharing for cross-context behavioral advertising; limit certain uses or disclosures of sensitive personal information; and receive equal treatment for exercising your rights. Exceptions may apply.",
-          "Categories WorkBit may collect include identifiers and contact details; account and financial records; commercial and transaction information; internet or device activity; country or other location-related information; and inferences or risk signals used for account security. Sources include you, your browser/device and use of the Service, and enabled providers. We use and disclose these categories for the purposes and recipient categories described above. WorkBit does not sell personal information for money; certain ad-related disclosures may constitute \"sharing\" under California law as described above.",
+          "If the California Consumer Privacy Act, as amended, applies to WorkBit and to you, you may have the right to know/access personal information collected, disclosed, or sold; request deletion or correction; opt out of sale or sharing where applicable; limit certain uses or disclosures of sensitive personal information; and receive equal treatment for exercising your rights. Exceptions may apply.",
+          "Categories WorkBit may collect include identifiers and contact details; account and financial records; commercial and transaction information; internet or device activity; country or other location-related information; and inferences or risk signals used for account security. Sources include you and your browser/device and use of the Service. We use and disclose these categories for the purposes and recipient categories described above. WorkBit does not sell personal information for money.",
         ],
       },
       {
         heading: "10. Submitting a privacy request",
         paragraphs: [
           "Submit an access, correction, deletion, restriction, portability, objection, or California opt-out request through WorkBit Support or workbitbd@gmail.com. We may request information reasonably needed to verify your identity and protect your account. An authorized agent may submit a request where the law permits, subject to verification. We will respond within the period required by applicable law, explain a denial where required, and will not discriminate against you for exercising a privacy right.",
-          "WorkBit does not currently provide self-service account deletion. You may request deletion through the process above. Some transaction, payment, security, or audit records may need to be retained or restricted rather than erased. Requests concerning information collected directly by an offer, survey, or advertising provider should also be sent to that provider.",
+          "WorkBit does not currently provide self-service account deletion. You may request deletion through the process above. Some transaction, payment, security, or audit records may need to be retained or restricted rather than erased.",
         ],
       },
       {
         heading: "11. Children, changes, and contact",
         paragraphs: [
-          "The Service is intended for people aged 18 or older (or the higher age of majority where required). WorkBit does not knowingly allow minors to register or participate in offers. Contact WorkBit if you believe a minor has provided information.",
+          "The Service is intended for people aged 18 or older (or the higher age of majority where required). WorkBit does not knowingly allow minors to register. Contact WorkBit if you believe a minor has provided information.",
           "We may update this Policy and publish the revised version and effective date. WorkBit Ltd, USA is the named operator. Privacy contact / Data Protection Officer: workbitbd@gmail.com.",
         ],
       },
     ],
   },
   "reward-policy": {
-    eyebrow: "HOW REWARDS WORK",
+    eyebrow: "WALLET RECORDS",
     title: "Reward Policy",
     intro:
-      "This policy explains when offer activity can become a WorkBit reward, how the user share is calculated, and why a displayed offer amount is not guaranteed income.",
+      "WorkBit has removed external advertising, affiliate-store, and offer-provider integrations. No new provider-based rewards can be earned through those services.",
     sections: [
       {
-        heading: "1. Who can earn",
+        heading: "1. Existing wallet records",
         paragraphs: [
-          "You need a verified email, an active account, and an approved earning package that has not expired to use earning features. Package access lasts for the duration displayed for the package when you purchase it.",
+          "Reward and wallet transactions recorded before the integrations were removed remain in account history and may be retained for accounting, support, or audit purposes. This change does not erase or alter historical transaction records.",
         ],
       },
       {
-        heading: "2. Before you start an offer",
+        heading: "2. Current availability",
         bullets: [
-          "Check the offer's country, device, eligibility, instructions, and any provider-specific restrictions.",
-          "Complete the stated requirements honestly and only once, unless the provider explicitly says otherwise.",
-          "Do not use VPNs, bots, fabricated information, multiple accounts, or other methods to disguise identity or activity.",
-          "Keep any confirmation the provider supplies until your activity has been resolved.",
+          "Third-party advertising placements are no longer loaded by WorkBit.",
+          "Affiliate-store catalogs and offerwalls are no longer available.",
+          "No new offer or ad callbacks can create wallet rewards through WorkBit.",
         ],
       },
       {
-        heading: "3. Provider verification comes first",
+        heading: "3. Historical reward status",
         paragraphs: [
-          "A click or task submission is not itself a reward. The provider must report a valid conversion, and WorkBit must validate it and apply the active reward policy. A provider may take time to report activity, reject an ineligible conversion, or later reverse a conversion. WorkBit cannot guarantee that a particular task will be approved or when a provider will respond.",
-          "Only reward decisions recorded as approved and credited in your account ledger count as available earnings. Pending, rejected, reversed, or demo activity is not withdrawable.",
+          "Previously recorded reward decisions and wallet transactions remain subject to their existing status. Approved historical credits continue to appear in the wallet ledger; pending or reversed records are not treated as available balance.",
         ],
       },
       {
-        heading: "4. Reward share",
+        heading: "4. Wallet and withdrawals",
         paragraphs: [
-          "The current default policy allocates 70% of eligible provider payout to the user and 30% to WorkBit. The policy applied to a conversion may be configured by WorkBit and can include limits, rounding, or other eligibility rules. Where provided, the offer's displayed user reward is an estimate or catalog value; the validated ledger decision is the record of the amount actually credited.",
+          "Wallet balances, transaction history, and eligible withdrawal requests remain available. Withdrawals continue to follow the current Withdrawal Policy and account requirements.",
         ],
       },
       {
-        heading: "5. Development/demo offers",
+        heading: "5. No earnings promise",
         paragraphs: [
-          "The current offer catalog is development-only. Offers labelled as demo or development samples are for testing and do not create real rewards. Live provider offers and reward posting depend on WorkBit completing provider integration, approval, and configuration; a provider's name or credentials listed in a configuration example do not mean that provider is live.",
+          "A package purchase does not guarantee earnings or a financial return. WorkBit does not currently offer new provider-based earning tasks.",
         ],
       },
       {
-        heading: "6. Reversals, disputes, and abuse",
+        heading: "6. Questions about historical activity",
         paragraphs: [
-          "If a provider rejects or reverses a conversion, or WorkBit identifies a validation, duplicate, or fraud issue, the reward may be denied, held for review, or reversed. WorkBit may request relevant information to review a dispute. Submitting false evidence or attempting to manipulate a provider's tracking may lead to account restrictions under the Terms of Service.",
-          "For a reward question, provide the offer name and any available activity or conversion reference using the support contact in your account communications.",
+          "For a question about a previously recorded reward or wallet transaction, contact WorkBit Support and include the transaction reference shown in your account.",
         ],
       },
       {
-        heading: "7. No earnings promise",
+        heading: "7. Policy changes",
         paragraphs: [
-          "Offer availability and results vary. WorkBit does not promise a minimum number of offers, reward amount, hourly rate, or income. A package purchase provides time-limited access to eligible features; it is not an investment and does not guarantee a return.",
-        ],
-      },
-      {
-        heading: "8. Policy changes",
-        paragraphs: [
-          "Reward rules may change as provider requirements or WorkBit features change. The policy in effect for a reward decision is applied to that decision; approved transactions remain recorded in your wallet ledger.",
+          "This policy may change as WorkBit account and wallet features change. Historical transactions remain recorded in your wallet ledger.",
         ],
       },
     ],
@@ -373,14 +360,14 @@ export function PolicyPage({ policy }: { policy: keyof typeof documents }) {
         <Link className="brand landing-brand" href="/">
           <i>W</i> WorkBit
         </Link>
-        <span>Work. Complete. Earn.</span>
+        <span>Account. Wallet. Clarity.</span>
         <nav aria-label="Legal and information">
           <Link href="/terms">Terms</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/reward-policy">Reward policy</Link>
           <Link href="/withdrawal-policy">Withdrawal policy</Link>
         </nav>
-        <small>Rewards are subject to offer eligibility, provider validation, and applicable policy.</small>
+        <small>Previously recorded rewards remain visible in wallet history.</small>
       </footer>
     </main>
   );

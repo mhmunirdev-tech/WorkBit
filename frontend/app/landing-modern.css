@@ -843,7 +843,7 @@ html:has(.landing:not(.policy-page)) {
   border-color: #bce8d580;
 }
 
-.landing:not(.policy-page) .hero-visual .offer-preview {
+.landing:not(.policy-page) .hero-visual .activity-preview {
   top: 84px;
   width: min(345px, 88%);
   padding: 20px;
@@ -1465,7 +1465,7 @@ html:has(.landing:not(.policy-page)) {
     height: 205px;
   }
 
-  .landing:not(.policy-page) .hero-visual .offer-preview {
+  .landing:not(.policy-page) .hero-visual .activity-preview {
     top: 44px;
   }
 
@@ -1605,7 +1605,7 @@ html:has(.landing:not(.policy-page)) {
     height: 302px;
   }
 
-  .landing:not(.policy-page) .hero-visual .offer-preview {
+  .landing:not(.policy-page) .hero-visual .activity-preview {
     width: 88%;
     padding: 14px;
   }

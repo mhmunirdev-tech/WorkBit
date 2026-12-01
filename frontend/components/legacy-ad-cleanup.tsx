@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-export function MonetagServiceWorkerCleanup() {
+export function LegacyAdServiceWorkerCleanup() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
 
@@ -21,7 +21,7 @@ export function MonetagServiceWorkerCleanup() {
         ),
       )
       .catch((error: unknown) => {
-        console.error("Monetag service worker could not be unregistered.", error);
+        console.error("Legacy ad service worker could not be unregistered.", error);
       });
   }, []);
 
