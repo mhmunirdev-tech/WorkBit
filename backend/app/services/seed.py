@@ -194,10 +194,11 @@ def seed() -> None:
                 RankTier(name=name, threshold=threshold, sort_order=sort_order)
                 for name, threshold, sort_order in RANK_TIERS
             )
-        for email, role in (("workbit-admin@example.com", roles["ADMIN"]), ("workbit-user@example.com", roles["USER"])):
-            if not db.scalar(select(User).where(User.email == email)):
-                user = User(email=email, password_hash=hash_password("WorkBitDev123!"), full_name="Development " + role.name.title(), country="US", referral_code=("WBADMIN01" if role.name == "ADMIN" else "WBUSER001"), status="ACTIVE", email_verified=True)
-                user.roles.append(role); user.wallet = Wallet(); db.add(user)
+        if settings.environment == "development":
+            for email, role in (("workbit-admin@example.com", roles["ADMIN"]), ("workbit-user@example.com", roles["USER"])):
+                if not db.scalar(select(User).where(User.email == email)):
+                    user = User(email=email, password_hash=hash_password("WorkBitDev123!"), full_name="Development " + role.name.title(), country="US", referral_code=("WBADMIN01" if role.name == "ADMIN" else "WBUSER001"), status="ACTIVE", email_verified=True)
+                    user.roles.append(role); user.wallet = Wallet(); db.add(user)
         db.commit()
     finally: db.close()
 if __name__ == "__main__": seed()

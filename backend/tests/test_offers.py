@@ -222,6 +222,29 @@ def test_seeded_offer_networks_are_disabled_and_secrets_are_env_references(datab
         db.close()
 
 
+def test_production_seed_does_not_create_development_users(monkeypatch):
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    from app.database.base import Base
+    from app.models import Role, User
+    import app.services.seed as seed_module
+
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    test_session = sessionmaker(bind=engine)
+    monkeypatch.setattr(seed_module, "SessionLocal", test_session)
+    monkeypatch.setattr(settings, "environment", "production")
+    try:
+        seed_module.seed()
+        with test_session() as db:
+            assert db.scalar(select(User).where(User.email == "workbit-admin@example.com")) is None
+            assert db.scalar(select(User).where(User.email == "workbit-user@example.com")) is None
+            assert db.scalar(select(Role).where(Role.name == "ADMIN")) is not None
+    finally:
+        engine.dispose()
+
+
 def test_ad_network_registry_is_separate(database):
     from app.database.session import SessionLocal
 

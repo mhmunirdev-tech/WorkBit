@@ -98,6 +98,18 @@ class Settings(BaseSettings):
             )
         return self
 
+    @model_validator(mode="after")
+    def validate_production_session_secret(self):
+        if self.environment.strip().lower() in {"production", "prod"} and (
+            self.session_secret == "development-only-change-me"
+            or len(self.session_secret) < 32
+        ):
+            raise ValueError(
+                "SESSION_SECRET must be explicitly configured with at least 32 characters "
+                "when ENVIRONMENT is production."
+            )
+        return self
+
     @property
     def withdrawal_encryption_configured(self) -> bool:
         if not self.withdrawal_encryption_key:
