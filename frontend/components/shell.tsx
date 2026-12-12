@@ -8,7 +8,6 @@ import { formatUsd, formatWbcFromUsd } from "../lib/utils";
 import { useLiveRefresh } from "../lib/use-live-refresh";
 import {
   Award,
-  Gift,
   Home,
   LogOut,
   Menu,
@@ -16,7 +15,6 @@ import {
   ShoppingBag,
   Settings,
   Sparkles,
-  UserRound,
   Wallet,
   X,
 } from "lucide-react";
@@ -24,6 +22,7 @@ import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
+import { DashboardFooter } from "./dashboard-footer";
 
 export type ShellUser = {
   full_name: string;
@@ -76,7 +75,6 @@ const pageTitles: Record<string, string> = {
   "/wallet": "Wallet",
   "/transactions": "Transactions",
   "/rewards": "Reward history",
-  "/profile": "Profile",
   "/settings": "Settings",
   "/marketplace": "Marketplace",
 };
@@ -84,14 +82,10 @@ const pageTitles: Record<string, string> = {
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
   { href: "/offers", label: "Explore offers", icon: Sparkles },
-  { href: "/referrals", label: "Referrals", icon: Gift },
-  { href: "/support", label: "Support", icon: UserRound },
   { href: "/packages", label: "Earning packages", icon: PackageCheck },
   { href: "/marketplace", label: "Marketplace", icon: ShoppingBag },
   { href: "/ranks", label: "Ranks", icon: Award, prefetch: false },
   { href: "/wallet", label: "Wallet", icon: Wallet },
-  { href: "/rewards", label: "Reward history", icon: Gift },
-  { href: "/profile", label: "Profile", icon: UserRound },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -116,6 +110,7 @@ export function Shell({
   const [notificationError, setNotificationError] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
+  const notificationMenuRef = useRef<HTMLDivElement>(null);
   const walletActive = useRef(false);
   const displayUser = user ?? fetchedUser;
   const initials = displayUser?.full_name
@@ -225,6 +220,19 @@ export function Shell({
     };
   }, [accountMenuOpen]);
 
+  useEffect(() => {
+    if (!notificationsOpen) return;
+
+    function closeOnOutsidePointer(event: PointerEvent) {
+      if (event.target instanceof Node && !notificationMenuRef.current?.contains(event.target)) {
+        setNotificationsOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [notificationsOpen]);
+
   async function logout() {
     setLoggingOut(true);
     setLogoutError("");
@@ -327,7 +335,7 @@ export function Shell({
               </span>
               <ArrowRight className="dashboard-wallet-arrow" size={14} aria-hidden="true" />
             </Link>
-            <div className="notification-menu">
+            <div className="notification-menu" ref={notificationMenuRef}>
               <button
                 aria-label={`Notifications${unreadNotifications ? `, ${unreadNotifications} unread` : ""}`}
                 aria-expanded={notificationsOpen}
@@ -400,7 +408,6 @@ export function Shell({
                     <strong>{displayUser?.full_name || "Your account"}</strong>
                     <span>{displayUser?.email || "Email unavailable"}</span>
                   </div>
-                  <Link href="/profile" onClick={() => setAccountMenuOpen(false)}>View profile</Link>
                   <Link href="/settings" onClick={() => setAccountMenuOpen(false)}>Account settings</Link>
                   <button type="button" onClick={() => void logout()} disabled={loggingOut}>
                     {loggingOut ? "Signing out…" : "Sign out"}
@@ -413,6 +420,7 @@ export function Shell({
         <ShellUserContext.Provider value={displayUser}>
           {children}
         </ShellUserContext.Provider>
+        <DashboardFooter />
       </section>
     </main>
   );

@@ -45,19 +45,19 @@ const publicStatItems = [
     key: "registered_users",
     label: "Registered users",
     icon: UsersRound,
-    tone: "mint",
+    tone: "green",
   },
   {
     key: "total_payouts_bdt",
     label: "Paid out",
     icon: WalletCards,
-    tone: "navy",
+    tone: "green",
   },
   {
     key: "active_packages",
     label: "Active packages",
     icon: PackageCheck,
-    tone: "teal",
+    tone: "green",
   },
   {
     key: "offer_approval_rate",
@@ -337,10 +337,10 @@ export function LandingPage() {
             <div className="faq-visual-window-head"><span><i /><i /><i /></span><small>EXPLORE CATEGORIES</small><ShieldCheck size={16} /></div>
             <div className="faq-visual-title"><span className="eyebrow">YOUR NEXT OPPORTUNITY</span><strong>Find a task<br />that fits you.</strong></div>
             <div className="faq-category-tiles">
-              <div><span className="faq-category-icon mint"><Smartphone size={19} /></span><b>Apps</b><small>Discover</small></div>
-              <div><span className="faq-category-icon blue"><Gamepad2 size={19} /></span><b>Games</b><small>Play & explore</small></div>
-              <div><span className="faq-category-icon violet"><ClipboardList size={19} /></span><b>Surveys</b><small>Share feedback</small></div>
-              <div><span className="faq-category-icon gold"><Check size={19} /></span><b>Tasks</b><small>Complete steps</small></div>
+              <div><span className="faq-category-icon green"><Smartphone size={19} /></span><b>Apps</b><small>Discover</small></div>
+              <div><span className="faq-category-icon green"><Gamepad2 size={19} /></span><b>Games</b><small>Play & explore</small></div>
+              <div><span className="faq-category-icon orange"><ClipboardList size={19} /></span><b>Surveys</b><small>Share feedback</small></div>
+              <div><span className="faq-category-icon orange"><Check size={19} /></span><b>Tasks</b><small>Complete steps</small></div>
             </div>
             <div className="faq-visual-foot"><span><i /> Clear requirements</span><span>Explore offers <ArrowUpRight size={13} /></span></div>
           </div>

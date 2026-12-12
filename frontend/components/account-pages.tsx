@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, BadgeCheck, Camera, Copy, KeyRound, Save, UserRound, WalletCards } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
+import { BadgeCheck, Camera, KeyRound, Save, UserRound } from "lucide-react";
 import { api } from "../lib/api";
 import { useLiveRefresh } from "../lib/use-live-refresh";
-import { formatUsd, formatWbcFromUsd, WBC_VALUE_BDT } from "../lib/utils";
+import { formatUsd, formatWbcFromUsd } from "../lib/utils";
 import { Shell, ShellUser, WALLET_UPDATED_EVENT } from "./shell";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -89,19 +89,20 @@ function formatMoney(value: string | number, usdBdtRate: string | number | null)
   return formatWbcFromUsd(value, usdBdtRate) ?? formatUsd(value);
 }
 
-export function ProfilePage() {
-  const { account, setAccount, loading, error } = useAccount();
+function ProfileHeroCard({
+  account,
+  setAccount,
+}: {
+  account: AccountData;
+  setAccount: Dispatch<SetStateAction<AccountData | null>>;
+}) {
   const photoInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [photoMessage, setPhotoMessage] = useState("");
-  const [referralMessage, setReferralMessage] = useState("");
-  const accountIsActive = Boolean(
-    account?.user.email_verified && account.user.status === "ACTIVE",
-  );
-  const packageActive = Boolean(account?.package_active);
-  const accountStatusLabel = account?.user.status === "SUSPENDED" || account?.user.status === "BANNED"
+  const accountIsActive = Boolean(account.user.email_verified && account.user.status === "ACTIVE");
+  const accountStatusLabel = account.user.status === "SUSPENDED" || account.user.status === "BANNED"
     ? account.user.status.replaceAll("_", " ")
-    : !account?.user.email_verified
+    : !account.user.email_verified
       ? "Pending verification"
       : accountIsActive
         ? "Active"
@@ -146,192 +147,53 @@ export function ProfilePage() {
     }
   }
 
-  async function copyReferralLink() {
-    if (!account) return;
-    try {
-      await navigator.clipboard.writeText(account.user.referral_url);
-      const message = "Referral link copied.";
-      setReferralMessage(message);
-      showToast({ title: "Referral link copied", description: message, variant: "success" });
-    } catch {
-      const message = "Could not copy the referral link. Select and copy it manually.";
-      setReferralMessage(message);
-      showToast({ title: "Could not copy link", description: message, variant: "destructive" });
-    }
-  }
-
   return (
-    <Shell user={account?.user}>
-      <header className="top">
-        <div>
-          <p className="eyebrow">MY ACCOUNT</p>
-          <h1>Profile & earnings</h1>
-          <p className="muted">Your account details, wallet snapshot, and referral activity in one place.</p>
+    <Card className="panel profile-hero-card">
+      <div className="profile-hero-identity">
+        <div className="profile-photo-wrap">
+          <Avatar className="profile-photo" aria-hidden="true">
+            {account.user.avatar_url && <AvatarImage src={account.user.avatar_url} alt="" />}
+            <AvatarFallback>{account.user.full_name.slice(0, 1).toUpperCase()}</AvatarFallback>
+          </Avatar>
+          <Button
+            className="profile-photo-button"
+            type="button"
+            variant="secondary"
+            size="icon"
+            aria-label="Upload profile photo"
+            disabled={uploading}
+            onClick={() => photoInput.current?.click()}
+          >
+            <Camera size={16} aria-hidden="true" />
+          </Button>
+          <input
+            ref={photoInput}
+            className="sr-only"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            aria-label="Choose profile photo"
+            onChange={(event) => void uploadPhoto(event.target.files?.[0])}
+          />
         </div>
-      </header>
-      <AccountState loading={loading} error={error} />
-      {account && (
-        <div className="profile-page">
-          {Number(account.reversal_debt) > 0 && (
-            <Alert className="state" role="status">
-              <AlertDescription>
-                A provider reversal created a {formatMoney(account.reversal_debt, account.withdrawal_summary.usd_bdt_rate)} balance debt. Future approved earnings will clear it before becoming withdrawable.
-              </AlertDescription>
-            </Alert>
-          )}
-          <Card className="panel profile-hero-card">
-            <div className="profile-hero-identity">
-              <div className="profile-photo-wrap">
-                <Avatar className="profile-photo" aria-hidden="true">
-                  {account.user.avatar_url && <AvatarImage src={account.user.avatar_url} alt="" />}
-                  <AvatarFallback>{account.user.full_name.slice(0, 1).toUpperCase()}</AvatarFallback>
-                </Avatar>
-                <Button
-                  className="profile-photo-button"
-                  type="button"
-                  variant="secondary"
-                  size="icon"
-                  aria-label="Upload profile photo"
-                  disabled={uploading}
-                  onClick={() => photoInput.current?.click()}
-                >
-                  <Camera size={16} aria-hidden="true" />
-                </Button>
-                <input
-                  ref={photoInput}
-                  className="sr-only"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  aria-label="Choose profile photo"
-                  onChange={(event) => void uploadPhoto(event.target.files?.[0])}
-                />
-              </div>
-              <div className="profile-hero-copy">
-                <span className="profile-member-label"><BadgeCheck size={14} /> WORKBIT MEMBER</span>
-                <h2>{account.user.full_name}</h2>
-                <p>{account.user.email}</p>
-                <div className="profile-hero-badges">
-                  <Badge className={`profile-status-badge ${accountIsActive ? "is-active" : "is-inactive"}`} variant="outline">{accountStatusLabel}</Badge>
-                  <Badge className={`profile-status-badge ${account.user.email_verified ? "is-verified" : "is-unverified"}`} variant="outline">
-                    {account.user.email_verified ? "Email verified" : "Email not verified"}
-                  </Badge>
-                </div>
-              </div>
-              <Button className="profile-settings-link" variant="outline" asChild>
-                <Link href="/settings">Account settings <ArrowUpRight size={15} /></Link>
-              </Button>
-            </div>
-            <div className="profile-hero-footer">
-              <span>Member since <strong>{new Date(account.user.created_at).toLocaleDateString()}</strong></span>
-              <span>Country <strong>{account.user.country}</strong></span>
-              {photoMessage && <span className="profile-photo-message" role="status">{photoMessage}</span>}
-              {uploading && <span className="profile-photo-message" role="status">Uploading photo…</span>}
-            </div>
-          </Card>
-
-          <section className="profile-balance-grid" aria-label="Wallet summary">
-            <Card className="profile-balance-card is-primary">
-              <span className="profile-balance-icon"><WalletCards size={17} /></span>
-              <p>Total wallet balance</p>
-              <strong>{formatMoney(account.available_balance, account.withdrawal_summary.usd_bdt_rate)}</strong>
-              <small>{account.withdrawal_summary.usd_bdt_rate ? `1 WBC = ৳${WBC_VALUE_BDT.toFixed(2)} · deposit and earnings combined` : "WBC estimate unavailable until the USD/BDT rate is configured"}</small>
-            </Card>
-            <Card className="profile-balance-card">
-              <span className="profile-balance-icon is-violet"><WalletCards size={17} /></span>
-              <p>Deposit balance</p>
-              <strong>{formatMoney(account.deposit_balance, account.withdrawal_summary.usd_bdt_rate)}</strong>
-              <small>For package purchases only</small>
-            </Card>
-            <Card className="profile-balance-card">
-              <span className="profile-balance-icon is-green"><ArrowUpRight size={17} /></span>
-              <p>Earning balance</p>
-              <strong>{formatMoney(account.earning_balance, account.withdrawal_summary.usd_bdt_rate)}</strong>
-              <small>Can be withdrawn or used for packages</small>
-            </Card>
-            <Card className="profile-balance-card">
-              <span className="profile-balance-icon is-green"><ArrowUpRight size={17} /></span>
-              <p>Total earnings</p>
-              <strong>{formatMoney(account.lifetime_earned, account.withdrawal_summary.usd_bdt_rate)}</strong>
-              <small>Recorded on your wallet ledger</small>
-            </Card>
-            <Card className="profile-balance-card">
-              <span className="profile-balance-icon is-amber"><WalletCards size={17} /></span>
-              <p>Total withdrawn</p>
-              <strong>{formatMoney(account.lifetime_withdrawn, account.withdrawal_summary.usd_bdt_rate)}</strong>
-              <small>Completed withdrawals</small>
-            </Card>
-            <Card className="profile-balance-card">
-              <span className="profile-balance-icon is-violet"><WalletCards size={17} /></span>
-              <p>Pending balance</p>
-              <strong>{formatMoney(account.pending_balance, account.withdrawal_summary.usd_bdt_rate)}</strong>
-              <small>Awaiting validation</small>
-            </Card>
-          </section>
-
-          <section className="profile-details-grid">
-            <Card className="panel profile-detail-card">
-              <div className="profile-section-heading">
-                <div><p className="eyebrow">INVITE & EARN</p><h2>Your referral program</h2></div>
-              </div>
-              <p className="profile-section-copy">Earn 20% on a referred member’s first package, then 5% on each later package after payment approval. Referral rewards are added to your wallet and appear in earnings history.</p>
-              <label className="profile-field-label" htmlFor="profile-referral-link">Your referral link</label>
-              <div className="profile-referral-link">
-                <input id="profile-referral-link" readOnly value={account.user.referral_url} onFocus={(event) => event.currentTarget.select()} />
-                <Button className="secondary-button" variant="outline" type="button" onClick={() => void copyReferralLink()}>
-                  <Copy size={14} /> Copy
-                </Button>
-              </div>
-              {referralMessage && <p className="profile-feedback" role="status">{referralMessage}</p>}
-              <div className="profile-referral-stats">
-                <div><strong>{account.stats.referrals}</strong><span>Total referrals</span></div>
-                <div><strong>{account.stats.active_referrals}</strong><span>Package members</span></div>
-                <div><strong>{formatMoney(account.stats.referral_earnings, account.withdrawal_summary.usd_bdt_rate)}</strong><span>Referral income</span></div>
-              </div>
-              <p className="profile-pending-referral">Pending referral earnings <strong>{formatMoney(account.stats.pending_referral_earnings, account.withdrawal_summary.usd_bdt_rate)}</strong></p>
-            </Card>
-
-            <Card className="panel profile-package-card">
-              <span className="profile-package-icon"><WalletCards size={19} /></span>
-              <p className="eyebrow">OPTIONAL PACKAGE</p>
-              <h2>
-                {account.user.status !== "ACTIVE"
-                  ? "Account access unavailable"
-                  : packageActive
-                  ? "Your optional package is active"
-                  : account.package_purchase_status === "PENDING"
-                    ? "Optional package payment under review"
-                    : "No package required"}
-              </h2>
-              <p>
-                {account.user.status !== "ACTIVE"
-                  ? "Please contact WorkBit support to resolve your account status before using earning features."
-                  : packageActive
-                  ? `Your optional package is active${account.package_expires_at ? ` until ${new Date(account.package_expires_at).toLocaleDateString()}` : ""}. You can still use eligible offers without a package.`
-                  : account.package_purchase_status === "PENDING"
-                    ? "This optional package payment is waiting for admin review. You can still use eligible offers without it."
-                    : "Buying a package is optional. Eligible provider offers are available without package activation."}
-              </p>
-              {!packageActive && account.package_purchase_status !== "PENDING" && (
-                <Button className="profile-settings-link" variant="outline" asChild><Link href="/packages">View packages <ArrowUpRight size={15} /></Link></Button>
-              )}
-            </Card>
-          </section>
-
-          <Card className="panel profile-account-card">
-            <div className="profile-section-heading">
-              <div><p className="eyebrow">ACCOUNT DETAILS</p><h2>Your information</h2></div>
-            </div>
-            <dl className="account-details">
-              <div><dt>Account status</dt><dd>{accountStatusLabel}</dd></div>
-              <div><dt>Email address</dt><dd className="profile-email-value">{account.user.email}</dd></div>
-              <div><dt>Country</dt><dd>{account.user.country}</dd></div>
-              <div><dt>Referral code</dt><dd>{account.user.referral_code}</dd></div>
-              <div><dt>Minimum withdrawal</dt><dd>{account.withdrawal_summary.enabled ? formatMoney(account.withdrawal_summary.minimum_amount, account.withdrawal_summary.usd_bdt_rate) : "Currently unavailable"}</dd></div>
-            </dl>
-          </Card>
+        <div className="profile-hero-copy">
+          <span className="profile-member-label"><BadgeCheck size={14} /> WORKBIT MEMBER</span>
+          <h2>{account.user.full_name}</h2>
+          <p>{account.user.email}</p>
+          <div className="profile-hero-badges">
+            <Badge className={`profile-status-badge ${accountIsActive ? "is-active" : "is-inactive"}`} variant="outline">{accountStatusLabel}</Badge>
+            <Badge className={`profile-status-badge ${account.user.email_verified ? "is-verified" : "is-unverified"}`} variant="outline">
+              {account.user.email_verified ? "Email verified" : "Email not verified"}
+            </Badge>
+          </div>
         </div>
-      )}
-    </Shell>
+      </div>
+      <div className="profile-hero-footer">
+        <span>Member since <strong>{new Date(account.user.created_at).toLocaleDateString()}</strong></span>
+        <span>Country <strong>{account.user.country}</strong></span>
+        {photoMessage && <span className="profile-photo-message" role="status">{photoMessage}</span>}
+        {uploading && <span className="profile-photo-message" role="status">Uploading photo…</span>}
+      </div>
+    </Card>
   );
 }
 
@@ -447,6 +309,11 @@ export function SettingsPage() {
           <p className="muted">Update your profile details and keep your account secure.</p>
         </div>
       </header>
+      {account && (
+        <div className="settings-profile-header">
+          <ProfileHeroCard account={account} setAccount={setAccount} />
+        </div>
+      )}
       <AccountState loading={loading} error={error} />
       {account && (
         <Card className="panel settings-card">
@@ -538,12 +405,12 @@ export function SettingsPage() {
           </div>
           <p className="settings-email">{account.user.email}</p>
           {!account.user.email_verified && (
-            <Button className="primary" type="button" onClick={resendVerification} disabled={verificationBusy}>
+            <Button className="primary settings-verification-button" type="button" onClick={resendVerification} disabled={verificationBusy}>
               {verificationBusy ? "Requesting…" : "Resend verification email"}
             </Button>
           )}
           {verificationMessage && <Alert className="inline-status" role="status"><AlertDescription>{verificationMessage}</AlertDescription></Alert>}
-          <Button className="text-link" variant="link" asChild><Link href="/forgot-password">Forgot your password? Reset by email →</Link></Button>
+          <Button className="settings-reset-button" variant="outline" asChild><Link href="/forgot-password">Forgot your password? Reset by email →</Link></Button>
         </Card>
       )}
     </Shell>

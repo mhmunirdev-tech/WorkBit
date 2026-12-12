@@ -95,7 +95,7 @@ export function AdminDashboard() {
 
       <section className="admin-dashboard-metrics" aria-label="Platform overview">
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-blue"><Users size={18} /></span><small>ALL TIME</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-green"><Users size={18} /></span><small>ALL TIME</small></div>
           <p>Total users</p>
           <strong>{data ? data.total_users.toLocaleString() : "—"}</strong>
           <small className="admin-metric-foot">Registered WorkBit accounts</small>
@@ -107,13 +107,13 @@ export function AdminDashboard() {
           <small className="admin-metric-foot">{data && data.total_users ? `${Math.round(data.active_users / data.total_users * 100)}% of all accounts` : "Users with an approved, unexpired package"}</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-amber"><Users size={18} /></span><small>NEEDS ATTENTION</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-orange"><Users size={18} /></span><small>NEEDS ATTENTION</small></div>
           <p>Pending verification</p>
           <strong>{data ? data.pending_verification.toLocaleString() : "—"}</strong>
           <small className="admin-metric-foot">Accounts awaiting email verification</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-violet"><Banknote size={18} /></span><small>USER WALLETS</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-orange"><Banknote size={18} /></span><small>USER WALLETS</small></div>
           <p>Available balance</p>
           <strong>{data ? formatMoney(data.total_wallet_balance) : "—"}</strong>
           <small className="admin-metric-foot">Combined available wallet funds</small>
@@ -131,7 +131,7 @@ export function AdminDashboard() {
           <small className="admin-metric-foot">Recorded share from approved ads</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-amber"><Banknote size={18} /></span><small>APPROVED PACKAGES</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-orange"><Banknote size={18} /></span><small>APPROVED PACKAGES</small></div>
           <p>Registered user amount</p>
           <strong>{data ? formatMoney(data.registered_user_amount) : "—"}</strong>
           <small className="admin-metric-foot">Verified package payments received</small>

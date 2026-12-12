@@ -371,8 +371,8 @@ function PayoutAccountsPanel({
               <>
                 <Label>Service
                   <Select value={method} disabled={Boolean(editingAccountId)} onValueChange={(value) => { setMethod(value as PayoutAccount["method"]); setCodeSent(false); setCode(""); }}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent portalContainer={dialogRef.current}>
+                    <SelectTrigger className="payout-service-select"><SelectValue /></SelectTrigger>
+                    <SelectContent className="payout-service-options" portalContainer={dialogRef.current}>
                       <SelectItem value="BKASH" disabled={accounts.filter((account) => account.method === "BKASH").length >= 2}>bKash ({accounts.filter((account) => account.method === "BKASH").length}/2)</SelectItem>
                       <SelectItem value="NAGAD" disabled={accounts.filter((account) => account.method === "NAGAD").length >= 2}>Nagad ({accounts.filter((account) => account.method === "NAGAD").length}/2)</SelectItem>
                     </SelectContent>

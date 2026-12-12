@@ -1,9 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpFromLine, Check, PackageCheck, Pause, Play, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUpFromLine,
+  CalendarCheck2,
+  Check,
+  PackageCheck,
+  TrendingUp,
+  WalletCards,
+  X,
+} from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { formatUsd, formatWbcFromUsd, WBC_VALUE_BDT } from "../lib/utils";
@@ -15,14 +24,6 @@ import { Input } from "./ui/input";
 import { Skeleton } from "./ui/skeleton";
 
 type Amount = string | number;
-
-type DashboardBanner = {
-  id: string;
-  title: string;
-  content: string;
-  image_url: string;
-  link_url: string | null;
-};
 
 type DashboardData = {
   available_balance: Amount;
@@ -207,123 +208,6 @@ function DashboardSkeleton() {
   );
 }
 
-function BannerCarousel({ banners }: { banners: DashboardBanner[] }) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const [activePage, setActivePage] = useState(0);
-  const [pageCount, setPageCount] = useState(1);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-
-    function updatePageCount() {
-      const element = viewportRef.current;
-      if (!element) return;
-      const maxScroll = element.scrollWidth - element.clientWidth;
-      setPageCount(maxScroll > 1 ? Math.ceil(maxScroll / element.clientWidth) + 1 : 1);
-    }
-
-    updatePageCount();
-    const observer = new ResizeObserver(updatePageCount);
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, [banners.length]);
-
-  const showPage = useCallback((page: number) => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-    viewport.scrollTo({
-      left: Math.min(maxScroll, page * viewport.clientWidth),
-      behavior: "smooth",
-    });
-    setActivePage(page);
-  }, []);
-
-  useEffect(() => {
-    if (pageCount < 2 || paused) return;
-    const timer = window.setInterval(() => {
-      showPage((activePage + 1) % pageCount);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [activePage, pageCount, paused, showPage]);
-
-  if (banners.length === 0) return null;
-
-  function syncActivePage() {
-    const viewport = viewportRef.current;
-    if (!viewport || pageCount < 2) return;
-    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
-    if (maxScroll <= 0) {
-      setActivePage(0);
-      return;
-    }
-    const isLastPage = maxScroll - viewport.scrollLeft <= 1;
-    const visiblePage = Math.floor(viewport.scrollLeft / viewport.clientWidth);
-    setActivePage(isLastPage ? pageCount - 1 : Math.min(visiblePage, pageCount - 1));
-  }
-
-  return (
-    <section className="dashboard-banner-section" aria-label="WorkBit announcements">
-      <div className="dashboard-banner-heading">
-        <div><p className="eyebrow">WORKBIT UPDATES</p><h2>Announcements</h2></div>
-        {pageCount > 1 && (
-          <div className="dashboard-banner-controls" aria-label="Banner controls">
-            <Button variant="ghost" size="icon" type="button" aria-label="Previous banners" onClick={() => showPage((activePage - 1 + pageCount) % pageCount)}>
-              <ArrowLeft size={17} />
-            </Button>
-            <div className="dashboard-banner-dots" role="group" aria-label="Choose a banner group">
-              {Array.from({ length: pageCount }, (_, index) => (
-                <button
-                  key={index}
-                  className={`dashboard-banner-dot${index === activePage ? " is-active" : ""}`}
-                  type="button"
-                  aria-label={`Show banner group ${index + 1}`}
-                  aria-pressed={index === activePage}
-                  onClick={() => showPage(index)}
-                />
-              ))}
-            </div>
-            <Button variant="ghost" size="icon" type="button" aria-label="Next banners" onClick={() => showPage((activePage + 1) % pageCount)}>
-              <ArrowRight size={17} />
-            </Button>
-            <Button variant="ghost" size="icon" type="button" aria-label={paused ? "Resume automatic banner rotation" : "Pause automatic banner rotation"} onClick={() => setPaused((value) => !value)}>
-              {paused ? <Play size={15} /> : <Pause size={15} />}
-            </Button>
-          </div>
-        )}
-      </div>
-      <div className="dashboard-banner-viewport" ref={viewportRef} onScroll={syncActivePage}>
-        <div className="dashboard-banner-track">
-          {banners.map((banner) => {
-            const cardContent = (
-              <>
-                <div className="dashboard-banner-art">
-                  <Image className="dashboard-banner-image" src={banner.image_url} alt="" width={1600} height={900} unoptimized />
-                </div>
-                <div className="dashboard-banner-copy">
-                  <span className="dashboard-banner-brand">WORKBIT UPDATE</span>
-                  <h3>{banner.title}</h3>
-                  {banner.content && <p>{banner.content}</p>}
-                  {banner.link_url && <span className="dashboard-banner-card-link">View announcement <ArrowRight size={14} /></span>}
-                </div>
-              </>
-            );
-            return banner.link_url ? (
-              <a className="dashboard-banner-card" href={banner.link_url} key={banner.id}>
-                {cardContent}
-              </a>
-            ) : (
-              <article className="dashboard-banner-card" key={banner.id}>{cardContent}</article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function EarningsChart({
   points,
   usdBdtRate,
@@ -412,9 +296,6 @@ export function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [referralMessage, setReferralMessage] = useState("");
-  const [banners, setBanners] = useState<DashboardBanner[]>([]);
-  const [bannerError, setBannerError] = useState("");
-
   useEffect(() => {
     let active = true;
     async function refreshDashboard() {
@@ -445,22 +326,6 @@ export function Dashboard() {
       window.removeEventListener(WALLET_UPDATED_EVENT, refreshIfVisible);
       window.removeEventListener("focus", refreshIfVisible);
       document.removeEventListener("visibilitychange", refreshIfVisible);
-    };
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    api<DashboardBanner[]>("/dashboard/banners")
-      .then((result) => {
-        if (active) setBanners(result);
-      })
-      .catch((reason: unknown) => {
-        if (active) {
-          setBannerError(reason instanceof Error ? reason.message : "Announcements could not be loaded.");
-        }
-      });
-    return () => {
-      active = false;
     };
   }, []);
 
@@ -525,13 +390,6 @@ export function Dashboard() {
   return (
     <Shell user={data.user}>
       <div className="dashboard-page">
-        {banners.length > 0 && <BannerCarousel banners={banners} />}
-        {bannerError && (
-          <Alert className="state error-state" variant="destructive" role="alert">
-            <AlertDescription>{bannerError}</AlertDescription>
-          </Alert>
-        )}
-
         <header className="dashboard-welcome">
           <div className="welcome-copy">
             <p className="eyebrow">{displayDate}</p>
@@ -563,7 +421,6 @@ export function Dashboard() {
 
         <div className="dashboard-section-heading">
           <div><p className="eyebrow">START HERE</p><h2>Understand your earning journey</h2></div>
-          <p>Use this guide and today&apos;s progress card to see what to do next. Rewards appear after provider verification.</p>
         </div>
         <GettingStarted userId={data.user.id} />
         <DailyChallenge
@@ -574,29 +431,28 @@ export function Dashboard() {
 
         <div className="dashboard-section-heading dashboard-section-heading-compact">
           <div><p className="eyebrow">YOUR MONEY</p><h2>Balance overview</h2></div>
-          <p>Only approved earning activity is shown as withdrawable.</p>
         </div>
         <section className="dashboard-metrics" aria-label="Earnings and withdrawals">
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-green" aria-hidden="true">✧</span>
+            <span className="metric-icon icon-green" aria-hidden="true"><WalletCards size={22} strokeWidth={1.8} /></span>
             <p>Earning balance</p>
             <h2>{money(data.earning_balance, data.withdrawal_summary.usd_bdt_rate)}</h2>
             <small>{data.withdrawal_summary.usd_bdt_rate ? `1 WBC = ৳${WBC_VALUE_BDT.toFixed(2)} · based on current withdrawal rate` : "WBC estimate unavailable until the USD/BDT rate is configured"}</small>
           </article></Card>
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-green" aria-hidden="true">✧</span>
+            <span className="metric-icon icon-green" aria-hidden="true"><CalendarCheck2 size={22} strokeWidth={1.8} /></span>
             <p>Earned today</p>
             <h2>{money(data.stats.today_earnings, data.withdrawal_summary.usd_bdt_rate)}</h2>
             <small>Approved ledger credits</small>
           </article></Card>
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-violet" aria-hidden="true">✧</span>
+            <span className="metric-icon icon-orange" aria-hidden="true"><TrendingUp size={22} strokeWidth={1.8} /></span>
             <p>Total earnings</p>
             <h2>{money(data.lifetime_earned, data.withdrawal_summary.usd_bdt_rate)}</h2>
             <small>Recorded by WorkBit</small>
           </article></Card>
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-slate" aria-hidden="true">↙</span>
+            <span className="metric-icon icon-orange" aria-hidden="true"><ArrowDownToLine size={22} strokeWidth={1.8} /></span>
             <p>Total withdrawn</p>
             <h2>{money(data.lifetime_withdrawn, data.withdrawal_summary.usd_bdt_rate)}</h2>
             <small>Completed wallet movements</small>
@@ -605,7 +461,6 @@ export function Dashboard() {
 
         <div className="dashboard-section-heading dashboard-section-heading-compact">
           <div><p className="eyebrow">ACTIVITY & COMMUNITY</p><h2>Keep earning with confidence</h2></div>
-          <p>Share WorkBit with people you trust and review your verified activity over time.</p>
         </div>
         <section className="dashboard-community-grid" aria-label="Referral and verified earnings">
           <Card className="panel referral-panel" asChild><article>
@@ -625,15 +480,12 @@ export function Dashboard() {
               <div><strong>{money(data.stats.referral_earnings, data.withdrawal_summary.usd_bdt_rate)}</strong><span>Referral income</span></div>
             </div>
             <Button className="share-button" variant="secondary" type="button" onClick={shareReferralLink}>Share invite <span aria-hidden="true">↗</span></Button>
-            <Button className="referral-details-button" variant="link" asChild><Link href="/referrals">View referral details</Link></Button>
+            <Button className="referral-details-button" variant="link" asChild><Link href="/referrals">View referral details <ArrowRight size={16} aria-hidden="true" /></Link></Button>
             {referralMessage && <Alert className="inline-status" role="status"><AlertDescription>{referralMessage}</AlertDescription></Alert>}
           </article></Card>
           <EarningsChart points={data.earnings_chart} usdBdtRate={data.withdrawal_summary.usd_bdt_rate} />
         </section>
 
-        <footer className="dashboard-footer">
-          Offer completion and rewards depend on eligibility, provider confirmation, and WorkBit validation. Displayed rewards are not guaranteed payments.
-        </footer>
       </div>
     </Shell>
   );

@@ -1,0 +1,2062 @@
+:root {
+  --brand-green: #6ca12b;
+  --brand-green-dark: #5a8624;
+  --brand-green-deep: #26351f;
+  --brand-green-soft: #f0f7e7;
+  --brand-green-wash: #f7faef;
+  --brand-orange: #f29a3d;
+  --brand-orange-dark: #d87920;
+  --brand-orange-soft: #fff3e5;
+  --brand-ink: #26351f;
+  --brand-muted: #6f8178;
+  --brand-line: #e2eccf;
+  --brand-surface: #ffffff;
+  --brand-page: #f8fbf2;
+  --brand-radius: 20px;
+  --brand-shadow: 0 12px 30px rgba(76, 108, 33, .08), 0 2px 6px rgba(76, 108, 33, .04);
+  --brand-shadow-hover: 0 20px 42px rgba(76, 108, 33, .13), 0 4px 10px rgba(76, 108, 33, .06);
+}
+
+html,
+body {
+  background: var(--brand-page);
+  color: var(--brand-ink);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.app-shell,
+.admin-app-shell {
+  background:
+    radial-gradient(circle at 82% 0, rgba(242, 154, 61, .08), transparent 26rem),
+    linear-gradient(180deg, var(--brand-page) 0%, #fff 55%, var(--brand-green-wash) 100%);
+}
+
+.app-sidebar {
+  background: linear-gradient(180deg, #0a4937 0%, #063326 100%);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 10px 0 30px rgba(7, 81, 61, .12);
+}
+
+.app-sidebar .brand i,
+.admin-sidebar .brand i {
+  background: linear-gradient(135deg, var(--brand-orange), #ffc476);
+  color: var(--brand-green-deep);
+  box-shadow: 0 6px 16px rgba(242, 154, 61, .26);
+}
+
+.app-nav-link:hover,
+.app-nav-link.is-active {
+  background: rgba(108, 161, 43, .2);
+  color: #fff;
+}
+
+.app-nav-link.is-active {
+  box-shadow: inset 3px 0 var(--brand-orange), 0 6px 18px rgba(7, 81, 61, .12);
+}
+
+.nav-icon {
+  color: #9ed9c4;
+}
+
+.app-content,
+.admin-app-content {
+  background:
+    radial-gradient(circle at 100% 0, rgba(242, 154, 61, .07), transparent 24rem),
+    transparent;
+}
+
+.app-shell > .app-content {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.app-shell > .app-content:not(.admin-app-content) > :not(.dashboard-topbar):not(.dashboard-site-footer) {
+  flex: 1 0 auto;
+}
+
+.dashboard-site-footer {
+  display: grid;
+  grid-template-columns: minmax(175px, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 28px;
+  width: 100%;
+  margin-top: 40px;
+  padding: 28px 0 4px;
+  border-top: 1px solid var(--brand-line);
+  color: var(--brand-muted);
+  font-size: 10px;
+}
+
+.dashboard-site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.dashboard-site-footer-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-orange));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.dashboard-site-footer-brand > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.dashboard-site-footer-brand strong {
+  color: var(--brand-green-deep);
+  font-size: 12px;
+  letter-spacing: -.1px;
+}
+
+.dashboard-site-footer-brand small {
+  color: var(--brand-muted);
+  font-size: 9px;
+}
+
+.dashboard-site-footer p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dashboard-site-footer nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.dashboard-site-footer a {
+  color: var(--brand-green-dark);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.dashboard-site-footer a:hover {
+  color: var(--brand-orange-dark);
+}
+
+.wallet-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.app-content .wallet-page > .top {
+  margin-bottom: 0;
+}
+
+.app-content .wallet-page > .top > div:first-child {
+  max-width: 520px;
+}
+
+.app-content .wallet-page > .top .muted {
+  max-width: 420px;
+}
+
+.app-content .wallet-page > .top .welcome-actions {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.app-content .wallet-page > :not(:first-child) {
+  margin-top: 24px !important;
+}
+
+.app-content .wallet-page > .stats {
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app-content .wallet-page .wallet-withdrawal-management {
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .app-content .wallet-page > :not(:first-child) {
+    margin-top: 20px !important;
+  }
+
+  .app-content .wallet-page > .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-site-footer {
+    grid-template-columns: 1fr auto;
+  }
+
+  .dashboard-site-footer p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: 3;
+  }
+
+  .dashboard-site-footer nav {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-content .wallet-page > :not(:first-child) {
+    margin-top: 16px !important;
+  }
+
+  .app-content .wallet-page > .stats {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-site-footer {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 22px;
+  }
+
+  .dashboard-site-footer nav {
+    justify-content: flex-start;
+    gap: 11px 15px;
+  }
+}
+
+.dashboard-page,
+.admin-dashboard-page,
+.admin-analytics-page {
+  min-width: 0;
+}
+
+.dashboard-welcome,
+.dashboard-section-heading {
+  gap: 28px;
+}
+
+.dashboard-welcome {
+  margin-bottom: 30px;
+}
+
+.welcome-copy h1,
+.admin-dashboard-header h1 {
+  color: var(--brand-ink);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.welcome-copy h1 span {
+  color: var(--brand-orange);
+}
+
+.welcome-copy > p:not(.eyebrow),
+.dashboard-section-heading > p,
+.admin-dashboard-header p:not(.eyebrow) {
+  color: var(--brand-muted);
+}
+
+.eyebrow,
+.welcome-copy .eyebrow,
+.dashboard-section-heading .eyebrow,
+.admin-dashboard-page .eyebrow {
+  color: var(--brand-green-dark) !important;
+  font-weight: 800;
+  letter-spacing: 1.35px;
+}
+
+.dashboard-metrics,
+.admin-dashboard-metrics {
+  gap: 18px;
+}
+
+.dashboard-metric,
+.admin-dashboard-metric,
+.app-content .panel,
+.admin-app-content .admin-dashboard-queue,
+.admin-app-content .admin-dashboard-shortcut,
+.admin-app-content .admin-analytics-panel,
+.ui-card {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  background: linear-gradient(145deg, #fff 0%, #fbfefc 100%) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+
+.dashboard-metric,
+.admin-dashboard-metric {
+  min-height: 158px;
+  padding: 22px !important;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.dashboard-metric::before,
+.admin-dashboard-metric::before {
+  position: absolute;
+  top: 0;
+  right: 22px;
+  left: 22px;
+  height: 3px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(90deg, var(--brand-green), #a8cf6d);
+  content: "";
+}
+
+.dashboard-metric:nth-child(2)::before,
+.admin-dashboard-metric:nth-child(3)::before,
+.admin-dashboard-metric:nth-child(7)::before {
+  background: linear-gradient(90deg, var(--brand-orange-dark), #ffc477);
+}
+
+.dashboard-metric:nth-child(3)::before,
+.admin-dashboard-metric:nth-child(2)::before,
+.admin-dashboard-metric:nth-child(5)::before {
+  background: linear-gradient(90deg, #32b889, #9be4c5);
+}
+
+.dashboard-metric:nth-child(4)::before,
+.admin-dashboard-metric:nth-child(4)::before,
+.admin-dashboard-metric:nth-child(6)::before {
+  background: linear-gradient(90deg, #e18b32, #ffd28f);
+}
+
+.dashboard-metric:hover,
+.admin-dashboard-metric:hover,
+.app-content .panel:hover,
+.admin-app-content .admin-dashboard-queue:hover,
+.admin-app-content .admin-dashboard-shortcut:hover {
+  transform: translateY(-3px);
+  border-color: #b9dfce !important;
+  box-shadow: var(--brand-shadow-hover) !important;
+}
+
+.dashboard-metric p,
+.admin-dashboard-metric p {
+  color: var(--brand-muted) !important;
+  font-weight: 700;
+}
+
+.dashboard-metric h2,
+.admin-dashboard-metric strong,
+.app-content .stat h2 {
+  color: var(--brand-ink) !important;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-metric small,
+.admin-dashboard-metric .admin-metric-foot {
+  color: #81938a !important;
+}
+
+.metric-icon,
+.admin-metric-icon {
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .75), 0 6px 14px rgba(76, 108, 33, .08);
+}
+
+.icon-green,
+.admin-icon-green {
+  background: var(--brand-green-soft) !important;
+  color: var(--brand-green-dark) !important;
+}
+
+.icon-orange,
+.admin-icon-orange {
+  background: var(--brand-orange-soft) !important;
+  color: var(--brand-orange-dark) !important;
+}
+
+.icon-orange,
+.admin-icon-orange,
+.profile-balance-icon.is-orange,
+.icon-slate,
+.admin-icon-slate {
+  background: var(--brand-orange-soft) !important;
+  color: var(--brand-orange-dark) !important;
+}
+
+.dashboard-wallet-balance,
+.dashboard-topbar,
+.dashboard-account-dropdown {
+  border-color: var(--brand-line) !important;
+  background: rgba(255, 255, 255, .88) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+
+.dashboard-wallet-icon,
+.dashboard-topbar-avatar {
+  border-color: #ccebdd !important;
+  background: var(--brand-green-soft) !important;
+  color: var(--brand-green-dark) !important;
+}
+
+.dashboard-cta.withdraw-cta,
+.app-content .primary,
+.admin-app-content .ui-button.primary,
+.landing .primary {
+  border: 0 !important;
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark)) !important;
+  box-shadow: 0 8px 18px rgba(108, 161, 43, .2) !important;
+  color: #fff !important;
+}
+
+.dashboard-cta.withdraw-cta:hover,
+.app-content .primary:hover,
+.admin-app-content .ui-button.primary:hover,
+.landing .primary:hover {
+  background: linear-gradient(135deg, var(--brand-green-dark), var(--brand-green)) !important;
+  box-shadow: 0 12px 24px rgba(108, 161, 43, .26) !important;
+}
+
+.dashboard-cta.deposit-cta,
+.app-content .secondary-button,
+.admin-app-content .ui-button.secondary-button {
+  border-color: #f0c995 !important;
+  background: var(--brand-orange-soft) !important;
+  color: var(--brand-orange-dark) !important;
+}
+
+.dashboard-cta.deposit-cta:hover,
+.app-content .secondary-button:hover,
+.admin-app-content .ui-button.secondary-button:hover {
+  border-color: var(--brand-orange) !important;
+  background: #ffecd4 !important;
+}
+
+.dashboard-community-grid > *,
+.dashboard-page .referral-panel,
+.dashboard-page .earnings-panel {
+  min-width: 0;
+}
+
+.dashboard-page .referral-panel,
+.dashboard-page .earnings-panel,
+.app-content :is(.table-panel, .reward-list, .tableCard) {
+  border-color: var(--brand-line) !important;
+  border-radius: var(--brand-radius) !important;
+  background: linear-gradient(145deg, #fff 0%, #fbfefc 100%) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+
+.dashboard-page .referral-emblem {
+  background: var(--brand-orange-soft) !important;
+  color: var(--brand-orange-dark) !important;
+}
+
+.dashboard-page .referral-stats > div {
+  border-color: var(--brand-line) !important;
+  background: var(--brand-green-wash) !important;
+}
+
+.dashboard-page .referral-stats strong {
+  color: var(--brand-green-dark) !important;
+}
+
+.dashboard-page .share-button {
+  background: var(--brand-orange-soft) !important;
+  color: var(--brand-orange-dark) !important;
+}
+
+.admin-dashboard-header {
+  border-color: var(--brand-line) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(242, 154, 61, .2), transparent 13rem),
+    linear-gradient(135deg, #fff 0%, #f4fbf7 70%, #e9f8f0 100%) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+
+.admin-dashboard-live {
+  border-color: #ccebdd !important;
+  background: var(--brand-green-soft) !important;
+  color: var(--brand-green-dark);
+}
+
+.admin-dashboard-live span {
+  background: var(--brand-orange) !important;
+}
+
+.admin-app-content .admin-dashboard-shortcut {
+  background:
+    radial-gradient(circle at 100% 0, rgba(242, 154, 61, .14), transparent 12rem),
+    linear-gradient(145deg, #fff, var(--brand-green-wash)) !important;
+}
+
+.landing {
+  --landing-green-primary: var(--brand-green);
+  --landing-green: #a8cf6d;
+  --landing-orange: var(--brand-orange);
+  background: #fff !important;
+}
+
+.landing-brand i {
+  background: linear-gradient(135deg, var(--brand-orange), #ffc476) !important;
+}
+
+.landing .eyebrow,
+.landing .text-link,
+.landing .category-chips a span,
+.landing .secondary span {
+  color: var(--brand-green-dark) !important;
+}
+
+.landing .hero h1 span {
+  color: var(--brand-green) !important;
+}
+
+.marketplace-hero {
+  border-color: var(--brand-line) !important;
+  background:
+    radial-gradient(circle at 92% 0, rgba(242, 154, 61, .16), transparent 13rem),
+    linear-gradient(135deg, #fff, var(--brand-green-wash)) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.app-content input:focus-visible,
+.admin-app-content input:focus-visible,
+.admin-app-content textarea:focus-visible {
+  border-color: var(--brand-green) !important;
+  box-shadow: 0 0 0 3px rgba(108, 161, 43, .14) !important;
+  outline: 0;
+}
+
+@media (max-width: 900px) {
+  .app-content,
+  .admin-app-content {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .dashboard-welcome {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .welcome-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-content,
+  .admin-app-content {
+    padding: 24px 16px 20px;
+  }
+
+  .dashboard-metrics,
+  .admin-dashboard-metrics {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-metric,
+  .admin-dashboard-metric {
+    min-height: 138px;
+    padding: 19px !important;
+  }
+
+  .dashboard-community-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dashboard-section-heading > p {
+    max-width: 100%;
+  }
+}
+
+/* Shared page rhythm and responsive card grids. */
+.app-content,
+.admin-app-content,
+.app-content > *,
+.admin-app-content > * {
+  min-width: 0;
+}
+
+.app-content > :is(
+  .dashboard-page,
+  .profile-page,
+  .marketplace-page,
+  .admin-marketplace-page,
+  .admin-dashboard-page,
+  .admin-analytics-page,
+  .admin-withdrawals-page,
+  .admin-package-page,
+  .admin-earning-packages-page,
+  .admin-banners-page,
+  .admin-users-page,
+  .admin-console-page,
+  .admin-provider-performance
+),
+.admin-app-content > :is(
+  .dashboard-page,
+  .profile-page,
+  .marketplace-page,
+  .admin-marketplace-page,
+  .admin-dashboard-page,
+  .admin-analytics-page,
+  .admin-withdrawals-page,
+  .admin-package-page,
+  .admin-earning-packages-page,
+  .admin-banners-page,
+  .admin-users-page,
+  .admin-console-page,
+  .admin-provider-performance
+) {
+  min-width: 0;
+  width: 100%;
+}
+
+.dashboard-page,
+.profile-page,
+.admin-dashboard-page,
+.admin-analytics-page,
+.admin-withdrawals-page,
+.admin-package-page,
+.admin-earning-packages-page,
+.admin-banners-page,
+.admin-users-page,
+.admin-console-page,
+.admin-provider-performance,
+.admin-marketplace-page {
+  gap: 24px;
+}
+
+.dashboard-metrics,
+.admin-dashboard-metrics,
+.profile-balance-grid,
+.withdrawal-summary-grid,
+.referral-stats,
+.support-page-grid,
+.referrals-page-grid,
+.payout-account-grid,
+.marketplace-product-grid,
+.offer-grid,
+.admin-user-summary,
+.admin-earning-package-grid,
+.admin-package-purchase-grid,
+.admin-banner-items {
+  gap: 18px !important;
+}
+
+.dashboard-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dashboard-community-grid,
+.admin-dashboard-lower,
+.admin-analytics-panels,
+.admin-banners-layout,
+.admin-marketplace-layout,
+.admin-support-grid,
+.marketplace-cart-layout {
+  gap: 22px !important;
+}
+
+.profile-details-grid,
+.admin-deposit-details,
+.admin-marketplace-form-grid,
+.admin-marketplace-media-grid {
+  gap: 18px !important;
+}
+
+.app-content :is(
+  .panel,
+  .dashboard-metric,
+  .profile-balance-card,
+  .profile-detail-card,
+  .profile-package-card,
+  .profile-account-card,
+  .admin-dashboard-metric,
+  .admin-dashboard-queue,
+  .admin-dashboard-shortcut,
+  .admin-analytics-panel,
+  .admin-banner-form-card,
+  .admin-banner-item,
+  .admin-marketplace-form-card,
+  .admin-marketplace-list-card,
+  .admin-marketplace-orders-card,
+  .marketplace-product-card,
+  .marketplace-order-card,
+  .payout-account-card
+),
+.admin-app-content :is(
+  .panel,
+  .dashboard-metric,
+  .admin-dashboard-metric,
+  .admin-dashboard-queue,
+  .admin-dashboard-shortcut,
+  .admin-analytics-panel,
+  .admin-banner-form-card,
+  .admin-banner-item,
+  .admin-marketplace-form-card,
+  .admin-marketplace-list-card,
+  .admin-marketplace-orders-card,
+  .marketplace-product-card,
+  .marketplace-order-card
+) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-content .top > *,
+.admin-app-content .top > *,
+.panel-heading > *,
+.admin-section-heading > *,
+.admin-dashboard-header > *,
+.admin-dashboard-header-actions > * {
+  min-width: 0;
+}
+
+.app-content :is(.panel, .dashboard-metric, .admin-dashboard-metric),
+.admin-app-content :is(.panel, .admin-dashboard-metric) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-balance-grid,
+  .admin-user-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-marketplace-layout,
+  .admin-banners-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .offer-grid.is-compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-community-grid,
+  .admin-dashboard-lower,
+  .admin-analytics-panels,
+  .admin-support-grid,
+  .marketplace-cart-layout,
+  .profile-details-grid,
+  .referrals-page-grid,
+  .support-page-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .app-content .top,
+  .admin-app-content .top,
+  .panel-heading,
+  .admin-section-heading,
+  .admin-dashboard-header,
+  .admin-dashboard-header-actions,
+  .payout-accounts-heading {
+    gap: 14px;
+  }
+
+  .admin-user-filters {
+    grid-template-columns: minmax(0, 1fr) 160px;
+  }
+
+  .offer-grid.is-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .app-content :is(.panel, .profile-detail-card, .profile-package-card, .profile-account-card),
+  .admin-app-content :is(.panel, .admin-analytics-section) {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard-metrics,
+  .admin-dashboard-metrics,
+  .profile-balance-grid,
+  .withdrawal-summary-grid,
+  .admin-user-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .admin-user-filters,
+  .admin-deposit-details,
+  .admin-marketplace-form-grid,
+  .admin-marketplace-media-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-dashboard-header-actions,
+  .welcome-actions,
+  .payout-accounts-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-dashboard-header-actions .ui-button,
+  .welcome-actions .ui-button,
+  .payout-accounts-heading .ui-button {
+    width: 100%;
+  }
+
+  .offer-grid,
+  .offer-grid.is-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-content .panel,
+  .admin-app-content .panel {
+    border-radius: 16px;
+  }
+
+  .app-content :is(table, .data-table),
+  .admin-app-content :is(table, .data-table) {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-metrics,
+  .admin-dashboard-metrics,
+  .profile-balance-grid,
+  .withdrawal-summary-grid,
+  .admin-user-summary,
+  .offer-grid,
+  .offer-grid.is-compact,
+  .referral-stats {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .dashboard-metrics,
+  .admin-dashboard-metrics,
+  .profile-balance-grid,
+  .withdrawal-summary-grid,
+  .referral-stats {
+    gap: 12px !important;
+  }
+
+  .app-content .top,
+  .admin-app-content .top,
+  .panel-heading,
+  .admin-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .app-content .top .text-link,
+  .admin-app-content .top .text-link,
+  .panel-heading > .text-link {
+    align-self: flex-start;
+  }
+
+  .app-content :is(.panel, .dashboard-metric, .admin-dashboard-metric),
+  .admin-app-content :is(.panel, .admin-dashboard-metric) {
+    padding: 17px !important;
+  }
+}
+
+/* Unified modern button system. */
+.ui-button,
+.app-content button,
+.admin-app-content button,
+.landing button {
+  font-family: inherit;
+  font-weight: 750;
+  letter-spacing: .01em;
+}
+
+.ui-button {
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 7px 16px rgba(108, 161, 43, .12);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.ui-button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.ui-button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+.ui-button:focus-visible,
+.app-content button:focus-visible,
+.admin-app-content button:focus-visible,
+.landing button:focus-visible {
+  outline: 3px solid rgba(242, 154, 61, .28);
+  outline-offset: 3px;
+}
+
+.ui-button-default,
+.ui-button.primary,
+.app-content .primary,
+.admin-app-content .ui-button.primary,
+.landing .primary,
+.marketplace-add-button,
+.payout-add-button {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-dark) 55%, var(--brand-orange) 130%) !important;
+  box-shadow: 0 10px 22px rgba(108, 161, 43, .22), inset 0 1px rgba(255, 255, 255, .2) !important;
+  color: #fff !important;
+}
+
+.ui-button-default:not(:disabled):hover,
+.ui-button.primary:not(:disabled):hover,
+.app-content .primary:not(:disabled):hover,
+.admin-app-content .ui-button.primary:not(:disabled):hover,
+.landing .primary:not(:disabled):hover,
+.marketplace-add-button:not(:disabled):hover,
+.payout-add-button:not(:disabled):hover {
+  background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 55%, var(--brand-orange) 125%) !important;
+  box-shadow: 0 14px 28px rgba(108, 161, 43, .28), inset 0 1px rgba(255, 255, 255, .22) !important;
+}
+
+.ui-button-outline,
+.dashboard-cta.deposit-cta,
+.app-content .secondary-button,
+.admin-app-content .ui-button.secondary-button,
+.marketplace-share-button {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(#fff, #f4fbf8) padding-box,
+    linear-gradient(135deg, var(--brand-green), var(--brand-orange)) border-box !important;
+  box-shadow: 0 7px 16px rgba(108, 161, 43, .08) !important;
+  color: var(--brand-green-dark) !important;
+}
+
+.ui-button-outline:not(:disabled):hover,
+.dashboard-cta.deposit-cta:not(:disabled):hover,
+.app-content .secondary-button:not(:disabled):hover,
+.admin-app-content .ui-button.secondary-button:not(:disabled):hover,
+.marketplace-share-button:not(:disabled):hover {
+  background:
+    linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) padding-box,
+    linear-gradient(135deg, var(--brand-green-dark), var(--brand-orange)) border-box !important;
+  box-shadow: 0 11px 22px rgba(108, 161, 43, .14) !important;
+  color: var(--brand-green-deep) !important;
+}
+
+.ui-button-secondary,
+.ui-button.secondary,
+.app-content .secondary,
+.landing .secondary {
+  border-color: #f3c58e !important;
+  background: linear-gradient(135deg, #fff9f1, var(--brand-orange-soft)) !important;
+  box-shadow: 0 7px 16px rgba(242, 154, 61, .12) !important;
+  color: var(--brand-orange-dark) !important;
+}
+
+.ui-button-secondary:not(:disabled):hover,
+.ui-button.secondary:not(:disabled):hover,
+.app-content .secondary:not(:disabled):hover,
+.landing .secondary:not(:disabled):hover {
+  border-color: var(--brand-orange) !important;
+  background: linear-gradient(135deg, var(--brand-orange-soft), #ffe0bb) !important;
+  box-shadow: 0 11px 22px rgba(242, 154, 61, .18) !important;
+}
+
+.ui-button-destructive,
+.secondary-button.is-danger {
+  border-color: #d87920 !important;
+  background: linear-gradient(135deg, #f29a3d, #d87920) !important;
+  box-shadow: 0 8px 18px rgba(242, 154, 61, .18) !important;
+  color: #fff !important;
+}
+
+.ui-button-ghost,
+.logout-button {
+  border-color: transparent !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+.ui-button-ghost:not(:disabled):hover,
+.logout-button:not(:disabled):hover {
+  background: linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) !important;
+  box-shadow: 0 7px 16px rgba(108, 161, 43, .1) !important;
+  color: var(--brand-green-deep) !important;
+}
+
+.ui-button-link,
+.text-link {
+  min-height: 32px;
+  border: 0 !important;
+  background: transparent;
+  box-shadow: none !important;
+  color: var(--brand-green-dark);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.ui-button-link:hover,
+.text-link:hover {
+  background: var(--brand-green-soft);
+  color: var(--brand-orange-dark);
+}
+
+.ui-button-sm {
+  min-height: 36px;
+  border-radius: 10px;
+  padding-inline: 13px;
+}
+
+.ui-button-lg {
+  min-height: 50px;
+  border-radius: 14px;
+  padding-inline: 24px;
+}
+
+.ui-button-icon {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+}
+
+.range-tabs button,
+.marketplace-categories button,
+.offers-view-actions button {
+  border: 1px solid var(--brand-line);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fff, var(--brand-green-wash));
+  box-shadow: 0 5px 12px rgba(108, 161, 43, .06);
+  color: var(--brand-green-dark);
+  font-weight: 750;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.range-tabs button:hover,
+.range-tabs button.selected,
+.marketplace-categories button:hover,
+.marketplace-categories button.is-active,
+.offers-view-actions button:hover,
+.offers-view-actions button.is-active {
+  border-color: var(--brand-green);
+  background: linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft));
+  box-shadow: 0 8px 16px rgba(108, 161, 43, .12);
+  color: var(--brand-green-deep);
+  transform: translateY(-1px);
+}
+
+.support-ticket-button {
+  border: 1px solid var(--brand-line) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #fff, var(--brand-green-wash)) !important;
+  color: var(--brand-green-dark) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease !important;
+}
+
+.support-ticket-button:hover,
+.support-ticket-button.is-selected {
+  border-color: var(--brand-green) !important;
+  background: linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) !important;
+  box-shadow: 0 9px 18px rgba(108, 161, 43, .12) !important;
+  color: var(--brand-green-deep) !important;
+  transform: translateY(-1px);
+}
+
+.profile-photo-button {
+  border-color: #fff !important;
+  background: linear-gradient(135deg, var(--brand-green), var(--brand-orange)) !important;
+  box-shadow: 0 6px 14px rgba(108, 161, 43, .2) !important;
+}
+
+.dashboard-cta,
+.welcome-actions .ui-button,
+.admin-dashboard-header-actions .ui-button,
+.admin-form-actions .ui-button,
+.admin-banner-form-actions .ui-button,
+.admin-withdrawal-actions .ui-button,
+.admin-deposit-actions .ui-button,
+.marketplace-form-actions .ui-button {
+  min-height: 42px;
+}
+
+.welcome-actions,
+.admin-dashboard-header-actions,
+.admin-form-actions,
+.admin-banner-form-actions,
+.admin-withdrawal-actions,
+.admin-deposit-actions,
+.marketplace-form-actions,
+.marketplace-section-heading,
+.payout-accounts-heading {
+  gap: 10px;
+}
+
+@media (max-width: 700px) {
+  .ui-button,
+  .dashboard-cta,
+  .welcome-actions .ui-button,
+  .admin-dashboard-header-actions .ui-button {
+    min-height: 44px;
+  }
+
+  .welcome-actions,
+  .admin-dashboard-header-actions,
+  .admin-form-actions,
+  .admin-banner-form-actions,
+  .admin-withdrawal-actions,
+  .admin-deposit-actions,
+  .marketplace-form-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-actions .ui-button,
+  .admin-dashboard-header-actions .ui-button,
+  .admin-form-actions .ui-button,
+  .admin-banner-form-actions .ui-button,
+  .admin-withdrawal-actions .ui-button,
+  .admin-deposit-actions .ui-button,
+  .marketplace-form-actions .ui-button {
+    width: 100%;
+  }
+}
+
+/* One button style everywhere: no shadows, no alternate button palettes. */
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
+:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
+:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
+:root body .landing :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
+:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]) {
+  min-height: 42px !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-dark) 55%, var(--brand-orange) 130%) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  text-decoration: none;
+  text-shadow: none;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease !important;
+}
+
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
+:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
+:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
+:root body .landing :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
+:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 55%, var(--brand-orange) 125%) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
+:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
+:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
+:root body .landing :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
+:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active {
+  box-shadow: none !important;
+  transform: translateY(0);
+}
+
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):disabled {
+  box-shadow: none !important;
+  opacity: .58;
+}
+
+:root body :is(.ui-button-icon, .profile-photo-button) {
+  width: 42px;
+  min-height: 42px !important;
+  padding: 0 !important;
+}
+
+/* These compact controls stay transparent instead of becoming filled buttons. */
+:root body .app-content .notification-trigger,
+:root body .app-content .dashboard-account-trigger,
+:root body .app-content .referral-details-button,
+:root body .app-content .range-tabs .ui-button {
+  border-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+}
+
+:root body .app-content .notification-trigger,
+:root body .app-content .dashboard-account-trigger {
+  min-height: 42px !important;
+}
+
+:root body .app-content .notification-trigger:not(:disabled):hover,
+:root body .app-content .dashboard-account-trigger:not(:disabled):hover,
+:root body .app-content .dashboard-account-trigger[aria-expanded="true"],
+:root body .app-content .referral-details-button:not(:disabled):hover,
+:root body .app-content .range-tabs .ui-button:not(:disabled):hover,
+:root body .app-content .range-tabs .ui-button.selected,
+:root body .app-content .range-tabs .ui-button[aria-pressed="true"] {
+  border-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+  transform: none;
+}
+
+:root body .app-content .range-tabs .ui-button {
+  min-height: 32px !important;
+  border-radius: 8px !important;
+  padding: 6px 9px !important;
+  font-size: 9px;
+}
+
+:root body .app-content .range-tabs .ui-button.selected,
+:root body .app-content .range-tabs .ui-button[aria-pressed="true"] {
+  border-bottom-color: var(--brand-green) !important;
+  color: var(--brand-green-deep) !important;
+}
+
+/* No button or button-like control may cast a shadow in any state. */
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+),
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+):hover,
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+):focus,
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+):active,
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+)::before,
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+)::after {
+  box-shadow: none !important;
+}
+
+/* Keep the rewards balance card clean and flat as well. */
+:root body .app-content .dashboard-wallet-balance,
+:root body .app-content .dashboard-wallet-balance:hover,
+:root body .app-content .dashboard-wallet-balance:focus,
+:root body .app-content .dashboard-wallet-balance:active {
+  box-shadow: none !important;
+}
+
+/* Notification entries are content rows, not filled action buttons. */
+:root body .app-content .notification-dropdown .notification-content,
+:root body .app-content .notification-dropdown .notification-content:hover,
+:root body .app-content .notification-dropdown .notification-content:focus,
+:root body .app-content .notification-dropdown .notification-content:active {
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  transform: none !important;
+}
+
+/* Cards stay visually unchanged while the pointer is over them. */
+:root body :is(
+  .ui-card,
+  .panel,
+  .dashboard-metric,
+  .admin-dashboard-metric,
+  .admin-dashboard-queue,
+  .admin-dashboard-shortcut,
+  .admin-analytics-panel,
+  .referral-panel,
+  .earnings-panel,
+  .profile-balance-card,
+  .profile-detail-card,
+  .profile-package-card,
+  .profile-account-card,
+  .admin-banner-form-card,
+  .admin-banner-item,
+  .admin-package-item,
+  .admin-marketplace-form-card,
+  .admin-marketplace-list-card,
+  .admin-marketplace-orders-card,
+  .marketplace-product-card,
+  .marketplace-order-card,
+  .payout-account-card,
+  .table-panel,
+  .reward-list,
+  .tableCard,
+  .package-plan-card,
+  .package-preview-card,
+  .public-stat-card,
+  .offerwall-gg-card,
+  .stat,
+  .offer,
+  .featured-card,
+  .step-card
+):hover {
+  transform: none !important;
+  border-color: var(--brand-line) !important;
+  box-shadow: var(--brand-shadow) !important;
+}
+
+:root body :is(.app-content .stat, .app-content .offer, .app-content .featured-card, .app-content .step-card, .app-content .tiers > *):hover {
+  border-color: #f0f7e7 !important;
+  box-shadow: 0 10px 26px #6ca12b0a, 0 2px 5px #6ca12b06, inset 0 1px #ffffffd9 !important;
+}
+
+:root body .app-content .profile-balance-card:hover {
+  border-color: #f0f7e7 !important;
+  box-shadow: 0 10px 26px #6ca12b0a, inset 0 1px #ffffffd9 !important;
+}
+
+:root body .dashboard-page .referral-panel:hover {
+  transform: none !important;
+  border-color: #f0f7e7 !important;
+  box-shadow: 0 12px 30px #6ca12b0d, inset 0 1px #ffffffd9 !important;
+}
+
+:root body .dashboard-page .earnings-panel:hover {
+  transform: none !important;
+  border-color: #f0f7e7 !important;
+  box-shadow: 0 12px 30px #6ca12b0d, inset 0 1px #ffffffd9 !important;
+}
+
+:root body .landing:not(.policy-page) .public-stat-card:hover {
+  border-color: #ffffff !important;
+  box-shadow: 0 7px 22px #6ca12b10 !important;
+}
+
+:root body .landing:not(.policy-page) .package-preview-card:hover {
+  border-color: #f0f7e7 !important;
+  box-shadow: 0 12px 32px #6ca12b0d !important;
+}
+
+:root body .package-plan-card:hover {
+  border-color: #f7faef !important;
+  box-shadow: 0 10px 20px #6ca12b !important;
+}
+
+:root body .offerwall-gg-card:hover {
+  border-color: #f0f7e7 !important;
+  box-shadow: 0 8px 20px #6ca12b0a !important;
+}
+
+:root body .app-content .offer:hover .offer-art-icon {
+  transform: rotate(-5deg) !important;
+  box-shadow: 0 10px 24px #6ca12b1c, inset 0 1px #ffffff !important;
+}
+
+:root body .admin-package-item:hover {
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+:root body .admin-withdrawal-item:hover {
+  border-color: #ffffff !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Keep every sidebar navigation icon black in regular and admin shells. */
+:root body .app-sidebar .nav-icon {
+  color: #000000 !important;
+}
+
+/* The profile summary now lives above the settings content. */
+.app-content .settings-profile-header {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.app-content .settings-profile-header .profile-hero-card {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .app-content .settings-profile-header {
+    margin-bottom: 18px;
+  }
+}
+
+/* Keep the packages catalog clean and flat: no card shadow or hover lift. */
+:root body .app-content .package-page :is(
+  .package-status-card,
+  .package-plan-card,
+  .package-payment-card,
+  .package-active-alert,
+  .package-page-icon,
+  .package-plan-icon-wrap
+) {
+  box-shadow: none !important;
+}
+
+:root body .app-content .package-page .package-plan-card,
+:root body .app-content .package-page .package-plan-card:hover {
+  transform: none !important;
+  transition: border-color .18s ease, background-color .18s ease !important;
+}
+
+:root body .app-content .package-page .package-plan-card:hover {
+  border-color: var(--brand-line) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfef8 100%) !important;
+}
+
+/* Give each plan a stronger visual hierarchy while keeping the catalog flat. */
+:root body .app-content .package-catalog {
+  gap: 20px;
+}
+
+:root body .app-content .package-plan-grid {
+  gap: 24px;
+}
+
+:root body .app-content .package-plan-card {
+  position: relative;
+  min-height: 310px;
+  gap: 15px;
+  padding: 22px 21px 19px;
+  border: 1px solid var(--brand-line) !important;
+  border-top: 3px solid var(--brand-green) !important;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfef8 100%) !important;
+}
+
+:root body .app-content .package-plan-card:nth-child(3n + 2) {
+  border-top-color: var(--brand-orange) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf4 100%) !important;
+}
+
+:root body .app-content .package-plan-label {
+  border-color: #cfe3aa;
+  background: var(--brand-green-soft);
+  color: var(--brand-green-dark);
+}
+
+:root body .app-content .package-plan-card:nth-child(3n + 2) .package-plan-label {
+  border-color: #f2d2aa;
+  background: var(--brand-orange-soft);
+  color: var(--brand-orange-dark);
+}
+
+:root body .app-content .package-plan-icon-wrap {
+  border-color: #cfe3aa;
+  background: var(--brand-green-soft);
+  color: var(--brand-green-dark);
+}
+
+:root body .app-content .package-plan-card:nth-child(3n + 2) .package-plan-icon-wrap {
+  border-color: #f2d2aa;
+  background: var(--brand-orange-soft);
+  color: var(--brand-orange-dark);
+}
+
+:root body .app-content .package-plan-price > b {
+  color: var(--brand-green-deep);
+}
+
+:root body .app-content .package-plan-card:nth-child(3n + 2) .package-plan-price > b {
+  color: var(--brand-orange-dark);
+}
+
+:root body .app-content .package-plan-duration {
+  border-color: var(--brand-line);
+  background: rgba(240, 247, 231, .72);
+}
+
+:root body .app-content .package-plan-card:nth-child(3n + 2) .package-plan-duration {
+  border-color: #f2d2aa;
+  background: rgba(255, 243, 229, .72);
+}
+
+:root body .app-content .package-plan-cta {
+  border-top-color: var(--brand-line);
+  color: var(--brand-green-dark);
+}
+
+:root body .app-content .package-plan-cta svg {
+  color: var(--brand-orange-dark);
+}
+
+:root body .app-content .package-plan-card:focus-visible {
+  outline-color: var(--brand-orange);
+}
+
+/* Settings password controls stay centered and transparent on every state. */
+:root body .app-content .auth-password-toggle {
+  position: absolute !important;
+  top: 50% !important;
+  right: 10px !important;
+  display: grid !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  place-items: center !important;
+  transform: translateY(-50%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  transition: color .18s ease !important;
+}
+
+:root body .app-content .auth-password-toggle:hover,
+:root body .app-content .auth-password-toggle:active,
+:root body .app-content .auth-password-toggle:focus {
+  transform: translateY(-50%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--brand-orange-dark) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Final reset for the settings eye button: it must remain visually invisible. */
+:root body .app-content .settings-password-toggle,
+:root body .app-content .settings-password-toggle:hover,
+:root body .app-content .settings-password-toggle:active,
+:root body .app-content .settings-password-toggle:focus,
+:root body .app-content .settings-password-toggle:focus-visible {
+  all: unset !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 10px !important;
+  display: grid !important;
+  width: 30px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  place-items: center !important;
+  transform: translateY(-50%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+:root body .app-content .settings-password-toggle:hover,
+:root body .app-content .settings-password-toggle:active,
+:root body .app-content .settings-password-toggle:focus {
+  color: var(--brand-orange-dark) !important;
+}
+
+:root body .app-content .settings-verification-button,
+:root body .app-content .settings-reset-button {
+  min-height: 42px;
+  margin-top: 16px !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease, background .18s ease, color .18s ease !important;
+}
+
+:root body .app-content .settings-reset-button {
+  margin-left: 10px !important;
+  padding-inline: 16px;
+  background:
+    linear-gradient(#ffffff, #f7fbf1) padding-box,
+    linear-gradient(135deg, var(--brand-green), var(--brand-orange)) border-box !important;
+  color: var(--brand-green-dark) !important;
+}
+
+:root body .app-content .settings-verification-button:hover,
+:root body .app-content .settings-verification-button:active,
+:root body .app-content .settings-reset-button:hover,
+:root body .app-content .settings-reset-button:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+:root body .app-content .settings-reset-button:hover {
+  background:
+    linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) padding-box,
+    linear-gradient(135deg, var(--brand-green-dark), var(--brand-orange)) border-box !important;
+  color: var(--brand-green-deep) !important;
+}
+
+@media (max-width: 560px) {
+  :root body .app-content .settings-verification-button,
+  :root body .app-content .settings-reset-button {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+}
+
+/* Keep the dashboard balance cards flat without an outer shadow. */
+:root body .app-content .dashboard-page .dashboard-metric,
+:root body .app-content .dashboard-page .dashboard-metric:hover,
+:root body .app-content .dashboard-page .dashboard-metric:focus,
+:root body .app-content .dashboard-page .dashboard-metric:active {
+  box-shadow: none !important;
+}
+
+/* Dashboard content cards stay completely flat and still on hover. */
+:root body .app-content .dashboard-page .getting-started-card,
+:root body .app-content .dashboard-page .getting-started-card:hover,
+:root body .app-content .dashboard-page .getting-started-card:focus,
+:root body .app-content .dashboard-page .daily-challenge-card,
+:root body .app-content .dashboard-page .daily-challenge-card:hover,
+:root body .app-content .dashboard-page .daily-challenge-card:focus,
+:root body .app-content .dashboard-page .referral-panel,
+:root body .app-content .dashboard-page .referral-panel:hover,
+:root body .app-content .dashboard-page .referral-panel:focus,
+:root body .app-content .dashboard-page .earnings-panel,
+:root body .app-content .dashboard-page .earnings-panel:hover,
+:root body .app-content .dashboard-page .earnings-panel:focus {
+  transform: none !important;
+  border-color: var(--brand-line) !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* Use the primary green as a solid fill for every actual button. */
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+) {
+  background: #6ca12b !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+):not(:disabled):hover,
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+):not(:disabled):focus,
+:root body :is(
+  button,
+  .ui-button,
+  .button,
+  .btn,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"]
+):not(:disabled):active {
+  background: #6ca12b !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+/* Repeat with page-scope specificity so older component rules cannot restore gradients. */
+:root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
+:root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
+:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
+:root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]) {
+  background: #6ca12b !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+:root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
+:root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
+:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
+:root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
+:root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
+:root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
+:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
+:root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
+:root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
+:root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
+:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
+:root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active {
+  background: #6ca12b !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+/* Keep icon/header and text-link controls transparent. */
+:root body .app-content :is(
+  .notification-trigger,
+  .dashboard-account-trigger,
+  .referral-details-button,
+  .range-tabs .ui-button,
+  .ui-button-link
+) {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--brand-green-dark) !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .referral-details-button,
+:root body .app-content .dashboard-page .referral-panel .referral-details-button:not(:disabled):is(:hover, :focus, :focus-visible, :active) {
+  border-color: transparent !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #26351f !important;
+  transform: none !important;
+}
+
+/* Keep every application section/card completely flat. */
+:root body .app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list),
+:root body .app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list):hover,
+:root body .app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list):focus,
+:root body .app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list):active,
+:root body .admin-app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list),
+:root body .admin-app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list):hover,
+:root body .admin-app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list):focus,
+:root body .admin-app-content :is(.ui-card, .panel, .stat, .table-panel, .reward-list):active {
+  box-shadow: none !important;
+}
+
+/* Notification dropdown should not cast a shadow. */
+:root body .app-content .notification-dropdown,
+:root body .app-content .notification-dropdown:hover,
+:root body .app-content .notification-dropdown:focus,
+:root body .app-content .notification-dropdown:active {
+  box-shadow: none !important;
+}
+
+/* Keep the notification panel flat wherever the shell renders it. */
+:root body .notification-dropdown,
+:root body .notification-dropdown:hover,
+:root body .notification-dropdown:focus,
+:root body .notification-dropdown:active {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* One typography system: Inter for UI copy, Plus Jakarta Sans for headings and sidebar menu. */
+:root body,
+:root body p,
+:root body label,
+:root body small,
+:root body button,
+:root body input,
+:root body select,
+:root body textarea {
+  font-family: var(--font-inter), "Inter", sans-serif !important;
+}
+
+:root body h1,
+:root body h2,
+:root body h3,
+:root body h4,
+:root body h5,
+:root body h6,
+:root body .app-sidebar .app-nav-link,
+:root body .admin-sidebar .app-nav-link {
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif !important;
+}
+
+/* Notification rows must remain transparent even though they are buttons. */
+:root body .notification-dropdown .notification-content,
+:root body .notification-dropdown .notification-content:hover,
+:root body .notification-dropdown .notification-content:focus,
+:root body .notification-dropdown .notification-content:focus-visible,
+:root body .notification-dropdown .notification-content:active {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  transform: none !important;
+}
+
+/* Neutralize both the clickable button and its unread row on every pointer state. */
+:root body .notification-dropdown .notification-item,
+:root body .notification-dropdown .notification-item:hover,
+:root body .notification-dropdown .notification-item.is-unread,
+:root body .notification-dropdown .notification-item.is-unread:hover,
+:root body .notification-dropdown button.notification-content,
+:root body .notification-dropdown button.notification-content:hover,
+:root body .notification-dropdown button.notification-content:focus,
+:root body .notification-dropdown button.notification-content:focus-visible,
+:root body .notification-dropdown button.notification-content:active {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Keep the payout modal and its service selector white, still, and flat. */
+:root body .payout-account-dialog,
+:root body .payout-account-dialog:hover,
+:root body .payout-account-dialog:focus,
+:root body .payout-account-dialog .ui-select-trigger,
+:root body .payout-account-dialog .ui-select-trigger:hover,
+:root body .payout-account-dialog .ui-select-trigger:focus,
+:root body .payout-account-dialog .ui-select-trigger:focus-visible,
+:root body .payout-account-dialog .ui-select-trigger:active,
+:root body .payout-account-dialog .ui-select-trigger[data-state="open"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border: 1px solid #dce9d0 !important;
+  border-radius: 12px !important;
+  min-height: 46px;
+  color: var(--brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .payout-account-dialog .ui-select-content,
+:root body .payout-account-dialog .ui-select-item:hover,
+:root body .payout-account-dialog .ui-select-item:focus {
+  background: #ffffff !important;
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border-color: #dce9d0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root body .payout-account-dialog .payout-service-options {
+  width: var(--radix-select-trigger-width);
+  max-width: calc(100vw - 32px);
+  border: 1px solid #dce9d0 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root body .payout-account-dialog .payout-account-form .payout-service-select,
+:root body .payout-account-dialog .payout-account-form .payout-service-select:hover,
+:root body .payout-account-dialog .payout-account-form .payout-service-select:focus,
+:root body .payout-account-dialog .payout-account-form .payout-service-select:focus-visible,
+:root body .payout-account-dialog .payout-account-form .payout-service-select:active,
+:root body .payout-account-dialog .payout-account-form .payout-service-select[data-state="open"] {
+  border: 1px solid #dce9d0 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .payout-account-dialog .payout-service-select:not(:disabled):hover {
+  border: 1px solid #dce9d0 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .payout-account-dialog .payout-dialog-close,
+:root body .app-content .payout-account-dialog .payout-dialog-close:not(:disabled):focus,
+:root body .app-content .payout-account-dialog .payout-dialog-close:not(:disabled):focus-visible,
+:root body .app-content .payout-account-dialog .payout-dialog-close:not(:disabled):active {
+  width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border: 1px solid #dce9d0 !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  color: var(--brand-green-dark) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .payout-account-dialog .payout-dialog-close:not(:disabled):hover {
+  border: 1px solid #dce9d0 !important;
+  background: #ffffff !important;
+  color: var(--brand-green-dark) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .payout-account-dialog .payout-dialog-form .payout-account-actions > button,
+:root body .app-content .payout-account-dialog .payout-dialog-form .payout-account-actions > button:not(:disabled):hover {
+  min-height: 48px !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  background: #6ca12b !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .payout-account-dialog .payout-dialog-form .payout-account-actions > button:disabled {
+  background: #e8f0df !important;
+  background-image: none !important;
+  color: #637950 !important;
+  opacity: 1 !important;
+}
+
+:root body .app-content .payout-account-dialog .payout-account-form button.payout-service-select:is(:hover, :focus, :focus-visible, :active, [data-state="open"]) {
+  border-color: #dce9d0 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: var(--brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .notification-dropdown button.notification-content,
+:root body .app-content .notification-dropdown button.notification-content:not(:disabled):hover,
+:root body .app-content .notification-dropdown button.notification-content:not(:disabled):focus,
+:root body .app-content .notification-dropdown button.notification-content:not(:disabled):focus-visible,
+:root body .app-content .notification-dropdown button.notification-content:not(:disabled):active {
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .notification-menu button.notification-trigger:not(:disabled):is(:hover, :focus, :focus-visible, :active, [aria-expanded="true"]) {
+  border-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+:root body .app-content .dashboard-account-menu button.dashboard-account-trigger,
+:root body .app-content .dashboard-account-menu button.dashboard-account-trigger:not(:disabled):is(:hover, :focus, :focus-visible, :active, [aria-expanded="true"]) {
+  border-color: transparent !important;
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--brand-green-dark) !important;
+  transform: none !important;
+  transition: none !important;
+}

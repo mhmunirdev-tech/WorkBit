@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Clock3, Gamepad2, Grid2X2, Search, Sparkles } from "lucide-react";
 import { AdmitadCatalog } from "./ads/providers/admitad/catalog";
 import { TakeadsCatalog } from "./ads/providers/takeads/catalog";
-import { AdsPlacements } from "./ads/ads-placements";
 import { MixedOfferCatalog } from "./ads/mixed-offer-catalog";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
@@ -46,7 +46,7 @@ function reward(value: string | null) {
   return formatUsd(value);
 }
 
-function OffersCatalog() {
+function OffersCatalog({ sponsoredAds }: { sponsoredAds: ReactNode }) {
   const isDevelopment = process.env.NODE_ENV === "development";
   const account = useShellUser();
   const [offers, setOffers] = useState<Offer[]>([]);
@@ -150,7 +150,7 @@ function OffersCatalog() {
           <h2 id="sponsored-ads-title">Sponsored ads</h2>
           <p className="muted">These ads support WorkBit and do not earn wallet rewards from impressions or clicks.</p>
         </header>
-        <AdsPlacements />
+        {sponsoredAds}
       </section>
       {isDevelopment && (
         <>
@@ -205,8 +205,8 @@ function OffersCatalog() {
   );
 }
 
-export function OffersPage() {
-  return <Shell><OffersCatalog /></Shell>;
+export function OffersPage({ sponsoredAds }: { sponsoredAds: ReactNode }) {
+  return <Shell><OffersCatalog sponsoredAds={sponsoredAds} /></Shell>;
 }
 
 function OfferDetailContent({ id }: { id: string }) {

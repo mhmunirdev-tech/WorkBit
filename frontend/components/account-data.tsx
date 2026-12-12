@@ -97,7 +97,7 @@ export function WalletPage() {
     .filter((item) => item.type.startsWith("OFFER_REWARD"))
     .slice(0, 5);
 
-  return <Shell><header className="top"><div><p className="eyebrow">YOUR WALLET</p><h1>Balances and ledger</h1><p className="muted">Earning balance can be withdrawn. To buy a package, choose it first and pay its listed price by bKash or Nagad.</p></div><div className="welcome-actions">{data?.can_deposit && <Button className="dashboard-cta deposit-cta" variant="outline" asChild><Link href="/packages">Choose a package</Link></Button>}<Button className="dashboard-cta withdraw-cta" asChild><Link href="/withdraw">Withdraw</Link></Button><Button className="primary dashboard-cta" asChild><Link href="/transactions">View transactions</Link></Button></div></header>
+  return <Shell><div className="wallet-page"><header className="top"><div><p className="eyebrow">YOUR WALLET</p><h1>Wallet overview</h1><p className="muted">Earning balance can be withdrawn. To buy a package, choose it first and pay its listed price by bKash or Nagad.</p></div><div className="welcome-actions">{data?.can_deposit && <Button className="dashboard-cta deposit-cta" variant="outline" asChild><Link href="/packages">Choose a package</Link></Button>}<Button className="dashboard-cta withdraw-cta" asChild><Link href="/withdraw">Withdraw</Link></Button><Button className="primary dashboard-cta" asChild><Link href="/transactions">View transactions</Link></Button></div></header>
     <PageState loading={loading} error={error} empty={!data}>{data && <><section className="stats">
       {[
         ["Available balance", data.available_balance, "Ready to use or withdraw"],
@@ -145,7 +145,7 @@ export function WalletPage() {
     </Card>
     <Card className="panel wallet-note"><h2>How your wallet works</h2><p><strong>1 WBC = ৳{WBC_VALUE_BDT.toFixed(2)}.</strong> Your WBC balance is the BDT equivalent of your USD wallet, calculated using the current USD/BDT withdrawal rate and the WBC value above. Your underlying wallet and ledger remain in USD, so the displayed WBC amount can change when the admin exchange rate changes. Approved deposits can only be used for earning packages and are not withdrawable. Approved earnings can be withdrawn or used for a package. Each package stays active for the duration shown in the package catalog when you purchase it.</p><Link href="/rewards">Review reward decisions →</Link></Card></>}</PageState>
     <WithdrawalPage embedded />
-  </Shell>;
+  </div></Shell>;
 }
 
 export function TransactionsPage() {

@@ -59,19 +59,19 @@ export function AdminAnalytics({ embedded = false }: { embedded?: boolean }) {
           <small className="admin-metric-foot">Unique browsers active recently</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-blue"><Users size={18} /></span><small>TODAY</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-green"><Users size={18} /></span><small>TODAY</small></div>
           <p>Unique visitors</p>
           <strong>{analytics ? analytics.unique_visitors_today.toLocaleString() : "—"}</strong>
           <small className="admin-metric-foot">Privacy-preserving browser IDs</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-violet"><Eye size={18} /></span><small>TODAY</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-orange"><Eye size={18} /></span><small>TODAY</small></div>
           <p>Page views</p>
           <strong>{analytics ? analytics.page_views_today.toLocaleString() : "—"}</strong>
           <small className="admin-metric-foot">Repeat views grouped within 30 seconds</small>
         </article></Card>
         <Card className="admin-dashboard-metric" asChild><article>
-          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-amber"><ShieldAlert size={18} /></span><small>LAST 24 HOURS</small></div>
+          <div className="admin-metric-heading"><span className="admin-metric-icon admin-icon-orange"><ShieldAlert size={18} /></span><small>LAST 24 HOURS</small></div>
           <p>Failed login attempts</p>
           <strong>{analytics ? analytics.failed_logins_24h.toLocaleString() : "—"}</strong>
           <small className="admin-metric-foot">User and administrator sign-in failures</small>

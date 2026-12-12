@@ -42,10 +42,10 @@
   align-items: center;
   gap: 28px;
   padding: 24px;
-  border-top: 3px solid #55ad88;
+  border-top: 3px solid #6ca12b;
   background:
-    radial-gradient(circle at 100% 0, #dcf5eabd, transparent 43%),
-    linear-gradient(145deg, #f1faf5 0%, #fff 78%);
+    radial-gradient(circle at 100% 0, #f0f7e7bd, transparent 43%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
 }
 
 .yourRankIdentity,
@@ -59,15 +59,15 @@
   width: 54px;
   height: 54px;
   flex: 0 0 auto;
-  border: 1px solid #c7f5e4;
-  background: #edfff8;
-  color: #008b64;
+  border: 1px solid #f0f7e7;
+  background: #ffffff;
+  color: #26351f;
   font-weight: 800;
 }
 
 .overline {
   margin: 0 0 5px;
-  color: #74849a;
+  color: #6f8178;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.1px;
@@ -79,7 +79,7 @@
 }
 
 .yourRankIdentity span {
-  color: #718096;
+  color: #6f8178;
   font-size: 14px;
 }
 
@@ -92,7 +92,7 @@
   justify-content: space-between;
   gap: 14px;
   margin-bottom: 10px;
-  color: #66768d;
+  color: #6f8178;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -101,14 +101,14 @@
   height: 9px;
   overflow: hidden;
   border-radius: 99px;
-  background: #edf1f6;
+  background: #ffffff;
 }
 
 .progressTrack span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #00a876, #4bd7aa);
+  background: linear-gradient(90deg, #6ca12b, #6ca12b);
   transition: width 250ms ease;
 }
 
@@ -123,10 +123,10 @@
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid #e8edf4;
+  border: 1px solid #ffffff;
   border-radius: 13px;
-  background: linear-gradient(145deg, #fff, #f8faff);
-  box-shadow: 0 5px 16px #1e35520a;
+  background: linear-gradient(145deg, #ffffff, #ffffff);
+  box-shadow: 0 5px 16px #6ca12b0a;
 }
 
 .tabs button {
@@ -139,7 +139,7 @@
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #56667c;
+  color: #26351f;
   font: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -147,9 +147,9 @@
 }
 
 .tabs button.selectedTab {
-  background: #00a876;
+  background: #6ca12b;
   color: white;
-  box-shadow: 0 3px 8px #00a8762b;
+  box-shadow: 0 3px 8px #6ca12b2b;
 }
 
 .filters {
@@ -162,10 +162,10 @@
   height: 40px;
   max-width: 180px;
   padding: 0 28px 0 11px;
-  border: 1px solid #e0e7ef;
+  border: 1px solid #f0f7e7;
   border-radius: 10px;
-  background: #fff;
-  color: #34445b;
+  background: #ffffff;
+  color: #26351f;
   font: inherit;
   font-size: 14px;
 }
@@ -177,10 +177,10 @@
   height: 40px;
   width: min(250px, 30vw);
   padding: 0 10px;
-  border: 1px solid #e0e7ef;
+  border: 1px solid #f0f7e7;
   border-radius: 10px;
-  background: #fff;
-  color: #8b9ab0;
+  background: #ffffff;
+  color: #a8cf6d;
 }
 
 .search input {
@@ -191,7 +191,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #34445b;
+  color: #26351f;
   font: inherit;
   font-size: 14px;
 }
@@ -214,8 +214,8 @@
 
 .table th {
   padding: 17px 20px;
-  background: #f1f5fc;
-  color: #53647d;
+  background: #ffffff;
+  color: #26351f;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -230,13 +230,13 @@
 .table td {
   height: 76px;
   padding: 12px 20px;
-  border-top: 1px solid #f0f3f7;
-  color: #24354d;
+  border-top: 1px solid #ffffff;
+  color: #26351f;
   font-size: 13px;
 }
 
 .table tbody tr:nth-child(even) {
-  background: #fafbfd;
+  background: #ffffff;
 }
 
 .table tbody tr {
@@ -244,7 +244,7 @@
 }
 
 .table tbody tr:hover {
-  background: #f1f5ff;
+  background: #ffffff;
 }
 
 .position {
@@ -253,34 +253,34 @@
   height: 34px;
   place-items: center;
   border-radius: 10px;
-  background: #f1f4f8;
-  color: #65758a;
+  background: #ffffff;
+  color: #6f8178;
   font-size: 11px;
   font-weight: 800;
 }
 
 .position1 {
-  background: #fff1cc;
-  color: #aa7100;
+  background: #fff3e5;
+  color: #d87920;
 }
 
 .position2 {
-  background: #e8edf3;
-  color: #5d6c7e;
+  background: #ffffff;
+  color: #6f8178;
 }
 
 .position3 {
-  background: #fff0e2;
-  color: #b96a20;
+  background: #ffffff;
+  color: #f29a3d;
 }
 
 .memberAvatar {
   width: 36px;
   height: 36px;
   flex: 0 0 auto;
-  border: 1px solid #d5f6e8;
-  background: #edfff8;
-  color: #008b64;
+  border: 1px solid #f0f7e7;
+  background: #ffffff;
+  color: #26351f;
   font-size: 11px;
   font-weight: 800;
 }
@@ -307,23 +307,23 @@
 }
 
 .rankStarter {
-  color: #718096;
-  background: #f4f6f8;
+  color: #6f8178;
+  background: #ffffff;
 }
 
 .rankBronze {
-  color: #a35c2c;
-  background: #fff4eb;
+  color: #f29a3d;
+  background: #ffffff;
 }
 
 .rankSilver {
-  color: #62738b;
-  background: #f2f5fa;
+  color: #6f8178;
+  background: #ffffff;
 }
 
 .rankGold {
-  color: #a77b00;
-  background: #fff8dd;
+  color: #d87920;
+  background: #ffffff;
 }
 
 .value {
@@ -333,7 +333,7 @@
 
 .empty {
   height: 100px !important;
-  color: #74849a !important;
+  color: #6f8178 !important;
   text-align: center;
 }
 
@@ -349,36 +349,36 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 20px;
-  border-top: 3px solid #7a9ce8;
+  border-top: 3px solid #6ca12b;
   background:
-    radial-gradient(circle at 100% 0, #e5edff9e, transparent 43%),
-    linear-gradient(145deg, #f5f8ff 0%, #fff 78%);
+    radial-gradient(circle at 100% 0, #ffffff9e, transparent 43%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
 }
 
 .tierCard:nth-child(2) {
-  border-top-color: #b8784e;
+  border-top-color: #f29a3d;
   background:
-    radial-gradient(circle at 100% 0, #ffeadb9e, transparent 43%),
-    linear-gradient(145deg, #fff8f2 0%, #fff 78%);
+    radial-gradient(circle at 100% 0, #fff3e59e, transparent 43%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
 }
 
 .tierCard:nth-child(3) {
-  border-top-color: #8495aa;
+  border-top-color: #a8cf6d;
   background:
-    radial-gradient(circle at 100% 0, #e7edf59e, transparent 43%),
-    linear-gradient(145deg, #f6f8fb 0%, #fff 78%);
+    radial-gradient(circle at 100% 0, #ffffff9e, transparent 43%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
 }
 
 .tierCard:nth-child(4) {
-  border-top-color: #d6ad42;
+  border-top-color: #f29a3d;
   background:
-    radial-gradient(circle at 100% 0, #fff1c99e, transparent 43%),
-    linear-gradient(145deg, #fffbef 0%, #fff 78%);
+    radial-gradient(circle at 100% 0, #fff3e59e, transparent 43%),
+    linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
 }
 
 .currentTier {
-  border-color: #5bd2a9;
-  box-shadow: 0 0 0 2px #00a87612, 0 12px 26px #00a87612;
+  border-color: #a8cf6d;
+  box-shadow: 0 0 0 2px #6ca12b12, 0 12px 26px #6ca12b12;
 }
 
 .tierIcon {
@@ -397,25 +397,25 @@
 
 .threshold {
   margin: 0 0 17px;
-  color: #697991;
+  color: #6f8178;
   font-size: 14px;
 }
 
 .tierStatus {
   margin-top: auto;
-  color: #8491a3;
+  color: #6f8178;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.7px;
 }
 
 .achieved {
-  color: #00a876;
+  color: #26351f;
 }
 
 .note {
   margin: -7px 0 0;
-  color: #78879b;
+  color: #6f8178;
   font-size: 13px;
   line-height: 1.6;
 }

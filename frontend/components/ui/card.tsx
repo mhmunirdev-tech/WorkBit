@@ -11,7 +11,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
     return (
       <Comp
         ref={ref}
-        className={cn("ui-card rounded-xl border bg-card text-card-foreground shadow-sm", className)}
+        className={cn("ui-card", className)}
         {...props}
       />
     );

@@ -118,7 +118,7 @@ export function BitcoTasksOfferWall() {
         sig: config.sig,
         title: "Earn with offers",
         theme: "light",
-        accent: "#2563eb",
+        accent: "#00a876",
         categories: [
           "ptc",
           "video",

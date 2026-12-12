@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
 import { Toaster } from "@/components/ui/toaster";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
@@ -8,6 +9,20 @@ import "./dashboard.css";
 import "./admin-console.css";
 import "./landing-modern.css";
 import "./marketplace.css";
+import "./fonts.css";
+import "./brand-theme.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-plus-jakarta-sans",
+});
 
 export const metadata: Metadata = {
   title: "WorkBit | Work. Complete. Earn.",
@@ -28,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
+      <body className={`${inter.variable} ${plusJakartaSans.variable}`}>
         <Toaster />
         <AnalyticsTracker />
         <MonetagServiceWorkerCleanup />
