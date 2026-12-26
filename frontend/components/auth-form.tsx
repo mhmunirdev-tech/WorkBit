@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { countries, type TCountryCode } from "countries-list";
-import { ArrowRight, ChevronDown, LockKeyhole, Mail, Smartphone, UserRound } from "lucide-react";
+import { ArrowRight, LockKeyhole, Mail, Smartphone, TicketCheck, UserRound } from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { AuthShowcase } from "./auth-showcase";
@@ -31,14 +31,12 @@ export function AuthForm({
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [referralCode, setReferralCode] = useState("");
-  const [showReferral, setShowReferral] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<TCountryCode>("BD");
 
   useEffect(() => {
     if (mode === "register") {
       const code = new URLSearchParams(window.location.search).get("referral") ?? "";
       setReferralCode(code);
-      setShowReferral(Boolean(code));
     }
   }, [mode]);
 
@@ -175,14 +173,14 @@ export function AuthForm({
           {mode === "register" && (
             <>
               <Label className="auth-field">
-                Full name
+                <span className="auth-field-label">Full name</span>
                 <span className="auth-input-shell">
                   <UserRound aria-hidden="true" />
-                  <Input name="fullName" autoComplete="name" required minLength={2} placeholder="Your full name" />
+                  <Input name="fullName" aria-label="Full name" autoComplete="name" required minLength={2} placeholder="Full name" />
                 </span>
               </Label>
               <Label className="auth-field">
-                Country
+                <span className="auth-field-label">Country</span>
                 <select
                   className="auth-country-select"
                   value={selectedCountry}
@@ -199,7 +197,7 @@ export function AuthForm({
                 <input type="hidden" name="country" value={selectedCountry} />
               </Label>
               <Label className="auth-field">
-                Mobile number
+                <span className="auth-field-label">Mobile number</span>
                 <span className="auth-phone-control">
                   <span className="auth-phone-prefix" aria-label={`Calling code +${countries[selectedCountry].phone[0]}`}>
                     +{countries[selectedCountry].phone[0]}
@@ -210,7 +208,8 @@ export function AuthForm({
                     type="tel"
                     inputMode="tel"
                     autoComplete="tel-national"
-                    placeholder="1 555 123 4567"
+                    aria-label="Mobile number"
+                    placeholder="Mobile number"
                     maxLength={18}
                     required
                   />
@@ -219,51 +218,45 @@ export function AuthForm({
             </>
           )}
           <Label className="auth-field">
-            Email address
+            <span className="auth-field-label">Email address</span>
             <span className="auth-input-shell">
               <Mail aria-hidden="true" />
-              <Input name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
+              <Input name="email" aria-label="Email address" type="email" autoComplete="email" required placeholder="Email address" />
             </span>
           </Label>
+          {mode === "register" && (
+            <Label className="auth-field">
+              <span className="auth-field-label">Referral code (optional)</span>
+              <span className="auth-input-shell">
+                <TicketCheck aria-hidden="true" />
+                <Input
+                  name="referralVisible"
+                  value={referralCode}
+                  onChange={(event) => setReferralCode(event.target.value)}
+                  aria-label="Referral code (optional)"
+                  placeholder="Referral code (optional)"
+                />
+              </span>
+            </Label>
+          )}
           {mode !== "forgot" && (
             <Label className="auth-field">
-              Password
+              <span className="auth-field-label">Password</span>
               <span className="auth-input-shell">
                 <LockKeyhole aria-hidden="true" />
-                <PasswordInput name="password" autoComplete={mode === "register" ? "new-password" : "current-password"} required minLength={8} placeholder="At least 8 characters" />
+                <PasswordInput name="password" aria-label="Password" autoComplete={mode === "register" ? "new-password" : "current-password"} required minLength={8} placeholder="Password" />
               </span>
             </Label>
           )}
           {mode === "register" && (
             <>
               <Label className="auth-field">
-                Confirm password
+                <span className="auth-field-label">Confirm password</span>
                 <span className="auth-input-shell">
                   <LockKeyhole aria-hidden="true" />
-                  <PasswordInput name="confirmPassword" autoComplete="new-password" required minLength={8} placeholder="Re-enter your password" />
+                  <PasswordInput name="confirmPassword" aria-label="Confirm password" autoComplete="new-password" required minLength={8} placeholder="Confirm password" />
                 </span>
               </Label>
-              <input type="hidden" name="referral" value={referralCode} />
-              <button
-                className="auth-referral-toggle"
-                type="button"
-                aria-expanded={showReferral}
-                onClick={() => setShowReferral((shown) => !shown)}
-              >
-                Have a referral code? <ChevronDown aria-hidden="true" />
-              </button>
-              {showReferral && (
-                <Label className="auth-field">
-                  Referral code
-                  <Input
-                    name="referralVisible"
-                    value={referralCode}
-                    onChange={(event) => setReferralCode(event.target.value)}
-                    autoComplete="off"
-                    placeholder="Enter code"
-                  />
-                </Label>
-              )}
               <Label className="check policy-acceptance">
                 <Checkbox name="terms" required />
                 <span>

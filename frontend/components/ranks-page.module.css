@@ -30,21 +30,15 @@
   animation: spin 1s linear infinite;
 }
 
-.loading {
-  display: grid;
-  gap: 15px;
-  padding: 24px;
-}
-
 .yourRank {
   display: grid;
   grid-template-columns: minmax(210px, 0.8fr) minmax(280px, 1.2fr);
   align-items: center;
   gap: 28px;
   padding: 24px;
-  border-top: 3px solid #6ca12b;
+  border-top: 3px solid #fb5607;
   background:
-    radial-gradient(circle at 100% 0, #f0f7e7bd, transparent 43%),
+    radial-gradient(circle at 100% 0, #fff1ebbd, transparent 43%),
     linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
 }
 
@@ -59,7 +53,7 @@
   width: 54px;
   height: 54px;
   flex: 0 0 auto;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   background: #ffffff;
   color: #26351f;
   font-weight: 800;
@@ -108,7 +102,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #6ca12b, #6ca12b);
+  background: linear-gradient(90deg, #fb5607, #fb5607);
   transition: width 250ms ease;
 }
 
@@ -126,7 +120,7 @@
   border: 1px solid #ffffff;
   border-radius: 13px;
   background: linear-gradient(145deg, #ffffff, #ffffff);
-  box-shadow: 0 5px 16px #6ca12b0a;
+  box-shadow: 0 5px 16px #fb56070a;
 }
 
 .tabs button {
@@ -147,9 +141,9 @@
 }
 
 .tabs button.selectedTab {
-  background: #6ca12b;
+  background: #fb5607;
   color: white;
-  box-shadow: 0 3px 8px #6ca12b2b;
+  box-shadow: 0 3px 8px #fb56072b;
 }
 
 .filters {
@@ -162,7 +156,7 @@
   height: 40px;
   max-width: 180px;
   padding: 0 28px 0 11px;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   border-radius: 10px;
   background: #ffffff;
   color: #26351f;
@@ -177,10 +171,10 @@
   height: 40px;
   width: min(250px, 30vw);
   padding: 0 10px;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   border-radius: 10px;
   background: #ffffff;
-  color: #a8cf6d;
+  color: #ff9f76;
 }
 
 .search input {
@@ -278,7 +272,7 @@
   width: 36px;
   height: 36px;
   flex: 0 0 auto;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   background: #ffffff;
   color: #26351f;
   font-size: 11px;
@@ -349,7 +343,7 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 20px;
-  border-top: 3px solid #6ca12b;
+  border-top: 3px solid #fb5607;
   background:
     radial-gradient(circle at 100% 0, #ffffff9e, transparent 43%),
     linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
@@ -363,7 +357,7 @@
 }
 
 .tierCard:nth-child(3) {
-  border-top-color: #a8cf6d;
+  border-top-color: #ff9f76;
   background:
     radial-gradient(circle at 100% 0, #ffffff9e, transparent 43%),
     linear-gradient(145deg, #ffffff 0%, #ffffff 78%);
@@ -377,8 +371,8 @@
 }
 
 .currentTier {
-  border-color: #a8cf6d;
-  box-shadow: 0 0 0 2px #6ca12b12, 0 12px 26px #6ca12b12;
+  border-color: #ff9f76;
+  box-shadow: 0 0 0 2px #fb560712, 0 12px 26px #fb560712;
 }
 
 .tierIcon {

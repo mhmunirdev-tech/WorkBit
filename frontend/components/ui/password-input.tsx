@@ -23,7 +23,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, React.ComponentProps<"i
           tabIndex={0}
           aria-label={showPassword ? "Hide password" : "Show password"}
           aria-pressed={showPassword}
-          className="settings-password-toggle"
+          className="settings-password-toggle auth-password-toggle"
           onClick={() => setShowPassword((current) => !current)}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {

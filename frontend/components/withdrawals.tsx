@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { Banknote, Plus, ShieldCheck, Smartphone, X } from "lucide-react";
+import { Banknote, Clock3, Plus, ShieldCheck, Smartphone, WalletCards, X } from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { formatUsd } from "../lib/utils";
@@ -13,6 +13,7 @@ import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import { MetricCardSkeletonGrid } from "./ui/page-skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Skeleton } from "./ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
@@ -571,8 +572,55 @@ export function WithdrawalPage({
   if (loading) {
     const loadingContent = (
       <section className="withdrawal-loading" aria-busy="true" aria-label="Loading withdrawal information">
-        <Skeleton className="h-5 w-1/2" /><Skeleton className="h-4 w-1/3" />
-        <Card className="panel skeleton"><Skeleton className="h-5 w-1/2" /><Skeleton className="h-20 w-full" /></Card>
+        {!embedded && <header className="top">
+          <div>
+            <p className="eyebrow">{historyOnly ? "WALLET" : "MANUAL PAYOUT"}</p>
+            <h1>{historyOnly ? "Withdrawal history" : "Withdraw funds"}</h1>
+            <p className="muted">{historyOnly ? "Review the current status of your payout requests." : "Requests are reviewed manually. WorkBit never pays out more than your available wallet balance."}</p>
+          </div>
+        </header>}
+        {!embedded && !historyOnly && <MetricCardSkeletonGrid count={3} className="withdrawal-summary-grid" />}
+        {!embedded && <Card className="panel withdrawal-help" aria-hidden="true">
+          <Skeleton className="h-5 w-40" />
+          <Skeleton className="mt-4 h-4 w-full" />
+          <Skeleton className="mt-2 h-4 w-4/5" />
+          <Skeleton className="mt-2 h-4 w-2/3" />
+        </Card>}
+        {embedded && <Card className="panel payout-accounts-panel" aria-hidden="true">
+          <Skeleton className="h-5 w-48" />
+          <Skeleton className="mt-2 h-4 w-64" />
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[0, 1].map((item) => <Skeleton className="h-20 w-full" key={item} />)}
+          </div>
+        </Card>}
+        {embedded && <Card className="panel wallet-withdrawal-link" aria-hidden="true">
+          <div><Skeleton className="h-3 w-32" /><Skeleton className="mt-2 h-5 w-44" /><Skeleton className="mt-2 h-4 w-64" /></div>
+          <Skeleton className="h-10 w-36" />
+        </Card>}
+        {!embedded && !historyOnly && <Card className="panel withdrawal-form-panel" aria-hidden="true">
+          <div className="panel-heading"><div><Skeleton className="h-3 w-28" /><Skeleton className="mt-2 h-5 w-48" /><Skeleton className="mt-2 h-4 w-72" /></div></div>
+          <div className="withdrawal-form">
+            {[0, 1].map((item) => <div className="grid gap-2" key={item}><Skeleton className="h-4 w-28" /><Skeleton className="h-10 w-full" /></div>)}
+            <Skeleton className="h-11 w-56" />
+          </div>
+        </Card>}
+        <Card className={`panel withdrawal-history-panel${embedded ? " wallet-withdrawal-history" : ""}`} aria-hidden="true">
+          <div className="panel-heading"><div><Skeleton className="h-3 w-28" /><Skeleton className="mt-2 h-5 w-44" /></div><Skeleton className="h-4 w-16" /></div>
+          <div className="withdrawal-table-wrap">
+            <Table className="withdrawal-table">
+              <TableHeader><TableRow><TableHead>Request</TableHead><TableHead>Wallet debit</TableHead><TableHead>Payout</TableHead><TableHead>Status</TableHead><TableHead>Submitted</TableHead></TableRow></TableHeader>
+              <TableBody>{[0, 1, 2].map((item) => (
+                <TableRow key={item}>
+                  <TableCell><Skeleton className="h-4 w-28" /><Skeleton className="mt-2 h-3 w-20" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-16" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-16" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-20" /><Skeleton className="mt-2 h-3 w-24" /></TableCell>
+                  <TableCell><Skeleton className="h-4 w-28" /></TableCell>
+                </TableRow>
+              ))}</TableBody>
+            </Table>
+          </div>
+        </Card>
       </section>
     );
     if (embedded) return <div className="wallet-withdrawal-management">{loadingContent}</div>;
@@ -624,9 +672,9 @@ export function WithdrawalPage({
       {summary && (
         <>
           {!embedded && <section className="withdrawal-summary-grid">
-            <Card className="dashboard-metric" asChild><article><p>Withdrawable earnings</p><h2>{formatMoney(summary.withdrawable_balance)}</h2><small>Deposit balance is reserved for packages</small></article></Card>
-            <Card className="dashboard-metric" asChild><article><p>Minimum request</p><h2>{formatMoney(summary.withdrawal_summary.minimum_amount)}</h2><small>{summary.withdrawal_summary.usd_bdt_rate ? `≈ ${formatMoney(Number(summary.withdrawal_summary.minimum_amount) * Number(summary.withdrawal_summary.usd_bdt_rate))}` : "Waiting for admin exchange rate"}</small></article></Card>
-            <Card className="dashboard-metric" asChild><article><p>Latest request</p><h2 className="withdrawal-latest-value">{summary.withdrawal_summary.last_request ? readableStatus(summary.withdrawal_summary.last_request.status) : "None"}</h2><small>{summary.withdrawal_summary.last_request ? new Date(summary.withdrawal_summary.last_request.created_at).toLocaleDateString() : "No prior payout request"}</small></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-orange" aria-hidden="true"><WalletCards size={20} /></span><div className="metric-copy"><p>Withdrawable earnings</p><h2>{formatMoney(summary.withdrawable_balance)}</h2><small>Deposit balance is reserved for packages</small></div></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-blue" aria-hidden="true"><Banknote size={20} /></span><div className="metric-copy"><p>Minimum request</p><h2>{formatMoney(summary.withdrawal_summary.minimum_amount)}</h2><small>{summary.withdrawal_summary.usd_bdt_rate ? `≈ ${formatMoney(Number(summary.withdrawal_summary.minimum_amount) * Number(summary.withdrawal_summary.usd_bdt_rate))}` : "Waiting for admin exchange rate"}</small></div></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-purple" aria-hidden="true"><Clock3 size={20} /></span><div className="metric-copy"><p>Latest request</p><h2 className="withdrawal-latest-value">{summary.withdrawal_summary.last_request ? readableStatus(summary.withdrawal_summary.last_request.status) : "None"}</h2><small>{summary.withdrawal_summary.last_request ? new Date(summary.withdrawal_summary.last_request.created_at).toLocaleDateString() : "No prior payout request"}</small></div></article></Card>
           </section>}
 
           {embedded && (

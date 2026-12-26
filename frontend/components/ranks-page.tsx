@@ -134,10 +134,42 @@ export function RanksPage() {
 
         {error && <Alert className="state error-state" variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>}
         {loading && !data && (
-          <Card className={`panel ${styles.loading}`} aria-busy="true" aria-label="Loading ranks">
-            <Skeleton className="h-5 w-1/3" />
-            <Skeleton className="h-4 w-2/3" />
-          </Card>
+          <div className="grid gap-5" aria-busy="true" aria-label="Loading ranks">
+            <Card className={`panel ${styles.yourRank}`} aria-hidden="true">
+              <div className={styles.yourRankIdentity}>
+                <Skeleton className={`${styles.avatar} rounded-full`} />
+                <div className="grid flex-1 gap-2">
+                  <Skeleton className="h-3 w-28" />
+                  <Skeleton className="h-6 w-40" />
+                  <Skeleton className="h-4 w-32" />
+                </div>
+              </div>
+              <div className={styles.rankProgress}>
+                <div className={styles.progressLabels}><Skeleton className="h-4 w-40" /><Skeleton className="h-4 w-36" /></div>
+                <Skeleton className={`${styles.progressTrack} w-full`} />
+              </div>
+            </Card>
+            <div className={styles.toolbar} aria-hidden="true">
+              <div className={styles.tabs}><Skeleton className="h-9 w-28" /><Skeleton className="h-9 w-32" /></div>
+              <div className={styles.filters}><Skeleton className="h-10 w-32" /><Skeleton className="h-10 w-52" /></div>
+            </div>
+            <Card className={`panel ${styles.tableCard}`} aria-hidden="true">
+              <div className={styles.tableScroll}>
+                <table className={styles.table}>
+                  <thead><tr><th>Rank</th><th>Member</th><th>Badge</th><th>Qualifying activity</th><th>Referrals</th></tr></thead>
+                  <tbody>{[0, 1, 2, 3, 4].map((item) => (
+                    <tr key={item}>
+                      <td><Skeleton className={`${styles.position} rounded-xl`} /></td>
+                      <td><div className={styles.member}><Skeleton className={`${styles.memberAvatar} rounded-full`} /><Skeleton className="h-4 w-28" /></div></td>
+                      <td><Skeleton className="h-6 w-20" /></td>
+                      <td><Skeleton className="h-4 w-16" /></td>
+                      <td><Skeleton className="h-4 w-8" /></td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            </Card>
+          </div>
         )}
 
         {data && (

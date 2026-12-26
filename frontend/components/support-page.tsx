@@ -11,6 +11,7 @@ import { Card } from "./ui/card";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Skeleton } from "./ui/skeleton";
 import { Textarea } from "./ui/textarea";
 
 type TicketMessage = {
@@ -128,7 +129,16 @@ export function SupportPage() {
         </Card>
         <Card className="panel support-ticket-list">
           <div className="panel-heading"><div><p className="eyebrow">YOUR REQUESTS</p><h2>Ticket history</h2></div><span>{tickets.length}</span></div>
-          {loading ? <p role="status">Loading your requests…</p> : tickets.length ? (
+          {loading ? (
+            <div className="support-ticket-items" aria-label="Loading support requests" aria-busy="true">
+              {[0, 1, 2].map((item) => (
+                <div className="support-ticket-button" aria-hidden="true" key={item}>
+                  <span><Skeleton className="h-4 w-40" /><Skeleton className="mt-2 h-3 w-28" /></span>
+                  <Skeleton className="h-6 w-20" />
+                </div>
+              ))}
+            </div>
+          ) : tickets.length ? (
             <div className="support-ticket-items">{tickets.map((ticket) => (
               <button type="button" key={ticket.id} className={`support-ticket-button${ticket.id === selectedId ? " is-selected" : ""}`} onClick={() => setSelectedId(ticket.id)}>
                 <span><strong>{ticket.subject}</strong><small>{categoryLabels[ticket.category] ?? ticket.category} · {new Date(ticket.updated_at).toLocaleDateString()}</small></span>

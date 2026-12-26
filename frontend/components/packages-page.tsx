@@ -11,6 +11,7 @@ import { Shell, WALLET_UPDATED_EVENT } from "./shell";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
+import { Skeleton } from "./ui/skeleton";
 
 type PackageOption = {
   code: string;
@@ -117,7 +118,26 @@ function PackagesContent() {
       </header>
 
       {error && <Alert className="state error-state" variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>}
-      {loading ? <Card className="panel package-status-card" aria-busy="true"><p>Loading package options…</p></Card> : catalog && (
+      {loading ? (
+        <div className="package-loading-content" aria-label="Loading package options" aria-busy="true">
+          <div className="package-catalog-intro" aria-hidden="true">
+            <div><Skeleton className="h-6 w-48" /><Skeleton className="mt-2 h-4 w-72" /></div>
+            <Skeleton className="h-4 w-16" />
+          </div>
+          <div className="package-plan-grid">
+            {[0, 1, 2].map((item) => (
+              <Card className="package-plan-card" aria-hidden="true" key={item}>
+                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-6 w-36" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-4/5" />
+                <Skeleton className="mt-4 h-8 w-32" />
+                <Skeleton className="mt-auto h-10 w-full" />
+              </Card>
+            ))}
+          </div>
+        </div>
+      ) : catalog && (
         <>
           {pending ? (
             <Card className="panel package-status-card">

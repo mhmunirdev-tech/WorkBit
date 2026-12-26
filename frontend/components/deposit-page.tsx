@@ -15,6 +15,7 @@ import { Card } from "./ui/card";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { Skeleton } from "./ui/skeleton";
 
 type PackageOption = {
   code: string;
@@ -155,7 +156,27 @@ export function DepositPage({ packageCode }: { packageCode: string }) {
         </header>
 
         {error && <Alert className="state error-state" variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>}
-        {loading ? <Card className="panel package-status-card" aria-busy="true"><p>Loading payment details…</p></Card> : !catalog ? null : !selectedPackage ? (
+        {loading ? (
+          <Card className="panel package-status-card package-payment-card" aria-label="Loading package payment details" aria-busy="true">
+            <div className="package-payment-heading" aria-hidden="true">
+              <div><Skeleton className="h-3 w-28" /><Skeleton className="mt-2 h-6 w-40" /></div>
+              <Skeleton className="h-6 w-16" />
+            </div>
+            <div className="package-payment-summary" aria-hidden="true">
+              <Skeleton className="h-4 w-48" />
+              <Skeleton className="h-4 w-56" />
+              <Skeleton className="h-3 w-4/5" />
+            </div>
+            <div className="package-payment-form" aria-hidden="true">
+              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-4 w-36" />
+              <Skeleton className="h-10 w-full" />
+              <Skeleton className="h-11 w-48" />
+            </div>
+          </Card>
+        ) : !catalog ? null : !selectedPackage ? (
           <Card className="panel package-status-card">
             <h2>This package is no longer available</h2>
             <p>Please choose an available package to continue.</p>

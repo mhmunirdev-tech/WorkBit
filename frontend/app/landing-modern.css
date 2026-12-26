@@ -12,7 +12,7 @@ html:has(.landing:not(.policy-page)) {
   padding: 0 max(28px, calc((100vw - 1180px) / 2));
   border-bottom: 1px solid #ffffff;
   background: #ffffffed;
-  box-shadow: 0 6px 24px #6ca12b08;
+  box-shadow: 0 6px 24px #fb560708;
   backdrop-filter: blur(18px);
 }
 
@@ -31,7 +31,7 @@ html:has(.landing:not(.policy-page)) {
   place-items: center;
   margin-right: 7px;
   border-radius: 11px;
-  box-shadow: 0 5px 12px #a8cf6d33;
+  box-shadow: 0 5px 12px #ff9f7633;
 }
 
 .landing:not(.policy-page) .landing-nav nav {
@@ -52,7 +52,7 @@ html:has(.landing:not(.policy-page)) {
   left: 50%;
   height: 2px;
   border-radius: 2px;
-  background: #6ca12b;
+  background: #fb5607;
   content: "";
   transition: right .18s ease, left .18s ease;
 }
@@ -120,17 +120,17 @@ html:has(.landing:not(.policy-page)) {
   width: min(100%, 470px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #f0f7e7 0, #ffffff 48%, #ffffff00 72%);
+  background: radial-gradient(circle, #fff1eb 0, #ffffff 48%, #ffffff00 72%);
 }
 
 .landing:not(.policy-page) .faq-visual-window {
   width: min(100%, 430px);
   padding: 20px;
   overflow: hidden;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   border-radius: 23px;
   background: #ffffff;
-  box-shadow: 0 25px 65px #6ca12b17, 0 4px 12px #6ca12b08;
+  box-shadow: 0 25px 65px #fb560717, 0 4px 12px #fb560708;
   transform: rotate(-2deg);
 }
 
@@ -157,7 +157,7 @@ html:has(.landing:not(.policy-page)) {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #f0f7e7;
+  background: #fff1eb;
 }
 
 .landing:not(.policy-page) .faq-visual-window-head small {
@@ -268,8 +268,8 @@ html:has(.landing:not(.policy-page)) {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6ca12b;
-  box-shadow: 0 0 0 4px #f0f7e7;
+  background: #fb5607;
+  box-shadow: 0 0 0 4px #fff1eb;
 }
 
 .landing:not(.policy-page) .faq-visual-foot > span:last-child {
@@ -284,10 +284,10 @@ html:has(.landing:not(.policy-page)) {
   align-items: center;
   gap: 10px;
   padding: 12px 15px;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   border-radius: 13px;
   background: #ffffff;
-  box-shadow: 0 12px 32px #6ca12b16;
+  box-shadow: 0 12px 32px #fb560716;
 }
 
 .landing:not(.policy-page) .faq-visual-badge > span {
@@ -344,13 +344,13 @@ html:has(.landing:not(.policy-page)) {
   border: 1px solid #ffffff;
   border-radius: 13px;
   background: #ffffff;
-  box-shadow: 0 5px 16px #6ca12b06;
+  box-shadow: 0 5px 16px #fb560706;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 
 .landing:not(.policy-page) .faq-content .faq-item:has([data-state="open"]) {
-  border-color: #f0f7e7;
-  box-shadow: 0 8px 22px #6ca12b0c;
+  border-color: #fff1eb;
+  box-shadow: 0 8px 22px #fb56070c;
 }
 
 .landing:not(.policy-page) .faq-content .faq-question {
@@ -378,8 +378,9 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .landing-footer {
   display: block;
   padding: 0 max(28px, calc((100vw - 1180px) / 2));
-  background: #6ca12b;
-  color: #ffffff;
+  border-top: 1px solid #fb5607;
+  background: #ffffff;
+  color: #26351f;
 }
 
 .landing:not(.policy-page) .landing-footer-main {
@@ -390,12 +391,12 @@ html:has(.landing:not(.policy-page)) {
 }
 
 .landing:not(.policy-page) .landing-footer-brand .landing-brand {
-  color: #ffffff;
+  color: #26351f;
 }
 
 .landing:not(.policy-page) .landing-footer-brand > p {
   margin: 16px 0 0;
-  color: #a8cf6d;
+  color: #26351f;
   font-size: 12px;
   line-height: 1.8;
 }
@@ -408,19 +409,19 @@ html:has(.landing:not(.policy-page)) {
 
 .landing:not(.policy-page) .landing-footer-column > strong {
   margin-bottom: 4px;
-  color: #ffffff;
+  color: #26351f;
   font-size: 12px;
 }
 
 .landing:not(.policy-page) .landing-footer-column > a {
   width: fit-content;
-  color: #a8cf6d;
+  color: #26351f;
   font-size: 11px;
   transition: color .18s ease;
 }
 
 .landing:not(.policy-page) .landing-footer-column > a:hover {
-  color: #a8cf6d;
+  color: #fb5607;
 }
 
 .landing:not(.policy-page) .landing-footer-bottom {
@@ -428,8 +429,8 @@ html:has(.landing:not(.policy-page)) {
   justify-content: space-between;
   gap: 22px;
   padding: 17px 0 20px;
-  border-top: 1px solid #ffffff20;
-  color: #a8cf6d;
+  border-top: 1px solid #fed8c8;
+  color: #26351f;
 }
 
 .landing:not(.policy-page) .landing-footer-bottom small,
@@ -485,10 +486,10 @@ html:has(.landing:not(.policy-page)) {
     gap: 4px;
     margin-top: 13px;
     padding: 8px;
-    border: 1px solid #f0f7e7;
+    border: 1px solid #fff1eb;
     border-radius: 16px;
     background: linear-gradient(145deg, #ffffff 0%, #ffffff 100%);
-    box-shadow: 0 16px 34px #6ca12b18, inset 0 1px 0 #ffffff;
+    box-shadow: 0 16px 34px #fb560718, inset 0 1px 0 #ffffff;
     font-size: 12px;
   }
 
@@ -522,7 +523,7 @@ html:has(.landing:not(.policy-page)) {
 
   .landing:not(.policy-page) .landing-nav nav a::before {
     order: 2;
-    color: #a8cf6d;
+    color: #ff9f76;
     content: "→";
     font-size: 14px;
     transition: color .16s ease, transform .16s ease;
@@ -555,7 +556,7 @@ html:has(.landing:not(.policy-page)) {
     min-height: 39px;
     justify-content: center;
     padding: 0 10px;
-    border: 1px solid #f0f7e7;
+    border: 1px solid #fff1eb;
     border-radius: 10px;
     background: #ffffff;
     color: #26351f;
@@ -566,9 +567,9 @@ html:has(.landing:not(.policy-page)) {
 
   .landing:not(.policy-page) .landing-nav .landing-mobile-nav-actions > a.primary {
     border-color: #26351f;
-    background: linear-gradient(135deg, #6ca12b 0%, #6ca12b 100%);
+    background: linear-gradient(135deg, #fb5607 0%, #fb5607 100%);
     color: #ffffff;
-    box-shadow: 0 6px 13px #6ca12b2b;
+    box-shadow: 0 6px 13px #fb56072b;
   }
 
   .landing:not(.policy-page) .landing-nav .landing-mobile-nav-actions > a::before,
@@ -585,7 +586,7 @@ html:has(.landing:not(.policy-page)) {
 
   .landing:not(.policy-page) .landing-nav .landing-mobile-nav-actions > a.primary:hover,
   .landing:not(.policy-page) .landing-nav .landing-mobile-nav-actions > a.primary:focus-visible {
-    background: linear-gradient(135deg, #6ca12b 0%, #6ca12b 100%);
+    background: linear-gradient(135deg, #fb5607 0%, #fb5607 100%);
     color: #ffffff;
   }
 
@@ -599,13 +600,13 @@ html:has(.landing:not(.policy-page)) {
     height: 40px;
     flex: 0 0 40px;
     place-items: center;
-    margin-left: 8px;
+    margin-left: auto;
     padding: 0;
-    border: 1px solid #f0f7e7;
+    border: 1px solid #fff1eb;
     border-radius: 11px;
     background: linear-gradient(145deg, #ffffff 0%, #ffffff 100%);
     color: #26351f;
-    box-shadow: 0 7px 18px #6ca12b18, inset 0 1px 0 #ffffff;
+    box-shadow: 0 7px 18px #fb560718, inset 0 1px 0 #ffffff;
     transition: transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease;
   }
 
@@ -613,12 +614,12 @@ html:has(.landing:not(.policy-page)) {
   .landing:not(.policy-page) .landing-mobile-menu-toggle[aria-expanded="true"] {
     background: #ffffff;
     color: #26351f;
-    border-color: #f0f7e7;
+    border-color: #fff1eb;
     transform: rotate(2deg);
   }
 
   .landing:not(.policy-page) .landing-mobile-menu-toggle:focus-visible {
-    outline: 3px solid #6ca12b3d;
+    outline: 3px solid #fb56073d;
     outline-offset: 2px;
   }
 
@@ -738,7 +739,7 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .hero::after {
   position: absolute;
   z-index: -1;
-  border: 1px solid #f0f7e799;
+  border: 1px solid #fff1eb99;
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -756,7 +757,7 @@ html:has(.landing:not(.policy-page)) {
   right: max(115px, calc((100vw - 1150px) / 2));
   width: 400px;
   aspect-ratio: 1;
-  border-color: #f0f7e7;
+  border-color: #fff1eb;
 }
 
 .landing:not(.policy-page) .hero-copy {
@@ -766,10 +767,10 @@ html:has(.landing:not(.policy-page)) {
 
 .landing:not(.policy-page) .hero-copy > .eyebrow {
   padding: 9px 13px;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   border-radius: 999px;
   background: #ffffffc9;
-  box-shadow: 0 5px 16px #6ca12b08;
+  box-shadow: 0 5px 16px #fb560708;
 }
 
 .landing:not(.policy-page) .hero h1 {
@@ -782,7 +783,7 @@ html:has(.landing:not(.policy-page)) {
 
 .landing:not(.policy-page) .hero h1 span {
   color: #26351f;
-  background: linear-gradient(100deg, #6ca12b 5%, #6ca12b 52%, #6ca12b 115%);
+  background: linear-gradient(100deg, #fb5607 5%, #fb5607 52%, #fb5607 115%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -810,9 +811,9 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .hero-actions .secondary {
   display: inline-flex;
   align-items: center;
-  border-color: #f0f7e7;
+  border-color: #fff1eb;
   background: #ffffffb8;
-  box-shadow: 0 4px 12px #6ca12b07;
+  box-shadow: 0 4px 12px #fb560707;
 }
 
 .landing:not(.policy-page) .hero-copy .hero-footnote {
@@ -827,38 +828,38 @@ html:has(.landing:not(.policy-page)) {
   border: 1px solid #ffffffb3;
   border-radius: 34px;
   background:
-    radial-gradient(ellipse at 50% 50%, #f0f7e7 0, #ffffffbd 38%, #ffffff00 73%),
+    radial-gradient(ellipse at 50% 50%, #fff1eb 0, #ffffffbd 38%, #ffffff00 73%),
     linear-gradient(145deg, #ffffff30, #ffffff38);
 }
 
 .landing:not(.policy-page) .hero-visual .visual-orbit {
   width: 360px;
   height: 360px;
-  border-color: #f0f7e780;
+  border-color: #fff1eb80;
 }
 
 .landing:not(.policy-page) .hero-visual .orbit-two {
   width: 270px;
   height: 270px;
-  border-color: #f0f7e780;
+  border-color: #fff1eb80;
 }
 
 .landing:not(.policy-page) .hero-visual .offer-preview {
   top: 84px;
   width: min(345px, 88%);
   padding: 20px;
-  border-color: #f0f7e7;
+  border-color: #fff1eb;
   border-radius: 18px;
-  box-shadow: 0 24px 60px #6ca12b1b;
+  box-shadow: 0 24px 60px #fb56071b;
 }
 
 .landing:not(.policy-page) .hero-visual .balance-preview {
   top: 200px;
   width: min(325px, 84%);
   padding: 20px;
-  border-color: #f0f7e7;
+  border-color: #fff1eb;
   border-radius: 18px;
-  box-shadow: 0 24px 60px #6ca12b21;
+  box-shadow: 0 24px 60px #fb560721;
 }
 
 .landing:not(.policy-page) .hero-visual .visual-stamp {
@@ -867,7 +868,7 @@ html:has(.landing:not(.policy-page)) {
   padding: 11px 14px;
   border: 1px solid #ffffff35;
   border-radius: 12px;
-  box-shadow: 0 12px 28px #6ca12b25;
+  box-shadow: 0 12px 28px #fb560725;
 }
 
 .landing:not(.policy-page) .public-stats {
@@ -898,7 +899,7 @@ html:has(.landing:not(.policy-page)) {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6ca12b;
+  background: #fb5607;
   box-shadow: 0 0 0 4px #ffffff;
 }
 
@@ -909,10 +910,10 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .public-stat-card {
   min-height: 148px;
   padding: 20px;
-  border-color: #f0f7e7;
-  border-radius: 17px;
+  border: 1px solid #ffb18a;
+  border-radius: 8px;
   background: #ffffff;
-  box-shadow: 0 8px 24px #6ca12b0a;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .public-stat-card::after {
@@ -920,9 +921,9 @@ html:has(.landing:not(.policy-page)) {
 }
 
 .landing:not(.policy-page) .public-stat-card:hover {
-  transform: translateY(-3px);
-  border-color: #f0f7e7;
-  box-shadow: 0 14px 30px #6ca12b12;
+  transform: none;
+  border-color: #ffb18a;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .trust-strip {
@@ -960,6 +961,10 @@ html:has(.landing:not(.policy-page)) {
   width: 100%;
   max-width: 1240px;
   padding: 92px 32px;
+}
+
+.landing:not(.policy-page) .section-wrap:empty {
+  display: none;
 }
 
 .landing:not(.policy-page) .section-heading {
@@ -1016,23 +1021,23 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .package-preview-card {
   min-height: 378px;
   padding: 25px;
-  border-color: #f0f7e7;
-  border-radius: 20px;
-  box-shadow: 0 9px 26px #6ca12b0a;
+  border: 1px solid #ffb18a;
+  border-radius: 8px;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .package-preview-card:hover {
-  transform: translateY(-5px);
-  border-color: #f0f7e7;
-  box-shadow: 0 22px 48px #6ca12b15;
+  transform: none;
+  border-color: #ffb18a;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .package-preview-card.package-preview-featured {
-  border-color: #a8cf6d;
+  border-color: #ffb18a;
   background:
     radial-gradient(ellipse at 100% 0, #ffffff 0, #ffffff00 45%),
     #ffffff;
-  box-shadow: 0 14px 36px #6ca12b14;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .package-preview-card h3 {
@@ -1077,17 +1082,23 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) #how-it-works .step-card {
   min-height: 192px;
   padding: 25px;
-  border-color: #f0f7e7;
-  border-radius: 18px;
+  border: 1px solid #ffb18a;
+  border-radius: 8px;
   background: linear-gradient(155deg, #ffffff, #ffffff);
-  box-shadow: 0 9px 26px #6ca12b08;
+  box-shadow: none;
+}
+
+.landing:not(.policy-page) #how-it-works .step-card:hover {
+  border-color: #ffb18a;
+  box-shadow: none;
+  transform: none;
 }
 
 .landing:not(.policy-page) #how-it-works .step-card > span {
   width: 40px;
   height: 40px;
-  border: 1px solid #f0f7e7;
-  border-radius: 12px;
+  border: 1px solid #ffb18a;
+  border-radius: 8px;
   background: #ffffff;
   font-size: 12px;
 }
@@ -1108,7 +1119,9 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .category-section {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(112deg, #ffffff 0%, #ffffff 53%, #ffffff 100%);
+  background:
+    radial-gradient(ellipse at 88% 12%, #ffb18a55 0, #ffb18a00 36%),
+    linear-gradient(115deg, #ffffff 0%, #fffaf7 46%, #fff1eb 68%, #ffb18a 100%);
 }
 
 .landing:not(.policy-page) .category-section::after {
@@ -1117,9 +1130,9 @@ html:has(.landing:not(.policy-page)) {
   right: -90px;
   width: 370px;
   height: 370px;
-  border: 1px solid #f0f7e752;
+  border: 1px solid #fff1eb52;
   border-radius: 50%;
-  box-shadow: 0 0 0 44px #f0f7e727, 0 0 0 92px #f0f7e71a;
+  box-shadow: 0 0 0 44px #fff1eb27, 0 0 0 92px #fff1eb1a;
   content: "";
 }
 
@@ -1139,17 +1152,17 @@ html:has(.landing:not(.policy-page)) {
   align-items: center;
   gap: 24px;
   padding: 0 16px;
-  border-color: #f0f7e7;
+  border-color: #fff1eb;
   border-radius: 12px;
-  box-shadow: 0 4px 12px #6ca12b06;
+  box-shadow: 0 4px 12px #fb560706;
   font-weight: 650;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
 .landing:not(.policy-page) .category-chips a:hover {
   transform: translateY(-2px);
-  border-color: #f0f7e7;
-  box-shadow: 0 10px 22px #6ca12b0d;
+  border-color: #fff1eb;
+  box-shadow: 0 10px 22px #fb56070d;
 }
 
 .landing:not(.policy-page) .featured-section {
@@ -1160,14 +1173,15 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .featured-card {
   min-height: 220px;
   padding: 24px;
-  border-radius: 18px;
-  box-shadow: 0 8px 24px #6ca12b08;
+  border: 1px solid #ffb18a;
+  border-radius: 8px;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .featured-card:hover {
-  transform: translateY(-4px);
-  border-color: #f0f7e7;
-  box-shadow: 0 18px 38px #6ca12b13;
+  transform: none;
+  border-color: #ffb18a;
+  box-shadow: none;
 }
 
 .landing:not(.policy-page) .featured-card h3 {
@@ -1181,6 +1195,28 @@ html:has(.landing:not(.policy-page)) {
   line-height: 1.75;
 }
 
+.landing:not(.policy-page) .primary,
+.landing:not(.policy-page) .landing-mobile-nav-actions > a.primary,
+.landing:not(.policy-page) .package-preview-cta.primary {
+  color: #ffffff !important;
+}
+
+.landing:not(.policy-page) .primary span,
+.landing:not(.policy-page) .landing-mobile-nav-actions > a.primary span,
+.landing:not(.policy-page) .package-preview-cta.primary span,
+.landing:not(.policy-page) .primary svg,
+.landing:not(.policy-page) .package-preview-cta.primary svg {
+  color: #ffffff !important;
+}
+
+:root body .landing:not(.policy-page) #how-it-works .step-card:hover,
+:root body .landing:not(.policy-page) .featured-card:hover {
+  border: 1px solid #ffb18a !important;
+  border-radius: 8px;
+  box-shadow: none !important;
+  transform: none;
+}
+
 .landing:not(.policy-page) .featured-foot {
   margin-top: auto;
   padding-top: 20px;
@@ -1190,8 +1226,8 @@ html:has(.landing:not(.policy-page)) {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 86% 12%, #6ca12b 0, #6ca12b00 37%),
-    linear-gradient(115deg, #6ca12b 0%, #6ca12b 100%);
+    radial-gradient(ellipse at 88% 12%, #ffb18a55 0, #ffb18a00 36%),
+    linear-gradient(115deg, #ffffff 0%, #fffaf7 46%, #fff1eb 68%, #ffb18a 100%);
 }
 
 .landing:not(.policy-page) .benefit-band::after {
@@ -1200,9 +1236,9 @@ html:has(.landing:not(.policy-page)) {
   right: -115px;
   width: 490px;
   height: 490px;
-  border: 1px solid #ffffff14;
+  border: 1px solid #fb560720;
   border-radius: 50%;
-  box-shadow: 0 0 0 52px #ffffff08, 0 0 0 105px #ffffff05;
+  box-shadow: 0 0 0 52px #fb560708, 0 0 0 105px #fb560705;
   content: "";
 }
 
@@ -1217,9 +1253,14 @@ html:has(.landing:not(.policy-page)) {
 
 .landing:not(.policy-page) .benefits h2 {
   max-width: 510px;
+  color: #26351f;
   font-size: clamp(35px, 4.5vw, 53px);
   letter-spacing: -2.3px;
   line-height: 1.08;
+}
+
+.landing:not(.policy-page) .benefits > div:first-child .eyebrow {
+  color: #c94300;
 }
 
 .landing:not(.policy-page) .benefit-list {
@@ -1229,7 +1270,8 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .benefit-list p {
   gap: 18px;
   padding: 18px 0;
-  border-bottom: 1px solid #ffffff16;
+  border-bottom: 1px solid #c943001c;
+  color: #26351f;
   font-size: 12px;
   line-height: 1.65;
 }
@@ -1249,15 +1291,16 @@ html:has(.landing:not(.policy-page)) {
   height: 32px;
   flex: 0 0 32px;
   place-items: center;
-  border: 1px solid #a8cf6d35;
+  border: 1px solid #fb560735;
   border-radius: 10px;
-  background: #a8cf6d13;
+  background: #ffffff99;
+  color: #c94300;
 }
 
 .landing:not(.policy-page) .benefit-list strong {
   display: block;
   margin-bottom: 4px;
-  color: #ffffff;
+  color: #26351f;
   font-size: 13px;
 }
 
@@ -1272,7 +1315,7 @@ html:has(.landing:not(.policy-page)) {
   overflow: hidden;
   padding: 88px 24px 92px;
   background:
-    radial-gradient(ellipse at 50% 0, #f0f7e7 0, #ffffff 42%, #ffffff 73%);
+    radial-gradient(ellipse at 50% 0, #fff1eb 0, #ffffff 42%, #ffffff 73%);
 }
 
 .landing:not(.policy-page) .final-cta::before,
@@ -1281,7 +1324,7 @@ html:has(.landing:not(.policy-page)) {
   top: 50%;
   width: 230px;
   height: 230px;
-  border: 1px solid #6ca12b18;
+  border: 1px solid #fb560718;
   border-radius: 50%;
   content: "";
   transform: translateY(-50%);
@@ -1289,13 +1332,13 @@ html:has(.landing:not(.policy-page)) {
 
 .landing:not(.policy-page) .final-cta::before {
   left: -105px;
-  box-shadow: 0 0 0 35px #6ca12b08, 0 0 0 75px #6ca12b05;
+  box-shadow: 0 0 0 35px #fb560708, 0 0 0 75px #fb560705;
 }
 
 .landing:not(.policy-page) .final-cta::after {
   right: -105px;
   border-color: #26351f20;
-  box-shadow: 0 0 0 35px #6ca12b09, 0 0 0 75px #6ca12b05;
+  box-shadow: 0 0 0 35px #fb560709, 0 0 0 75px #fb560705;
 }
 
 .landing:not(.policy-page) .final-cta > * {
@@ -1320,8 +1363,9 @@ html:has(.landing:not(.policy-page)) {
   max-width: none;
   margin: 0;
   padding: 0 max(32px, calc((100vw - 1180px) / 2));
-  background: #6ca12b;
-  color: #ffffff;
+  border-top: 1px solid #fb5607;
+  background: #ffffff;
+  color: #26351f;
 }
 
 .landing:not(.policy-page) .landing-footer-main,
@@ -1351,13 +1395,13 @@ html:has(.landing:not(.policy-page)) {
 
 .landing:not(.policy-page) .landing-footer-column > strong {
   margin-bottom: 6px;
-  color: #ffffff;
+  color: #26351f;
   font-size: 12px;
   letter-spacing: .2px;
 }
 
 .landing:not(.policy-page) .landing-footer-column > a {
-  color: #a8cf6d;
+  color: #26351f;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1365,12 +1409,12 @@ html:has(.landing:not(.policy-page)) {
 .landing:not(.policy-page) .landing-footer-bottom {
   align-items: center;
   padding: 18px 0 21px;
-  border-top: 1px solid #ffffff1b;
+  border-top: 1px solid #fed8c8;
 }
 
 .landing:not(.policy-page) .landing-footer-bottom small,
 .landing:not(.policy-page) .landing-footer-bottom > span {
-  color: #a8cf6d;
+  color: #26351f;
   font-size: 10px;
 }
 
@@ -1715,7 +1759,7 @@ html:has(.landing:not(.policy-page)) {
   padding-bottom: 42px;
   color: #26351f;
   background:
-    radial-gradient(circle at 8% 13%, #a8cf6d, transparent 28%),
+    radial-gradient(circle at 8% 13%, #ff9f76, transparent 28%),
     #ffffff;
 }
 
@@ -1745,7 +1789,7 @@ html:has(.landing:not(.policy-page)) {
   padding: 10px 14px;
   color: #ffffff !important;
   border-radius: 9px;
-  background: #6ca12b;
+  background: #fb5607;
 }
 
 .trust-hero,
@@ -1795,10 +1839,10 @@ html:has(.landing:not(.policy-page)) {
   align-content: start;
   gap: 10px;
   padding: 22px;
-  border: 1px solid #f0f7e7;
+  border: 1px solid #fff1eb;
   border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 10px 30px #6ca12b;
+  box-shadow: 0 10px 30px #fb5607;
 }
 
 .trust-stats span,
@@ -1854,7 +1898,7 @@ html:has(.landing:not(.policy-page)) {
   gap: 16px;
   margin-top: 26px;
   padding: 20px 0;
-  border-top: 1px solid #f0f7e7;
+  border-top: 1px solid #fff1eb;
 }
 
 @media (max-width: 760px) {

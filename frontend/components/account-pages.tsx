@@ -75,10 +75,41 @@ function useAccount() {
 function AccountState({ loading, error }: { loading: boolean; error: string }) {
   if (loading) {
     return (
-      <Card className="panel" aria-busy="true" aria-label="Loading account information">
-        <Skeleton className="h-5 w-1/2" />
-        <Skeleton className="h-4 w-1/3" />
-      </Card>
+      <div className="settings-loading grid gap-4" aria-busy="true" aria-label="Loading account settings">
+        <Card className="panel profile-hero-card" aria-hidden="true">
+          <div className="profile-hero-identity">
+            <Skeleton className="h-20 w-20 rounded-full" />
+            <div className="grid flex-1 gap-3">
+              <Skeleton className="h-3 w-32" />
+              <Skeleton className="h-6 w-56" />
+              <Skeleton className="h-4 w-44" />
+              <Skeleton className="h-6 w-40" />
+            </div>
+          </div>
+          <div className="profile-hero-footer">
+            <Skeleton className="h-4 w-40" />
+            <Skeleton className="h-4 w-28" />
+          </div>
+        </Card>
+        <Card className="panel settings-card" aria-hidden="true">
+          {["w-48", "w-56", "w-44"].map((width, index) => (
+            <section className="settings-section" key={index}>
+              <div className="settings-section-heading">
+                <Skeleton className="h-10 w-10 rounded-xl" />
+                <div className="grid flex-1 gap-2">
+                  <Skeleton className={`h-5 ${width}`} />
+                  <Skeleton className="h-4 w-4/5" />
+                </div>
+              </div>
+              <div className="settings-form">
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-10 w-full" />
+                <Skeleton className="h-10 w-32" />
+              </div>
+            </section>
+          ))}
+        </Card>
+      </div>
     );
   }
   if (error) return <Alert className="state error-state" variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>;

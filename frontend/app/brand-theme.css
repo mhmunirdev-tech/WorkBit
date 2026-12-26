@@ -1,20 +1,20 @@
 :root {
-  --brand-green: #6ca12b;
-  --brand-green-dark: #5a8624;
+  --brand-green: #fb5607;
+  --brand-green-dark: #c94300;
   --brand-green-deep: #26351f;
-  --brand-green-soft: #f0f7e7;
-  --brand-green-wash: #f7faef;
+  --brand-green-soft: #fff1eb;
+  --brand-green-wash: #fff8f5;
   --brand-orange: #f29a3d;
   --brand-orange-dark: #d87920;
   --brand-orange-soft: #fff3e5;
   --brand-ink: #26351f;
   --brand-muted: #6f8178;
-  --brand-line: #e2eccf;
+  --brand-line: #fed8c8;
   --brand-surface: #ffffff;
-  --brand-page: #f8fbf2;
+  --brand-page: #fffaf7;
   --brand-radius: 20px;
-  --brand-shadow: 0 12px 30px rgba(76, 108, 33, .08), 0 2px 6px rgba(76, 108, 33, .04);
-  --brand-shadow-hover: 0 20px 42px rgba(76, 108, 33, .13), 0 4px 10px rgba(76, 108, 33, .06);
+  --brand-shadow: 0 12px 30px rgba(251, 86, 7, .08), 0 2px 6px rgba(251, 86, 7, .04);
+  --brand-shadow-hover: 0 20px 42px rgba(251, 86, 7, .13), 0 4px 10px rgba(251, 86, 7, .06);
 }
 
 html,
@@ -62,7 +62,7 @@ textarea {
 
 .app-nav-link:hover,
 .app-nav-link.is-active {
-  background: rgba(108, 161, 43, .2);
+  background: rgba(251, 86, 7, .2);
   color: #fff;
 }
 
@@ -193,7 +193,8 @@ textarea {
   margin-top: 24px !important;
 }
 
-.app-content .wallet-page > .stats {
+.app-content .wallet-page > .stats,
+.app-content .wallet-page .account-loading-layout > .stats {
   gap: 18px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -207,7 +208,8 @@ textarea {
     margin-top: 20px !important;
   }
 
-  .app-content .wallet-page > .stats {
+  .app-content .wallet-page > .stats,
+  .app-content .wallet-page .account-loading-layout > .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -234,7 +236,8 @@ textarea {
     margin-top: 16px !important;
   }
 
-  .app-content .wallet-page > .stats {
+  .app-content .wallet-page > .stats,
+  .app-content .wallet-page .account-loading-layout > .stats {
     gap: 12px;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -328,7 +331,7 @@ textarea {
   left: 22px;
   height: 3px;
   border-radius: 0 0 10px 10px;
-  background: linear-gradient(90deg, var(--brand-green), #a8cf6d);
+  background: linear-gradient(90deg, var(--brand-green), #ff9f76);
   content: "";
 }
 
@@ -382,7 +385,7 @@ textarea {
 .metric-icon,
 .admin-metric-icon {
   border-radius: 13px !important;
-  box-shadow: inset 0 1px rgba(255, 255, 255, .75), 0 6px 14px rgba(76, 108, 33, .08);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .75), 0 6px 14px rgba(251, 86, 7, .08);
 }
 
 .icon-green,
@@ -427,7 +430,7 @@ textarea {
 .landing .primary {
   border: 0 !important;
   background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark)) !important;
-  box-shadow: 0 8px 18px rgba(108, 161, 43, .2) !important;
+  box-shadow: 0 8px 18px rgba(251, 86, 7, .2) !important;
   color: #fff !important;
 }
 
@@ -436,7 +439,7 @@ textarea {
 .admin-app-content .ui-button.primary:hover,
 .landing .primary:hover {
   background: linear-gradient(135deg, var(--brand-green-dark), var(--brand-green)) !important;
-  box-shadow: 0 12px 24px rgba(108, 161, 43, .26) !important;
+  box-shadow: 0 12px 24px rgba(251, 86, 7, .26) !important;
 }
 
 .dashboard-cta.deposit-cta,
@@ -515,7 +518,7 @@ textarea {
 
 .landing {
   --landing-green-primary: var(--brand-green);
-  --landing-green: #a8cf6d;
+  --landing-green: #ff9f76;
   --landing-orange: var(--brand-orange);
   background: #fff !important;
 }
@@ -549,7 +552,7 @@ textarea:focus,
 .admin-app-content input:focus-visible,
 .admin-app-content textarea:focus-visible {
   border-color: var(--brand-green) !important;
-  box-shadow: 0 0 0 3px rgba(108, 161, 43, .14) !important;
+  box-shadow: 0 0 0 3px rgba(251, 86, 7, .14) !important;
   outline: 0;
 }
 
@@ -907,7 +910,7 @@ textarea:focus,
   min-height: 42px;
   border: 1px solid transparent;
   border-radius: 12px;
-  box-shadow: 0 7px 16px rgba(108, 161, 43, .12);
+  box-shadow: 0 7px 16px rgba(251, 86, 7, .12);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
 }
 
@@ -936,8 +939,30 @@ textarea:focus,
 .payout-add-button {
   border-color: transparent !important;
   background: linear-gradient(135deg, var(--brand-green) 0%, var(--brand-green-dark) 55%, var(--brand-orange) 130%) !important;
-  box-shadow: 0 10px 22px rgba(108, 161, 43, .22), inset 0 1px rgba(255, 255, 255, .2) !important;
+  box-shadow: 0 10px 22px rgba(251, 86, 7, .22), inset 0 1px rgba(255, 255, 255, .2) !important;
   color: #fff !important;
+}
+
+.ui-button-default,
+.ui-button.primary,
+.app-content .primary,
+.admin-app-content .ui-button.primary,
+.landing .primary,
+.marketplace-add-button,
+.payout-add-button {
+  color: #ffffff !important;
+}
+
+.ui-button-default :is(span, svg, i),
+.ui-button.primary :is(span, svg, i),
+.app-content .primary :is(span, svg, i),
+.admin-app-content .ui-button.primary :is(span, svg, i),
+.landing .primary :is(span, svg, i),
+.marketplace-add-button :is(span, svg, i),
+.payout-add-button :is(span, svg, i) {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
 }
 
 .ui-button-default:not(:disabled):hover,
@@ -948,7 +973,7 @@ textarea:focus,
 .marketplace-add-button:not(:disabled):hover,
 .payout-add-button:not(:disabled):hover {
   background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 55%, var(--brand-orange) 125%) !important;
-  box-shadow: 0 14px 28px rgba(108, 161, 43, .28), inset 0 1px rgba(255, 255, 255, .22) !important;
+  box-shadow: 0 14px 28px rgba(251, 86, 7, .28), inset 0 1px rgba(255, 255, 255, .22) !important;
 }
 
 .ui-button-outline,
@@ -960,7 +985,7 @@ textarea:focus,
   background:
     linear-gradient(#fff, #f4fbf8) padding-box,
     linear-gradient(135deg, var(--brand-green), var(--brand-orange)) border-box !important;
-  box-shadow: 0 7px 16px rgba(108, 161, 43, .08) !important;
+  box-shadow: 0 7px 16px rgba(251, 86, 7, .08) !important;
   color: var(--brand-green-dark) !important;
 }
 
@@ -972,7 +997,7 @@ textarea:focus,
   background:
     linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) padding-box,
     linear-gradient(135deg, var(--brand-green-dark), var(--brand-orange)) border-box !important;
-  box-shadow: 0 11px 22px rgba(108, 161, 43, .14) !important;
+  box-shadow: 0 11px 22px rgba(251, 86, 7, .14) !important;
   color: var(--brand-green-deep) !important;
 }
 
@@ -1018,7 +1043,7 @@ textarea:focus,
 .ui-button-ghost:not(:disabled):hover,
 .logout-button:not(:disabled):hover {
   background: linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) !important;
-  box-shadow: 0 7px 16px rgba(108, 161, 43, .1) !important;
+  box-shadow: 0 7px 16px rgba(251, 86, 7, .1) !important;
   color: var(--brand-green-deep) !important;
 }
 
@@ -1063,7 +1088,7 @@ textarea:focus,
   border: 1px solid var(--brand-line);
   border-radius: 10px;
   background: linear-gradient(135deg, #fff, var(--brand-green-wash));
-  box-shadow: 0 5px 12px rgba(108, 161, 43, .06);
+  box-shadow: 0 5px 12px rgba(251, 86, 7, .06);
   color: var(--brand-green-dark);
   font-weight: 750;
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
@@ -1077,7 +1102,7 @@ textarea:focus,
 .offers-view-actions button.is-active {
   border-color: var(--brand-green);
   background: linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft));
-  box-shadow: 0 8px 16px rgba(108, 161, 43, .12);
+  box-shadow: 0 8px 16px rgba(251, 86, 7, .12);
   color: var(--brand-green-deep);
   transform: translateY(-1px);
 }
@@ -1094,7 +1119,7 @@ textarea:focus,
 .support-ticket-button.is-selected {
   border-color: var(--brand-green) !important;
   background: linear-gradient(135deg, var(--brand-green-soft), var(--brand-orange-soft)) !important;
-  box-shadow: 0 9px 18px rgba(108, 161, 43, .12) !important;
+  box-shadow: 0 9px 18px rgba(251, 86, 7, .12) !important;
   color: var(--brand-green-deep) !important;
   transform: translateY(-1px);
 }
@@ -1102,7 +1127,7 @@ textarea:focus,
 .profile-photo-button {
   border-color: #fff !important;
   background: linear-gradient(135deg, var(--brand-green), var(--brand-orange)) !important;
-  box-shadow: 0 6px 14px rgba(108, 161, 43, .2) !important;
+  box-shadow: 0 6px 14px rgba(251, 86, 7, .2) !important;
 }
 
 .dashboard-cta,
@@ -1387,50 +1412,50 @@ textarea:focus,
 }
 
 :root body :is(.app-content .stat, .app-content .offer, .app-content .featured-card, .app-content .step-card, .app-content .tiers > *):hover {
-  border-color: #f0f7e7 !important;
-  box-shadow: 0 10px 26px #6ca12b0a, 0 2px 5px #6ca12b06, inset 0 1px #ffffffd9 !important;
+  border-color: #fff1eb !important;
+  box-shadow: 0 10px 26px #fb56070a, 0 2px 5px #fb560706, inset 0 1px #ffffffd9 !important;
 }
 
 :root body .app-content .profile-balance-card:hover {
-  border-color: #f0f7e7 !important;
-  box-shadow: 0 10px 26px #6ca12b0a, inset 0 1px #ffffffd9 !important;
+  border-color: #fff1eb !important;
+  box-shadow: 0 10px 26px #fb56070a, inset 0 1px #ffffffd9 !important;
 }
 
 :root body .dashboard-page .referral-panel:hover {
   transform: none !important;
-  border-color: #f0f7e7 !important;
-  box-shadow: 0 12px 30px #6ca12b0d, inset 0 1px #ffffffd9 !important;
+  border-color: #fff1eb !important;
+  box-shadow: 0 12px 30px #fb56070d, inset 0 1px #ffffffd9 !important;
 }
 
 :root body .dashboard-page .earnings-panel:hover {
   transform: none !important;
-  border-color: #f0f7e7 !important;
-  box-shadow: 0 12px 30px #6ca12b0d, inset 0 1px #ffffffd9 !important;
+  border-color: #fff1eb !important;
+  box-shadow: 0 12px 30px #fb56070d, inset 0 1px #ffffffd9 !important;
 }
 
 :root body .landing:not(.policy-page) .public-stat-card:hover {
-  border-color: #ffffff !important;
-  box-shadow: 0 7px 22px #6ca12b10 !important;
+  border-color: #fb5607 !important;
+  box-shadow: none !important;
 }
 
 :root body .landing:not(.policy-page) .package-preview-card:hover {
-  border-color: #f0f7e7 !important;
-  box-shadow: 0 12px 32px #6ca12b0d !important;
+  border-color: #fb5607 !important;
+  box-shadow: none !important;
 }
 
 :root body .package-plan-card:hover {
-  border-color: #f7faef !important;
-  box-shadow: 0 10px 20px #6ca12b !important;
+  border-color: #fff8f5 !important;
+  box-shadow: 0 10px 20px #fb5607 !important;
 }
 
 :root body .offerwall-gg-card:hover {
-  border-color: #f0f7e7 !important;
-  box-shadow: 0 8px 20px #6ca12b0a !important;
+  border-color: #fff1eb !important;
+  box-shadow: 0 8px 20px #fb56070a !important;
 }
 
 :root body .app-content .offer:hover .offer-art-icon {
   transform: rotate(-5deg) !important;
-  box-shadow: 0 10px 24px #6ca12b1c, inset 0 1px #ffffff !important;
+  box-shadow: 0 10px 24px #fb56071c, inset 0 1px #ffffff !important;
 }
 
 :root body .admin-package-item:hover {
@@ -1720,7 +1745,7 @@ textarea:focus,
   input[type="submit"],
   input[type="reset"]
 ) {
-  background: #6ca12b !important;
+  background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
 }
@@ -1752,7 +1777,7 @@ textarea:focus,
   input[type="submit"],
   input[type="reset"]
 ):not(:disabled):active {
-  background: #6ca12b !important;
+  background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
 }
@@ -1762,7 +1787,7 @@ textarea:focus,
 :root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
 :root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
 :root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]) {
-  background: #6ca12b !important;
+  background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
 }
@@ -1779,7 +1804,7 @@ textarea:focus,
 :root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
 :root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
 :root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active {
-  background: #6ca12b !important;
+  background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
 }
@@ -1994,7 +2019,7 @@ textarea:focus,
   min-height: 48px !important;
   border: 1px solid transparent !important;
   border-radius: 13px !important;
-  background: #6ca12b !important;
+  background: #fb5607 !important;
   background-image: none !important;
   color: #ffffff !important;
   box-shadow: none !important;
@@ -2059,4 +2084,685 @@ textarea:focus,
   color: var(--brand-green-dark) !important;
   transform: none !important;
   transition: none !important;
+}
+
+/* Final landing-card treatment: small, bordered cards without elevation. */
+:root body .landing:not(.policy-page) :is(
+  .step-card,
+  .featured-card,
+  .package-preview-card,
+  .public-stat-card
+) {
+  border: 1px solid #ffb18a !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root body .landing:not(.policy-page) :is(
+  .step-card,
+  .featured-card,
+  .package-preview-card,
+  .public-stat-card
+):is(:hover, :focus, :focus-visible, :active) {
+  border: 1px solid #ffb18a !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root body .landing:not(.policy-page) #how-it-works .step-card > span {
+  border: 1px solid #ffb18a !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+:root body .landing:not(.policy-page) :is(
+  .primary,
+  button.primary,
+  a.primary,
+  .package-preview-cta.primary
+) {
+  color: #ffffff !important;
+}
+
+:root body .landing:not(.policy-page) :is(
+  .primary,
+  button.primary,
+  a.primary,
+  .package-preview-cta.primary
+) :is(span, svg, i) {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Auth controls are not submission buttons. */
+:root body .auth-page .auth-referral-toggle,
+:root body .auth-page .auth-referral-toggle:not(:disabled):is(:hover, :focus, :focus-visible, :active) {
+  min-height: 0 !important;
+  width: fit-content !important;
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #26351f !important;
+  transform: none !important;
+}
+
+:root body .auth-page .settings-password-toggle.auth-password-toggle,
+:root body .auth-page .auth-password-toggle {
+  all: unset !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: 9px !important;
+  display: grid !important;
+  width: 26px !important;
+  height: 26px !important;
+  place-items: center !important;
+  transform: translateY(-50%) !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #26351f !important;
+  cursor: pointer !important;
+}
+
+:root body .auth-page .settings-password-toggle.auth-password-toggle:hover,
+:root body .auth-page .settings-password-toggle.auth-password-toggle:active,
+:root body .auth-page .settings-password-toggle.auth-password-toggle:focus-visible,
+:root body .auth-page .auth-password-toggle:hover,
+:root body .auth-page .auth-password-toggle:active,
+:root body .auth-page .auth-password-toggle:focus-visible {
+  border: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #26351f !important;
+  transform: translateY(-50%) !important;
+}
+
+:root body .auth-page .policy-acceptance .ui-checkbox {
+  width: 16px !important;
+  min-height: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid #ff9f76 !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root body .auth-page .policy-acceptance .ui-checkbox[data-state="checked"] {
+  border-color: #26351f !important;
+  background: #fb5607 !important;
+  color: #ffffff !important;
+}
+
+/* Auth form fields use dark, legible text in every state. */
+:root body .auth-page .auth-field-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+:root body .auth-page :is(.ui-input, input, select, textarea) {
+  color: #26351f !important;
+  -webkit-text-fill-color: #26351f !important;
+  caret-color: #26351f !important;
+  text-align: left !important;
+  line-height: 48px !important;
+}
+
+:root body .auth-page :is(.ui-input, input, select, textarea)::placeholder {
+  color: #26351f !important;
+  opacity: .72;
+  -webkit-text-fill-color: #26351f !important;
+}
+
+:root body .auth-page :is(.auth-input-shell, .auth-phone-control, .auth-country-select) {
+  border: 1px solid #ffb18a !important;
+  border-radius: 10px;
+}
+
+:root body .auth-page :is(.auth-input-shell:focus-within, .auth-phone-control:focus-within, .auth-country-select:focus) {
+  border-color: #ffb18a !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+:root body .auth-page .auth-form {
+  gap: 16px !important;
+}
+
+:root body .auth-page :is(.auth-input-shell, .auth-phone-control, .auth-country-select),
+:root body .auth-page :is(.auth-input-shell:focus-within, .auth-phone-control:focus-within, .auth-country-select:focus,
+.auth-country-select:focus-visible, .auth-phone-control:active) {
+  border: 1px solid #ffb18a !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+:root body .auth-page .auth-country-select,
+:root body .auth-page .auth-country-select:hover,
+:root body .auth-page .auth-country-select:active,
+:root body .auth-page .auth-country-select:focus,
+:root body .auth-page .auth-country-select:focus-visible,
+:root body .auth-page .auth-country-select:focus-within,
+:root body .auth-page .auth-country-select[data-state="open"] {
+  border: 1px solid #ffb18a !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: #ffb18a !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  transition: none !important;
+}
+
+:root body .auth-page .policy-acceptance .ui-checkbox,
+:root body .auth-page .policy-acceptance .ui-checkbox:not(:disabled),
+:root body .auth-page .policy-acceptance .ui-checkbox:hover,
+:root body .auth-page .policy-acceptance .ui-checkbox:active,
+:root body .auth-page .policy-acceptance .ui-checkbox:focus,
+:root body .auth-page .policy-acceptance .ui-checkbox:focus-visible,
+:root body .auth-page .policy-acceptance .ui-checkbox[data-state="unchecked"] {
+  min-height: 16px !important;
+  height: 16px !important;
+  width: 16px !important;
+  border: 1px solid #ff9f76 !important;
+  border-color: #ff9f76 !important;
+  border-radius: 4px !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #26351f !important;
+  outline: 0 !important;
+  transform: none !important;
+}
+
+:root body .auth-page :is(
+  .ui-input,
+  input,
+  textarea
+):is(:hover, :active, :focus, :focus-visible),
+:root body .auth-page .auth-form :is(
+  .ui-input,
+  input,
+  textarea
+):is(:hover, :active, :focus, :focus-visible),
+:root body .auth-page .auth-form .auth-input-shell :is(
+  .ui-input,
+  input
+),
+:root body .auth-page .auth-form .auth-phone-control :is(
+  .ui-input,
+  input
+) {
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  --tw-ring-color: transparent !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+:root body .auth-page .auth-optional {
+  color: #6f8178;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+:root body:has(.app-shell .dashboard-page) {
+  background: #ffffff !important;
+}
+
+:root body .app-shell:has(.dashboard-page),
+:root body .app-shell:has(.dashboard-page) .app-content,
+:root body .app-shell:has(.dashboard-page) .dashboard-page {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+:root body .app-shell:has(.dashboard-page) .dashboard-topbar,
+:root body .app-shell:has(.dashboard-page) .dashboard-site-footer,
+:root body .app-shell:has(.dashboard-page) .app-sidebar {
+  background: #ffffff !important;
+  background-image: none !important;
+}
+
+:root body .app-shell:has(.dashboard-page) .app-nav-link:hover,
+:root body .app-shell:has(.dashboard-page) .app-nav-link.is-active {
+  background: #ffffff !important;
+  color: #c95500 !important;
+}
+
+:root body .app-shell:has(.dashboard-page) .app-nav-link.is-active {
+  box-shadow: inset 3px 0 #ff7900 !important;
+}
+
+:root body .app-shell > .app-content > .dashboard-topbar {
+  margin-bottom: 40px !important;
+}
+
+:root body .app-content .dashboard-page .dashboard-metrics > .dashboard-metric,
+:root body .app-content .dashboard-page .dashboard-metrics > .dashboard-metric:hover {
+  border: 1px solid #efeeec !important;
+  border-radius: 17px !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 6px 18px #28332d0a !important;
+}
+
+:root body .app-content .dashboard-page .dashboard-metric::before {
+  display: none !important;
+}
+
+:root body .app-content .dashboard-page .dashboard-metrics > .dashboard-metric .metric-icon {
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+:root body .app-content .dashboard-page .dashboard-cta.deposit-cta,
+:root body .app-content .dashboard-page .dashboard-cta.deposit-cta:hover {
+  border: 1px solid #f1e4d8 !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  color: #435057 !important;
+}
+
+:root body .app-content .dashboard-page .dashboard-cta.deposit-cta:hover {
+  background: #fff8f1 !important;
+}
+
+:root body .app-content .dashboard-page .referral-stats > div {
+  border-color: #efe8e1 !important;
+  background: #fff8f2 !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .share-button,
+:root body .app-content .dashboard-page .referral-panel .share-button:hover {
+  border: 0 !important;
+  background: #ff7900 !important;
+  color: #ffffff !important;
+}
+
+:root body .app-content .dashboard-page .range-tabs .ui-button.selected,
+:root body .app-content .dashboard-page .range-tabs .ui-button[aria-pressed="true"] {
+  border-bottom: 2px solid #ff7900 !important;
+  color: #e85f00 !important;
+}
+
+:root body .app-content .dashboard-page .dashboard-community-grid {
+  gap: 10px !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel,
+:root body .app-content .dashboard-page .earnings-panel {
+  padding: 15px !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .referral-stats {
+  gap: 0 !important;
+  margin: 0 0 9px !important;
+  padding: 8px !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .referral-stats > div {
+  border-right: 1px solid #efe8e1 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .referral-stats > div:last-child {
+  border-right: 0 !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .share-button,
+:root body .app-content .dashboard-page .referral-panel .share-button:hover,
+:root body .app-content .dashboard-page .referral-panel .share-button:active {
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #ff7900 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+}
+
+:root body .app-content .dashboard-page .referral-panel .referral-details-button,
+:root body .app-content .dashboard-page .referral-panel .referral-details-button:hover {
+  min-height: 28px !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #354044 !important;
+  font-size: 11px !important;
+  transform: none !important;
+}
+
+:root body .app-shell .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(
+  .ui-card,
+  .panel,
+  .stat,
+  .offer,
+  .featured-card,
+  .step-card,
+  .admin-dashboard-metric,
+  .admin-dashboard-queue,
+  .admin-dashboard-shortcut,
+  .admin-analytics-panel,
+  .referral-panel,
+  .earnings-panel,
+  .profile-hero-card,
+  .profile-balance-card,
+  .profile-detail-card,
+  .profile-package-card,
+  .profile-account-card,
+  .admin-banner-form-card,
+  .admin-banner-item,
+  .admin-package-item,
+  .admin-marketplace-form-card,
+  .admin-marketplace-list-card,
+  .admin-marketplace-orders-card,
+  .marketplace-product-card,
+  .marketplace-order-card,
+  .payout-account-card,
+  .table-panel,
+  .reward-list,
+  .tableCard,
+  .package-plan-card,
+  .package-preview-card,
+  .public-stat-card,
+  .offerwall-gg-card
+) {
+  border: 1px solid #efeeec !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg, #ffffff 0%, #fbfefc 100%) !important;
+  box-shadow: 0 6px 18px #28332d0a !important;
+}
+
+:root body {
+  font-family: var(--font-inter), "Inter", sans-serif !important;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+:root body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.03em !important;
+  text-wrap: pretty;
+}
+
+:root body h1 {
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.045em !important;
+}
+
+:root body h2 {
+  line-height: 1.22 !important;
+  letter-spacing: -0.032em !important;
+}
+
+:root body h3 {
+  line-height: 1.28 !important;
+  letter-spacing: -0.022em !important;
+}
+
+:root body :is(p, li) {
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+}
+
+:root body small {
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+
+:root body :is(.eyebrow, .dashboard-section-heading .eyebrow) {
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.11em !important;
+}
+
+:root body :is(button, .ui-button, [role="button"]) {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat) {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 104px;
+  overflow: hidden;
+  padding: 12px !important;
+  border: 1px solid #efeeec !important;
+  border-radius: 17px !important;
+  background: linear-gradient(180deg, #ffffff 0 68%, var(--metric-wash, #fff5ee) 100%) !important;
+  box-shadow: 0 6px 18px #28332d0a !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat)::before {
+  display: none !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat)::after {
+  position: absolute;
+  z-index: 0;
+  right: -8%;
+  bottom: -19px;
+  left: -8%;
+  height: 36px;
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+  background: var(--metric-wave, #ffe2c9);
+  content: "";
+  opacity: .8;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat):nth-child(1) {
+  --metric-wash: #fff5ee;
+  --metric-wave: #ffe2c9;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat):nth-child(2) {
+  --metric-wash: #eff6ff;
+  --metric-wave: #dcecff;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat):nth-child(3) {
+  --metric-wash: #fbf0ff;
+  --metric-wave: #f1ddff;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat):nth-child(4) {
+  --metric-wash: #f0f8e9;
+  --metric-wave: #e1f1d3;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat):nth-child(5) {
+  --metric-wash: #fff5ee;
+  --metric-wave: #ffe2c9;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) :is(.dashboard-metric, .stat):nth-child(6) {
+  --metric-wash: #eff6ff;
+  --metric-wave: #dcecff;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-icon {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  z-index: 1;
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-tone-orange {
+  background: #fff0e1 !important;
+  color: #f36b00 !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-tone-blue {
+  background: #eaf3ff !important;
+  color: #1683ec !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-tone-purple {
+  background: #f7eaff !important;
+  color: #9c3cf0 !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-tone-green {
+  background: #edf7e9 !important;
+  color: #378a2a !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1;
+  padding-top: 1px;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-copy p {
+  max-width: 100%;
+  margin: 1px 0 4px;
+  color: #5e6870 !important;
+  font-size: 12px;
+  font-weight: 600 !important;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-copy h2 {
+  margin: 0 0 3px;
+  color: #263638 !important;
+  font-size: clamp(17px, 1.5vw, 21px);
+  letter-spacing: -.5px;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-copy small {
+  color: #6f777b !important;
+  font-size: 9px;
+}
+
+:root body .app-content:not(:has(.dashboard-page, .dashboard-skeleton, .admin-dashboard-page)) .metric-skeleton-icon {
+  z-index: 1;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+:root body .app-content .dashboard-page .earnings-panel .range-tabs {
+  border-bottom: 1px solid #f0ece8;
+  padding-bottom: 6px;
+}
+
+:root body .app-content .dashboard-page .earnings-panel .range-tabs .ui-button {
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root body .app-content .dashboard-page .earnings-panel .range-tabs .ui-button:not(.selected):not([aria-pressed="true"]):hover {
+  border-color: transparent !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root body .app-content .dashboard-page .earnings-panel .range-tabs .ui-button.selected,
+:root body .app-content .dashboard-page .earnings-panel .range-tabs .ui-button[aria-pressed="true"],
+:root body .app-content .dashboard-page .earnings-panel .range-tabs .ui-button.selected:hover,
+:root body .app-content .dashboard-page .earnings-panel .range-tabs .ui-button[aria-pressed="true"]:hover {
+  border-color: #fb5607 !important;
+  border-radius: 8px !important;
+  background: #fb5607 !important;
+  background-color: #fb5607 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+#workbit-app,
+#workbit-app *,
+#workbit-app::before,
+#workbit-app::after,
+#workbit-app *::before,
+#workbit-app *::after {
+  box-shadow: none !important;
+}
+
+#workbit-app :focus-visible {
+  outline: 2px solid #fb5607 !important;
+  outline-offset: 2px;
+}
+
+html,
+#workbit-app,
+#workbit-app .app-shell,
+#workbit-app .admin-app-shell,
+#workbit-app .app-content,
+#workbit-app .admin-app-content,
+#workbit-app .auth-page,
+#workbit-app .landing {
+  background: #ffffff !important;
+}
+
+#workbit-app :is(
+  input,
+  select,
+  textarea,
+  .ui-select-trigger,
+  .payout-service-select
+):is(:focus, :focus-visible, :active, [data-state="open"]) {
+  outline: none !important;
+}
+
+#workbit-app :is(
+  .auth-input-shell,
+  .auth-phone-control,
+  .mixed-offer-search,
+  .mixed-offer-reward-input,
+  .admin-banner-upload
+):focus-within {
+  outline: none !important;
 }

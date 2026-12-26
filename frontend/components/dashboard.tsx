@@ -9,7 +9,9 @@ import {
   CalendarCheck2,
   Check,
   PackageCheck,
+  Share2,
   TrendingUp,
+  UsersRound,
   WalletCards,
   X,
 } from "lucide-react";
@@ -20,7 +22,7 @@ import { Shell, ShellUser, WALLET_UPDATED_EVENT } from "./shell";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
-import { Input } from "./ui/input";
+import { MetricCardSkeletonGrid } from "./ui/page-skeleton";
 import { Skeleton } from "./ui/skeleton";
 
 type Amount = string | number;
@@ -164,7 +166,6 @@ function DailyChallenge({ completed, goal, streak }: { completed: number; goal: 
         <span style={{ width: `${goal ? (progress / goal) * 100 : 0}%` }} />
       </div>
       <p>{complete ? "Challenge complete. Your verified activity badge is earned for today." : `${goal - progress} more provider-approved ${goal - progress === 1 ? "offer" : "offers"} to complete today’s challenge.`}</p>
-      <small>This is a progress badge only; it does not add a cash bonus.</small>
     </Card>
   );
 }
@@ -191,15 +192,7 @@ function DashboardSkeleton() {
   return (
     <div className="dashboard-skeleton" aria-label="Loading dashboard data" aria-busy="true">
       <div className="skeleton-heading"><Skeleton className="h-5 w-1/3" /><Skeleton className="h-8 w-1/2" /></div>
-      <div className="dashboard-metrics">
-        {Array.from({ length: 6 }, (_, index) => (
-          <Card className="dashboard-metric skeleton" key={index}>
-            <Skeleton className="h-4 w-1/3" />
-            <Skeleton className="h-8 w-2/3" />
-            <Skeleton className="h-4 w-1/2" />
-          </Card>
-        ))}
-      </div>
+      <MetricCardSkeletonGrid count={4} />
       <div className="dashboard-loading-grid">
         <div className="panel skeleton"><div className="skeleton-bar" /><div className="skeleton-bar chart-skeleton" /></div>
         <div className="panel skeleton"><div className="skeleton-bar" /><div className="skeleton-bar chart-skeleton" /></div>
@@ -244,7 +237,6 @@ function EarningsChart({
         <div>
           <p className="eyebrow">VERIFIED ACTIVITY</p>
           <h2 id="earnings-heading">Earnings overview</h2>
-          <p className="panel-subtitle">Net reward activity from your wallet ledger, including reversals.</p>
         </div>
         <strong className="chart-total">{money(total, usdBdtRate)}</strong>
       </div>
@@ -275,6 +267,7 @@ function EarningsChart({
         ))}
         <line x1="0" x2="620" y1={zeroY} y2={zeroY} className="chart-gridline" />
         {area && <path d={area} className="chart-area-fill" />}
+        {coordinates.length === 0 && <line x1="12" x2="608" y1={zeroY} y2={zeroY} className="chart-line" />}
         {coordinates.length > 1 && <polyline points={line} className="chart-line" />}
         {coordinates.length === 1 && (
           <circle cx={coordinates[0].x} cy={coordinates[0].y} r="5" className="chart-point" />
@@ -285,7 +278,7 @@ function EarningsChart({
         <span>{visible.at(-1) ? dateLabel(visible.at(-1)!.date) : ""}</span>
       </div>
       {!hasActivity && (
-        <p className="chart-empty-note">No approved reward activity in this period. Pending rewards are shown separately.</p>
+        <p className="chart-empty-note sr-only">No approved reward activity in this period. Pending rewards are shown separately.</p>
       )}
     </section></Card>
   );
@@ -397,6 +390,12 @@ export function Dashboard() {
             <p>Here’s your verified WorkBit activity at a glance.</p>
           </div>
           <div className="welcome-actions">
+            <Button className="dashboard-cta start-here-cta" asChild>
+              <Link href="/offers">
+                Start here
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </Button>
             {!data.package_active &&
               data.user.email_verified &&
               data.user.status === "ACTIVE" &&
@@ -414,6 +413,19 @@ export function Dashboard() {
                 Withdraw
               </Link>
             </Button>
+          </div>
+          <div className="welcome-illustration" aria-hidden="true">
+            <span className="welcome-spark welcome-spark-one" />
+            <span className="welcome-spark welcome-spark-two" />
+            <div className="welcome-coins">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="welcome-wallet">
+              <span>W</span>
+              <i />
+            </div>
           </div>
         </header>
 
@@ -434,28 +446,28 @@ export function Dashboard() {
         </div>
         <section className="dashboard-metrics" aria-label="Earnings and withdrawals">
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-green" aria-hidden="true"><WalletCards size={22} strokeWidth={1.8} /></span>
-            <p>Earning balance</p>
+            <span className="metric-icon metric-tone-orange" aria-hidden="true"><WalletCards size={22} strokeWidth={1.8} /></span>
+            <div className="metric-copy"><p>Earning balance</p>
             <h2>{money(data.earning_balance, data.withdrawal_summary.usd_bdt_rate)}</h2>
-            <small>{data.withdrawal_summary.usd_bdt_rate ? `1 WBC = ৳${WBC_VALUE_BDT.toFixed(2)} · based on current withdrawal rate` : "WBC estimate unavailable until the USD/BDT rate is configured"}</small>
+            <small>{data.withdrawal_summary.usd_bdt_rate ? `1 WBC = ৳${WBC_VALUE_BDT.toFixed(2)} · based on current withdrawal rate` : "WBC estimate unavailable until the USD/BDT rate is configured"}</small></div>
           </article></Card>
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-green" aria-hidden="true"><CalendarCheck2 size={22} strokeWidth={1.8} /></span>
-            <p>Earned today</p>
+            <span className="metric-icon metric-tone-blue" aria-hidden="true"><CalendarCheck2 size={22} strokeWidth={1.8} /></span>
+            <div className="metric-copy"><p>Earned today</p>
             <h2>{money(data.stats.today_earnings, data.withdrawal_summary.usd_bdt_rate)}</h2>
-            <small>Approved ledger credits</small>
+            <small>Approved ledger credits</small></div>
           </article></Card>
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-orange" aria-hidden="true"><TrendingUp size={22} strokeWidth={1.8} /></span>
-            <p>Total earnings</p>
+            <span className="metric-icon metric-tone-purple" aria-hidden="true"><TrendingUp size={22} strokeWidth={1.8} /></span>
+            <div className="metric-copy"><p>Total earnings</p>
             <h2>{money(data.lifetime_earned, data.withdrawal_summary.usd_bdt_rate)}</h2>
-            <small>Recorded by WorkBit</small>
+            <small>Recorded by WorkBit</small></div>
           </article></Card>
           <Card className="dashboard-metric" asChild><article>
-            <span className="metric-icon icon-orange" aria-hidden="true"><ArrowDownToLine size={22} strokeWidth={1.8} /></span>
-            <p>Total withdrawn</p>
+            <span className="metric-icon metric-tone-green" aria-hidden="true"><ArrowDownToLine size={22} strokeWidth={1.8} /></span>
+            <div className="metric-copy"><p>Total withdrawn</p>
             <h2>{money(data.lifetime_withdrawn, data.withdrawal_summary.usd_bdt_rate)}</h2>
-            <small>Completed wallet movements</small>
+            <small>Completed wallet movements</small></div>
           </article></Card>
         </section>
 
@@ -464,28 +476,22 @@ export function Dashboard() {
         </div>
         <section className="dashboard-community-grid" aria-label="Referral and verified earnings">
           <Card className="panel referral-panel" asChild><article>
-            <div className="panel-heading">
-              <div><p className="eyebrow">INVITE YOUR NETWORK</p><h2>Your referrals</h2></div>
-              <span className="referral-emblem" aria-hidden="true">↗</span>
-            </div>
-            <p className="referral-description">Earn 20% on a referred member’s first package, then 5% on each later package after payment approval. Rewards are added to your wallet and shown in WBC.</p>
-            <label className="referral-link-label" htmlFor="referral-link">Your referral link</label>
-            <div className="referral-link-row">
-              <Input id="referral-link" readOnly value={data.user.referral_url} onFocus={(event) => event.currentTarget.select()} />
-              <Button className="secondary-button" variant="outline" type="button" onClick={copyReferralLink}>Copy</Button>
+            <div className="panel-heading referral-panel-heading">
+              <span className="referral-people-icon" aria-hidden="true"><UsersRound size={22} strokeWidth={2.2} /></span>
+              <div className="referral-heading-copy"><p className="eyebrow">INVITE YOUR NETWORK</p><h2>Your referrals</h2></div>
+              <span className="referral-emblem" aria-hidden="true"><TrendingUp size={17} strokeWidth={2.5} /></span>
             </div>
             <div className="referral-stats">
               <div><strong>{data.stats.referrals}</strong><span>Total referrals</span></div>
               <div><strong>{data.stats.active_referrals}</strong><span>Package members</span></div>
               <div><strong>{money(data.stats.referral_earnings, data.withdrawal_summary.usd_bdt_rate)}</strong><span>Referral income</span></div>
             </div>
-            <Button className="share-button" variant="secondary" type="button" onClick={shareReferralLink}>Share invite <span aria-hidden="true">↗</span></Button>
+            <Button className="share-button" variant="secondary" type="button" onClick={shareReferralLink}><Share2 size={15} aria-hidden="true" />Share invite <span aria-hidden="true">↗</span></Button>
             <Button className="referral-details-button" variant="link" asChild><Link href="/referrals">View referral details <ArrowRight size={16} aria-hidden="true" /></Link></Button>
             {referralMessage && <Alert className="inline-status" role="status"><AlertDescription>{referralMessage}</AlertDescription></Alert>}
           </article></Card>
           <EarningsChart points={data.earnings_chart} usdBdtRate={data.withdrawal_summary.usd_bdt_rate} />
         </section>
-
       </div>
     </Shell>
   );

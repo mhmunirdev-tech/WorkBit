@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${plusJakartaSans.variable}`}>
+      <body id="workbit-app" className={`${inter.variable} ${plusJakartaSans.variable}`}>
         <Toaster />
         <AnalyticsTracker />
         <MonetagServiceWorkerCleanup />

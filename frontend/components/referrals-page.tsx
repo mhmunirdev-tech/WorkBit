@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, Copy, Share2, UsersRound } from "lucide-react";
+import { ArrowLeft, Clock3, Copy, PackageCheck, Share2, TrendingUp, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "./ui/alert";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Input } from "./ui/input";
+import { MetricCardSkeletonGrid } from "./ui/page-skeleton";
 import { Skeleton } from "./ui/skeleton";
 
 type ReferralData = {
@@ -74,6 +75,8 @@ export function ReferralsPage() {
     }
   }
 
+  const showLoadingSkeleton = !data && !error;
+
   return (
     <Shell user={data?.user}>
       <header className="top">
@@ -81,9 +84,31 @@ export function ReferralsPage() {
         <Button variant="outline" asChild><Link href="/dashboard"><ArrowLeft size={15} /> Dashboard</Link></Button>
       </header>
       {error && <Alert className="state error-state" variant="destructive"><AlertDescription>{error}</AlertDescription></Alert>}
-      {!data ? (
-        <Card className="panel"><Skeleton className="h-6 w-1/3" /><Skeleton className="mt-4 h-10 w-full" /></Card>
-      ) : (
+      {showLoadingSkeleton && (
+        <div className="referrals-page-grid" aria-label="Loading referral information" aria-busy="true">
+          <Card className="panel referral-share-panel" aria-hidden="true">
+            <Skeleton className="h-12 w-12 rounded-xl" />
+            <Skeleton className="mt-4 h-6 w-52" />
+            <Skeleton className="mt-2 h-4 w-full" />
+            <Skeleton className="mt-5 h-4 w-28" />
+            <Skeleton className="mt-2 h-11 w-full" />
+            <Skeleton className="mt-3 h-10 w-36" />
+          </Card>
+          <Card className="panel" aria-hidden="true">
+            <Skeleton className="h-3 w-36" />
+            <Skeleton className="mt-3 h-6 w-48" />
+            <Skeleton className="mt-3 h-4 w-full" />
+            {[0, 1, 2].map((item) => (
+              <div className="mt-4 flex items-center gap-3" key={item}>
+                <Skeleton className="h-6 w-12" />
+                <Skeleton className="h-4 flex-1" />
+              </div>
+            ))}
+          </Card>
+          <MetricCardSkeletonGrid count={4} className="referral-stats referrals-page-stats" />
+        </div>
+      )}
+      {data && (
         <div className="referrals-page-grid">
           <Card className="panel referral-share-panel">
             <span className="referrals-icon"><UsersRound size={22} /></span>
@@ -108,10 +133,10 @@ export function ReferralsPage() {
             <p className="muted">Package purchase is optional for earning from eligible offers. Product affiliate rewards are converted to your USD wallet using the current exchange rate and appear as WBC in your ledger.</p>
           </Card>
           <section className="referral-stats referrals-page-stats" aria-label="Referral summary">
-            <Card className="dashboard-metric"><article><p>Total referrals</p><h2>{data.stats.referrals}</h2><small>Accounts using your invite link</small></article></Card>
-            <Card className="dashboard-metric"><article><p>Package members</p><h2>{data.stats.active_referrals}</h2><small>Active referred members with an approved package</small></article></Card>
-            <Card className="dashboard-metric"><article><p>Referral income</p><h2>{referralAmount(data.stats.referral_earnings, data.withdrawal_summary.usd_bdt_rate)}</h2><small>Approved wallet credits</small></article></Card>
-            <Card className="dashboard-metric"><article><p>Pending referral income</p><h2>{referralAmount(data.stats.pending_referral_earnings, data.withdrawal_summary.usd_bdt_rate)}</h2><small>Awaiting approval, if any</small></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-orange" aria-hidden="true"><UsersRound size={20} /></span><div className="metric-copy"><p>Total referrals</p><h2>{data.stats.referrals}</h2><small>Accounts using your invite link</small></div></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-blue" aria-hidden="true"><PackageCheck size={20} /></span><div className="metric-copy"><p>Package members</p><h2>{data.stats.active_referrals}</h2><small>Active referred members with an approved package</small></div></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-purple" aria-hidden="true"><TrendingUp size={20} /></span><div className="metric-copy"><p>Referral income</p><h2>{referralAmount(data.stats.referral_earnings, data.withdrawal_summary.usd_bdt_rate)}</h2><small>Approved wallet credits</small></div></article></Card>
+            <Card className="dashboard-metric" asChild><article><span className="metric-icon metric-tone-green" aria-hidden="true"><Clock3 size={20} /></span><div className="metric-copy"><p>Pending referral income</p><h2>{referralAmount(data.stats.pending_referral_earnings, data.withdrawal_summary.usd_bdt_rate)}</h2><small>Awaiting approval, if any</small></div></article></Card>
           </section>
         </div>
       )}

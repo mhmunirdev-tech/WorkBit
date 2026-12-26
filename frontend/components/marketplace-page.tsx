@@ -11,6 +11,7 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Input } from "./ui/input";
+import { Skeleton } from "./ui/skeleton";
 import { Textarea } from "./ui/textarea";
 
 type Category = { id: string; name: string; slug: string; description: string; product_count: number };
@@ -236,7 +237,26 @@ function MarketplaceContent() {
       </header>
 
       {error && <Alert className="state error-state" variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>}
-      {loading ? <Card className="panel marketplace-empty" aria-busy="true">Loading marketplace…</Card> : (
+      {loading ? (
+        <section className="marketplace-product-grid" aria-label="Loading marketplace products" aria-busy="true">
+          {[0, 1, 2, 3, 4, 5].map((item) => (
+            <Card className="marketplace-product-card" aria-hidden="true" key={item}>
+              <Skeleton className="marketplace-product-art-skeleton" />
+              <div className="marketplace-product-copy">
+                <Skeleton className="h-4 w-28" />
+                <Skeleton className="mt-3 h-5 w-4/5" />
+                <Skeleton className="mt-2 h-4 w-full" />
+                <Skeleton className="mt-2 h-4 w-3/4" />
+                <div className="marketplace-product-footer">
+                  <Skeleton className="h-5 w-20" />
+                  <Skeleton className="h-4 w-16" />
+                </div>
+                <Skeleton className="mt-3 h-10 w-full" />
+              </div>
+            </Card>
+          ))}
+        </section>
+      ) : (
         <>
           {view === "shop" && <>
             <section className="marketplace-toolbar">
