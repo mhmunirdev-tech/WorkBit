@@ -779,13 +779,6 @@ export function LandingPage() {
                   </Card>
                 ))}
               </div>
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                <p className="m-0 text-sm text-slate-600">Sign in to see offers available for your country and account.</p>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" asChild><Link href="/login">Login</Link></Button>
-                  <Button asChild><Link href="/register">Create account <ArrowUpRight size={14} /></Link></Button>
-                </div>
-              </div>
             </>
           ) : (
             <div className="rounded-xl border border-orange-100 bg-white/70 p-8 text-center text-sm text-slate-600">
