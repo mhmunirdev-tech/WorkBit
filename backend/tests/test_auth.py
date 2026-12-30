@@ -319,10 +319,17 @@ def test_unexpected_errors_return_safe_internal_server_error():
     assert b"INTERNAL_SERVER_ERROR" in response.body
 
 def test_login_me_and_logout(client):
+    session = client.get("/api/v1/auth/session")
+    assert session.status_code == 200
+    assert session.json() == {"authenticated": False}
+    assert session.headers["cache-control"] == "no-store"
+
     response = client.post("/api/v1/auth/login", json={"email":"workbit-user@example.com","password":"WorkBitDev123!"})
     assert response.status_code == 200
+    assert client.get("/api/v1/auth/session").json() == {"authenticated": True}
     assert client.get("/api/v1/auth/me").status_code == 200
     client.post("/api/v1/auth/logout")
+    assert client.get("/api/v1/auth/session").json() == {"authenticated": False}
     assert client.get("/api/v1/auth/me").status_code == 401
 
 def test_admin_permission(client):

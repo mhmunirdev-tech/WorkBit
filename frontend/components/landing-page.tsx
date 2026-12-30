@@ -27,7 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { AAdsBannerPlacement } from "./ads/providers/a-ads/banner";
-import { api } from "../lib/api";
+import { ApiError, api } from "../lib/api";
 import { formatUsd } from "../lib/utils";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Badge } from "./ui/badge";
@@ -36,16 +36,26 @@ import { Card } from "./ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Skeleton } from "./ui/skeleton";
 
-type Offer = {
+type LandingOffer = {
   id: string;
   title: string;
-  short_description: string;
+  description: string;
   category: string;
-  user_reward: string;
-  currency: string;
-  estimated_time_minutes: number;
-  is_demo: boolean;
+  sourceName: string;
+  rewardUsd: string | null;
+  estimatedMinutes: number | null;
+  rewardIsMaximum?: boolean;
 };
+
+function interleaveLandingOffers(groups: LandingOffer[][]): LandingOffer[] {
+  const offers: LandingOffer[] = [];
+  for (let index = 0; groups.some((group) => index < group.length); index += 1) {
+    for (const group of groups) {
+      if (group[index]) offers.push(group[index]);
+    }
+  }
+  return offers;
+}
 
 type PublicStats = {
   registered_users: number;
@@ -108,10 +118,11 @@ const steps = [
 const packageIcons = [Gem, Star, Crown, Crown, Rocket, Gem];
 
 export function LandingPage() {
-  const showDevelopmentOffers = process.env.NODE_ENV === "development";
-  const [offers, setOffers] = useState<Offer[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [offerError, setOfferError] = useState("");
+  const [catalogOffers, setCatalogOffers] = useState<LandingOffer[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState("");
+  const [catalogWarning, setCatalogWarning] = useState("");
+  const [catalogAccess, setCatalogAccess] = useState<"checking" | "guest" | "authenticated" | "unavailable">("checking");
   const [publicStats, setPublicStats] = useState<PublicStats | null>(null);
   const [statsError, setStatsError] = useState("");
   const [packages, setPackages] = useState<EarningPackage[]>([]);
@@ -139,16 +150,146 @@ export function LandingPage() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
-    if (!showDevelopmentOffers) return;
     let active = true;
-    api<Offer[]>("/offers?limit=3")
-      .then((result) => { if (active) setOffers(result); })
-      .catch((error: unknown) => {
-        if (active) setOfferError(error instanceof Error ? error.message : "Offers are temporarily unavailable.");
-      })
-      .finally(() => { if (active) setLoading(false); });
+
+    async function loadLandingCatalog() {
+      try {
+        const session = await api<{ authenticated: boolean }>("/auth/session");
+        if (!active) return;
+        if (!session.authenticated) {
+          setCatalogAccess("guest");
+          return;
+        }
+
+        setCatalogAccess("authenticated");
+        const results = await Promise.allSettled([
+          api<{ surveys: { id: string; title: string; estimated_time_minutes: number | null; user_reward_usd: string }[] }>("/offers/providers/theoremreach/surveys"),
+          api<{ surveys: { id: string; title: string; estimated_time_minutes: number; estimated_user_reward_usd: string }[] }>("/offers/providers/timewall/surveys"),
+          api<{ offers: { id: string; title: string; category: string; description: string; estimated_user_reward_usd: string; estimated_user_reward_max_usd: string | null; is_variable: boolean }[] }>("/offers/providers/moonetix/catalog"),
+          api<{ offers: { id: string; title: string; description: string; estimated_user_reward_usd: string }[] }>("/offers/providers/offerwall-me/catalog"),
+          api<{ offers: { id: number; title: string; description: string; categories: string[]; user_reward_usd: string; reward_up_to: boolean }[] }>("/offers/providers/offerwall-gg/catalog?page=1&limit=10"),
+          api<{ wall_url: string }>("/offers/providers/cpx-research/wall-url"),
+          api<{ api_key: string; sub_id: string; sig?: string }>("/offers/providers/bitcotasks/sdk-config"),
+          api<{ wall_url: string }>("/offers/providers/offerwall-ad/wall-url"),
+        ]);
+        if (!active) return;
+
+        const [theoremReach, timewall, moonetix, offerwallMe, offerwallGG, cpxWall, bitcoTasks, offerwallAd] = results;
+        const offers = interleaveLandingOffers([
+          theoremReach.status === "fulfilled"
+            ? theoremReach.value.surveys.map((survey) => ({
+              id: `theoremreach-${survey.id}`,
+              title: survey.title,
+              description: "Complete an eligible survey.",
+              category: "Survey",
+              sourceName: "TheoremReach",
+              rewardUsd: survey.user_reward_usd,
+              estimatedMinutes: survey.estimated_time_minutes,
+            }))
+            : [],
+          timewall.status === "fulfilled"
+            ? timewall.value.surveys.map((survey) => ({
+              id: `timewall-${survey.id}`,
+              title: survey.title,
+              description: "Complete an eligible survey.",
+              category: "Survey",
+              sourceName: "TimeWall",
+              rewardUsd: survey.estimated_user_reward_usd,
+              estimatedMinutes: survey.estimated_time_minutes,
+            }))
+            : [],
+          moonetix.status === "fulfilled"
+            ? moonetix.value.offers.map((offer) => ({
+              id: `moonetix-${offer.id}`,
+              title: offer.title,
+              description: offer.description,
+              category: offer.category,
+              sourceName: "Moonetix",
+              rewardUsd: offer.estimated_user_reward_max_usd ?? offer.estimated_user_reward_usd,
+              estimatedMinutes: null,
+              rewardIsMaximum: offer.is_variable && Boolean(offer.estimated_user_reward_max_usd),
+            }))
+            : [],
+          offerwallMe.status === "fulfilled"
+            ? offerwallMe.value.offers.map((offer) => ({
+              id: `offerwall-me-${offer.id}`,
+              title: offer.title,
+              description: offer.description,
+              category: "Offer",
+              sourceName: "Offerwall.me",
+              rewardUsd: offer.estimated_user_reward_usd,
+              estimatedMinutes: null,
+            }))
+            : [],
+          offerwallGG.status === "fulfilled"
+            ? offerwallGG.value.offers.map((offer) => ({
+              id: `offerwall-gg-${offer.id}`,
+              title: offer.title,
+              description: offer.description,
+              category: offer.categories[0] || "Offer",
+              sourceName: "Offerwall.GG",
+              rewardUsd: offer.user_reward_usd,
+              estimatedMinutes: null,
+              rewardIsMaximum: offer.reward_up_to,
+            }))
+            : [],
+          cpxWall.status === "fulfilled"
+            ? [{
+              id: "cpx-research-wall",
+              title: "Browse more surveys",
+              description: "Explore additional surveys and check your eligibility.",
+              category: "Survey",
+              sourceName: "CPX Research",
+              rewardUsd: null,
+              estimatedMinutes: null,
+            }]
+            : [],
+          bitcoTasks.status === "fulfilled"
+            ? [{
+              id: "bitcotasks-wall",
+              title: "Browse tasks and activities",
+              description: "Explore available tasks, surveys, videos, and other activities.",
+              category: "Tasks",
+              sourceName: "BitcoTasks",
+              rewardUsd: null,
+              estimatedMinutes: null,
+            }]
+            : [],
+          offerwallAd.status === "fulfilled"
+            ? [{
+              id: "offerwall-ad-wall",
+              title: "Explore more offers",
+              description: "Browse additional offers and check your eligibility.",
+              category: "Offer",
+              sourceName: "Offerwall.AD",
+              rewardUsd: null,
+              estimatedMinutes: null,
+            }]
+            : [],
+        ]).slice(0, 3);
+
+        setCatalogOffers(offers);
+        const unavailableSources = results.filter(
+          (result) =>
+            result.status === "rejected" &&
+            !(result.reason instanceof ApiError && result.reason.status === 404),
+        ).length;
+        if (unavailableSources > 0) {
+          setCatalogWarning("Some offer providers are temporarily unavailable. Showing offers from the providers that responded.");
+        }
+      } catch (error: unknown) {
+        if (active) {
+          setCatalogAccess("unavailable");
+          setCatalogError(error instanceof Error ? error.message : "Live offers are temporarily unavailable.");
+        }
+      } finally {
+        if (active) setCatalogLoading(false);
+      }
+    }
+
+    void loadLandingCatalog();
     return () => { active = false; };
-  }, [showDevelopmentOffers]);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -555,47 +696,66 @@ export function LandingPage() {
 
       <AAdsBannerPlacement />
 
-      {showDevelopmentOffers && (
-        <section className="mx-auto w-full max-w-[1248px] px-6 py-16 sm:py-20">
-          <div className="mb-5 flex items-end justify-between gap-5 max-[620px]:items-start max-[620px]:flex-col">
-            <div>
-              <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">LIVE FROM THE CATALOG</span>
-              <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">Offers to explore</h2>
-              <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">Offer data comes from the configured catalog; availability may change.</p>
-            </div>
-            <Link className="shrink-0 text-xs font-bold text-[#ef6800] no-underline hover:underline" href="/offers">Browse all offers →</Link>
+      <section id="live-offer-catalog" className="mx-auto w-full max-w-[1248px] px-6 py-16 sm:py-20">
+        <div className="mb-5 flex items-end justify-between gap-5 max-[620px]:items-start max-[620px]:flex-col">
+          <div>
+            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">LIVE FROM THE CATALOG</span>
+            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">Offers to explore</h2>
+            <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">Live offers from enabled providers, tailored to your account and country.</p>
           </div>
-          {loading ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading offers">
-              {[1, 2, 3].map((item) => <Card className="flex min-h-[150px] flex-col gap-4 border border-orange-100 p-5 shadow-none" key={item}><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-1/2" /></Card>)}
+          {catalogAccess === "authenticated" && (
+            <Link className="shrink-0 text-xs font-bold text-[#ef6800] no-underline hover:underline" href="/offers">Browse all offers →</Link>
+          )}
+        </div>
+        {catalogLoading ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading live offers">
+            {[1, 2, 3].map((item) => <Card className="flex min-h-[150px] flex-col gap-4 border border-orange-100 p-5 shadow-none" key={item}><Skeleton className="h-5 w-2/3" /><Skeleton className="h-4 w-1/2" /></Card>)}
+          </div>
+        ) : catalogError ? (
+          <Alert className="border-red-200 bg-red-50 text-red-800" variant="destructive" role="alert"><AlertDescription>{catalogError}</AlertDescription></Alert>
+        ) : catalogAccess === "guest" ? (
+          <div className="grid place-items-center gap-3 rounded-xl border border-orange-100 bg-white/70 p-8 text-center">
+            <p className="m-0 text-sm text-slate-600">Sign in or create an account to see live offers available for you.</p>
+            <div className="flex items-center gap-2">
+              <Button variant="outline" asChild><Link href="/login">Login</Link></Button>
+              <Button asChild><Link href="/register">Create account <ArrowUpRight size={14} /></Link></Button>
             </div>
-          ) : offerError ? (
-            <Alert className="border-red-200 bg-red-50 text-red-800" variant="destructive" role="alert"><AlertDescription>{offerError}</AlertDescription></Alert>
-          ) : offers.length ? (
+          </div>
+        ) : catalogOffers.length ? (
+          <>
+            {catalogWarning && <p className="mb-3 text-sm text-amber-700" role="status">{catalogWarning}</p>}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {offers.map((offer) => (
+              {catalogOffers.map((offer) => (
                 <Card className="flex min-h-[190px] flex-col border border-[#f1e7e0] p-5 shadow-none" key={offer.id} asChild>
-                  <Link className="text-inherit no-underline" href={`/offers/${encodeURIComponent(offer.id)}`}>
-                    <Badge className="self-start uppercase tracking-wide" variant="outline">{offer.category}</Badge>
-                    <h3 className="mb-2 mt-4 text-lg font-bold sm:text-xl">{offer.title}</h3>
-                    <p className="m-0 text-sm leading-relaxed text-slate-600 sm:text-base">{offer.short_description}</p>
-                    <div className="mt-auto flex items-center justify-between pt-4 text-[11px] text-slate-500">
-                      <span>{offer.estimated_time_minutes ? `${offer.estimated_time_minutes} min` : "See requirements"}</span>
-                      <strong className="text-sm text-slate-800">{formatUsd(offer.user_reward)}</strong>
+                  <Link className="text-inherit no-underline" href="/offers">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge className="self-start uppercase tracking-wide" variant="outline">{offer.category}</Badge>
+                      <span className="text-xs font-medium text-slate-500">{offer.sourceName}</span>
                     </div>
-                    {offer.is_demo && <small className="mt-2 text-[10px] text-orange-700">Development demo offer</small>}
+                    <h3 className="mb-2 mt-4 text-lg font-bold sm:text-xl">{offer.title}</h3>
+                    <p className="m-0 line-clamp-2 text-sm leading-relaxed text-slate-600 sm:text-base">{offer.description}</p>
+                    <div className="mt-auto flex items-center justify-between pt-4 text-[11px] text-slate-500">
+                      <span>{offer.estimatedMinutes ? `${offer.estimatedMinutes} min` : "See requirements"}</span>
+                      <strong className="text-sm text-slate-800">
+                        {offer.rewardUsd
+                          ? `${offer.rewardIsMaximum ? "Up to " : ""}${formatUsd(offer.rewardUsd)}`
+                          : "Reward varies"}
+                      </strong>
+                    </div>
                   </Link>
                 </Card>
               ))}
             </div>
-          ) : (
-            <div className="grid place-items-center gap-2 rounded-xl border border-orange-100 p-8 text-center text-sm text-slate-600">
-              <strong>No offers are available right now.</strong>
-              <span>Check back later or browse the catalog for updates.</span>
-            </div>
-          )}
-        </section>
-      )}
+          </>
+        ) : catalogWarning ? (
+          <Alert className="border-amber-200 bg-amber-50 text-amber-900" role="status"><AlertDescription>{catalogWarning} Please try again later.</AlertDescription></Alert>
+        ) : (
+          <div className="grid place-items-center gap-2 rounded-xl border border-orange-100 p-8 text-center text-sm text-slate-600">
+            <strong>No live offers are available for your account right now.</strong>
+            <span>Offer availability depends on your country and provider eligibility.</span>
+          </div>
+        )}
+      </section>
 
       <section className="w-full border-t border-[#f2e5da] bg-[linear-gradient(135deg,#fffaf6_0%,#fff4e9_100%)] py-16 sm:py-20" id="tutorials">
         <div className="mx-auto w-full max-w-[1248px] px-6">

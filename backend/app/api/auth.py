@@ -2,7 +2,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.api.deps import current_admin, current_user
+from app.api.deps import current_admin, current_user, optional_current_user
 from app.core.config import settings
 from app.database.session import get_db
 from app.models import User
@@ -87,6 +87,13 @@ def logout(response: Response): response.delete_cookie(settings.session_cookie_n
 def admin_logout(response: Response): response.delete_cookie(settings.admin_session_cookie_name, path="/")
 @router.get("/me", response_model=UserResponse)
 def me(user: User = Depends(current_user)): return user_response(user)
+@router.get("/session")
+def session_status(
+    response: Response,
+    user: User | None = Depends(optional_current_user),
+) -> dict[str, bool]:
+    response.headers["Cache-Control"] = "no-store"
+    return {"authenticated": user is not None}
 @router.get("/admin/me", response_model=UserResponse)
 def admin_me(user: User = Depends(current_admin)): return user_response(user)
 @router.post("/verify-email")

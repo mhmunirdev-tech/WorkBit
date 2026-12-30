@@ -5,6 +5,13 @@ from app.database.session import get_db
 from app.models import User
 from app.security.tokens import read_session
 
+def optional_current_user(session: str | None = Cookie(default=None, alias=settings.session_cookie_name), db: Session = Depends(get_db)) -> User | None:
+    user_id = read_session(session) if session else None
+    user = db.get(User, user_id) if user_id else None
+    if user and user.status in {"SUSPENDED", "BANNED", "PENDING_REVIEW"}:
+        raise HTTPException(403, "This account is unavailable.")
+    return user
+
 def current_user(session: str | None = Cookie(default=None, alias=settings.session_cookie_name), db: Session = Depends(get_db)) -> User:
     user_id = read_session(session) if session else None
     user = db.get(User, user_id) if user_id else None
