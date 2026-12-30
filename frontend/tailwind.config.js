@@ -46,6 +46,20 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      keyframes: {
+        fadeUp: {
+          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        float: {
+          "0%, 100%": { translate: "0 0" },
+          "50%": { translate: "0 -8px" },
+        },
+      },
+      animation: {
+        "fade-up": "fadeUp 700ms ease-out both",
+        float: "float 6s ease-in-out infinite",
+      },
     },
   },
   plugins: [],

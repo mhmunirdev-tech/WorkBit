@@ -19,7 +19,7 @@ def _upload_media(
     api_key = settings.cloudinary_api_key
     api_secret = settings.cloudinary_api_secret
     if not cloud_name or not api_key or not api_secret:
-        raise HTTPException(503, "Image uploads are not configured.")
+        raise HTTPException(503, f"{media_label.title()} uploads are not configured.")
 
     params = {
         "invalidate": "true",

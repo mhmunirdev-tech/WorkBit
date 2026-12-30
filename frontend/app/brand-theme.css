@@ -426,8 +426,7 @@ textarea {
 
 .dashboard-cta.withdraw-cta,
 .app-content .primary,
-.admin-app-content .ui-button.primary,
-.landing .primary {
+.admin-app-content .ui-button.primary {
   border: 0 !important;
   background: linear-gradient(135deg, var(--brand-green), var(--brand-green-dark)) !important;
   box-shadow: 0 8px 18px rgba(251, 86, 7, .2) !important;
@@ -436,8 +435,7 @@ textarea {
 
 .dashboard-cta.withdraw-cta:hover,
 .app-content .primary:hover,
-.admin-app-content .ui-button.primary:hover,
-.landing .primary:hover {
+.admin-app-content .ui-button.primary:hover {
   background: linear-gradient(135deg, var(--brand-green-dark), var(--brand-green)) !important;
   box-shadow: 0 12px 24px rgba(251, 86, 7, .26) !important;
 }
@@ -516,26 +514,8 @@ textarea {
     linear-gradient(145deg, #fff, var(--brand-green-wash)) !important;
 }
 
-.landing {
-  --landing-green-primary: var(--brand-green);
-  --landing-green: #ff9f76;
-  --landing-orange: var(--brand-orange);
-  background: #fff !important;
-}
-
 .landing-brand i {
   background: linear-gradient(135deg, var(--brand-orange), #ffc476) !important;
-}
-
-.landing .eyebrow,
-.landing .text-link,
-.landing .category-chips a span,
-.landing .secondary span {
-  color: var(--brand-green-dark) !important;
-}
-
-.landing .hero h1 span {
-  color: var(--brand-green) !important;
 }
 
 .marketplace-hero {
@@ -899,8 +879,7 @@ textarea:focus,
 /* Unified modern button system. */
 .ui-button,
 .app-content button,
-.admin-app-content button,
-.landing button {
+.admin-app-content button {
   font-family: inherit;
   font-weight: 750;
   letter-spacing: .01em;
@@ -924,8 +903,7 @@ textarea:focus,
 
 .ui-button:focus-visible,
 .app-content button:focus-visible,
-.admin-app-content button:focus-visible,
-.landing button:focus-visible {
+.admin-app-content button:focus-visible {
   outline: 3px solid rgba(242, 154, 61, .28);
   outline-offset: 3px;
 }
@@ -934,7 +912,6 @@ textarea:focus,
 .ui-button.primary,
 .app-content .primary,
 .admin-app-content .ui-button.primary,
-.landing .primary,
 .marketplace-add-button,
 .payout-add-button {
   border-color: transparent !important;
@@ -947,7 +924,6 @@ textarea:focus,
 .ui-button.primary,
 .app-content .primary,
 .admin-app-content .ui-button.primary,
-.landing .primary,
 .marketplace-add-button,
 .payout-add-button {
   color: #ffffff !important;
@@ -957,7 +933,6 @@ textarea:focus,
 .ui-button.primary :is(span, svg, i),
 .app-content .primary :is(span, svg, i),
 .admin-app-content .ui-button.primary :is(span, svg, i),
-.landing .primary :is(span, svg, i),
 .marketplace-add-button :is(span, svg, i),
 .payout-add-button :is(span, svg, i) {
   color: #ffffff !important;
@@ -969,7 +944,6 @@ textarea:focus,
 .ui-button.primary:not(:disabled):hover,
 .app-content .primary:not(:disabled):hover,
 .admin-app-content .ui-button.primary:not(:disabled):hover,
-.landing .primary:not(:disabled):hover,
 .marketplace-add-button:not(:disabled):hover,
 .payout-add-button:not(:disabled):hover {
   background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 55%, var(--brand-orange) 125%) !important;
@@ -1003,8 +977,7 @@ textarea:focus,
 
 .ui-button-secondary,
 .ui-button.secondary,
-.app-content .secondary,
-.landing .secondary {
+.app-content .secondary {
   border-color: #f3c58e !important;
   background: linear-gradient(135deg, #fff9f1, var(--brand-orange-soft)) !important;
   box-shadow: 0 7px 16px rgba(242, 154, 61, .12) !important;
@@ -1013,8 +986,7 @@ textarea:focus,
 
 .ui-button-secondary:not(:disabled):hover,
 .ui-button.secondary:not(:disabled):hover,
-.app-content .secondary:not(:disabled):hover,
-.landing .secondary:not(:disabled):hover {
+.app-content .secondary:not(:disabled):hover {
   border-color: var(--brand-orange) !important;
   background: linear-gradient(135deg, var(--brand-orange-soft), #ffe0bb) !important;
   box-shadow: 0 11px 22px rgba(242, 154, 61, .18) !important;
@@ -1189,7 +1161,6 @@ textarea:focus,
 :root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
 :root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
 :root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
-:root body .landing :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
 :root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]) {
   min-height: 42px !important;
   border: 1px solid transparent !important;
@@ -1205,7 +1176,6 @@ textarea:focus,
 :root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
 :root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
 :root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
-:root body .landing :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
 :root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover {
   border-color: transparent !important;
   background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 55%, var(--brand-orange) 125%) !important;
@@ -1217,7 +1187,6 @@ textarea:focus,
 :root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
 :root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
 :root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
-:root body .landing :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
 :root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active {
   box-shadow: none !important;
   transform: translateY(0);
@@ -1431,16 +1400,6 @@ textarea:focus,
   transform: none !important;
   border-color: #fff1eb !important;
   box-shadow: 0 12px 30px #fb56070d, inset 0 1px #ffffffd9 !important;
-}
-
-:root body .landing:not(.policy-page) .public-stat-card:hover {
-  border-color: #fb5607 !important;
-  box-shadow: none !important;
-}
-
-:root body .landing:not(.policy-page) .package-preview-card:hover {
-  border-color: #fb5607 !important;
-  box-shadow: none !important;
 }
 
 :root body .package-plan-card:hover {
@@ -1785,7 +1744,6 @@ textarea:focus,
 /* Repeat with page-scope specificity so older component rules cannot restore gradients. */
 :root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
 :root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
-:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]),
 :root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]) {
   background: #fb5607 !important;
   background-image: none !important;
@@ -1794,19 +1752,31 @@ textarea:focus,
 
 :root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
 :root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
-:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
 :root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):hover,
 :root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
 :root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
-:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
 :root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):focus,
 :root body .app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
 :root body .admin-app-content :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
-:root body .landing :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active,
 :root body .auth-page :is(button, .ui-button, .button, .btn, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):active {
   background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
+}
+
+/* Accordion triggers disclose content; keep them visually distinct from action buttons. */
+:root body button.ui-accordion-trigger,
+:root body button.ui-accordion-trigger:not(:disabled):hover,
+:root body button.ui-accordion-trigger:not(:disabled):focus,
+:root body button.ui-accordion-trigger:not(:disabled):active {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #464c50 !important;
+  transform: none !important;
 }
 
 /* Keep icon/header and text-link controls transparent. */
@@ -2087,56 +2057,6 @@ textarea:focus,
 }
 
 /* Final landing-card treatment: small, bordered cards without elevation. */
-:root body .landing:not(.policy-page) :is(
-  .step-card,
-  .featured-card,
-  .package-preview-card,
-  .public-stat-card
-) {
-  border: 1px solid #ffb18a !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-:root body .landing:not(.policy-page) :is(
-  .step-card,
-  .featured-card,
-  .package-preview-card,
-  .public-stat-card
-):is(:hover, :focus, :focus-visible, :active) {
-  border: 1px solid #ffb18a !important;
-  border-radius: 8px !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-:root body .landing:not(.policy-page) #how-it-works .step-card > span {
-  border: 1px solid #ffb18a !important;
-  border-radius: 8px !important;
-  background: #ffffff !important;
-  box-shadow: none !important;
-}
-
-:root body .landing:not(.policy-page) :is(
-  .primary,
-  button.primary,
-  a.primary,
-  .package-preview-cta.primary
-) {
-  color: #ffffff !important;
-}
-
-:root body .landing:not(.policy-page) :is(
-  .primary,
-  button.primary,
-  a.primary,
-  .package-preview-cta.primary
-) :is(span, svg, i) {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
-}
 
 /* Auth controls are not submission buttons. */
 :root body .auth-page .auth-referral-toggle,
@@ -2742,8 +2662,7 @@ html,
 #workbit-app .admin-app-shell,
 #workbit-app .app-content,
 #workbit-app .admin-app-content,
-#workbit-app .auth-page,
-#workbit-app .landing {
+#workbit-app .auth-page {
   background: #ffffff !important;
 }
 
@@ -2766,3 +2685,5 @@ html,
 ):focus-within {
   outline: none !important;
 }
+
+/* Responsive landing typography scale. */

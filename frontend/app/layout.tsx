@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
       <body id="workbit-app" className={`${inter.variable} ${plusJakartaSans.variable}`}>
         <Toaster />
         <AnalyticsTracker />
