@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -346,6 +346,36 @@ export function LandingPage() {
     return `${days} ${days === 1 ? "day" : "days"}`;
   }
 
+  function navigateToSection(
+    event: MouseEvent<HTMLAnchorElement>,
+    targetId: string,
+    closeMenu = false,
+  ) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const scrollToTarget = () => {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+    };
+
+    if (closeMenu) {
+      setMobileMenuOpen(false);
+      window.setTimeout(scrollToTarget, 300);
+      return;
+    }
+    scrollToTarget();
+  }
+
   return (
     <main id="top" className="min-h-screen overflow-x-clip bg-white text-[#292d31]">
       <header id="landing-header" className="sticky top-0 z-50 h-20 w-full border-b border-[#f3ece7] bg-white/95 shadow-md backdrop-blur-md">
@@ -355,11 +385,11 @@ export function LandingPage() {
             <span className="text-xl">WorkBit</span>
           </Link>
           <nav id="landing-navigation" className="hidden items-center gap-8 text-sm font-semibold md:flex" aria-label="Main navigation">
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#top">Home</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#offers">Offers</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works">How it works</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#faq">FAQ</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials">Tutorials</a>
+            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={(event) => navigateToSection(event, "top")}>Home</a>
+            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={(event) => navigateToSection(event, "offers")}>Offers</a>
+            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works")}>How it works</a>
+            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={(event) => navigateToSection(event, "faq")}>FAQ</a>
+            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={(event) => navigateToSection(event, "tutorials")}>Tutorials</a>
           </nav>
           <div className="hidden items-center gap-2 md:flex">
             <Button variant="outline" asChild><Link href="/login">Login</Link></Button>
@@ -403,11 +433,11 @@ export function LandingPage() {
             </Button>
           </div>
           <nav className="mt-10 flex flex-col" aria-label="Main navigation">
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={() => setMobileMenuOpen(false)}>Home</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={() => setMobileMenuOpen(false)}>Offers</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={() => setMobileMenuOpen(false)}>How it works</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={() => setMobileMenuOpen(false)}>Tutorials</a>
+            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={(event) => navigateToSection(event, "top", true)}>Home</a>
+            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={(event) => navigateToSection(event, "offers", true)}>Offers</a>
+            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works", true)}>How it works</a>
+            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={(event) => navigateToSection(event, "faq", true)}>FAQ</a>
+            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={(event) => navigateToSection(event, "tutorials", true)}>Tutorials</a>
           </nav>
           <div className="mt-auto grid grid-cols-2 gap-3">
             <Button variant="outline" asChild><Link href="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link></Button>
@@ -806,13 +836,13 @@ export function LandingPage() {
             <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/offers">Browse offers</Link>
             <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/trust">Trust center</Link>
             <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/packages">Optional packages</Link>
-            <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#how-it-works">How it works</a>
+            <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works")}>How it works</a>
           </div>
           <div className="flex flex-col gap-3 text-base text-[#6f777d]">
             <strong className="mb-1 text-base text-[#303438]">Your account</strong>
             <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/register">Create account</Link>
             <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/login">Log in</Link>
-            <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#faq">FAQs</a>
+            <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#faq" onClick={(event) => navigateToSection(event, "faq")}>FAQs</a>
           </div>
           <div className="flex flex-col gap-3 text-base text-[#6f777d]">
             <strong className="mb-1 text-base text-[#303438]">Policies</strong>
