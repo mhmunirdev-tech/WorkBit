@@ -47,6 +47,13 @@ type LandingOffer = {
   rewardIsMaximum?: boolean;
 };
 
+type LandingProvider = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+};
+
 function interleaveLandingOffers(groups: LandingOffer[][]): LandingOffer[] {
   const offers: LandingOffer[] = [];
   for (let index = 0; groups.some((group) => index < group.length); index += 1) {
@@ -123,6 +130,7 @@ export function LandingPage() {
   const [catalogError, setCatalogError] = useState("");
   const [catalogWarning, setCatalogWarning] = useState("");
   const [catalogAccess, setCatalogAccess] = useState<"checking" | "guest" | "authenticated" | "unavailable">("checking");
+  const [publicProviders, setPublicProviders] = useState<LandingProvider[]>([]);
   const [publicStats, setPublicStats] = useState<PublicStats | null>(null);
   const [statsError, setStatsError] = useState("");
   const [packages, setPackages] = useState<EarningPackage[]>([]);
@@ -157,6 +165,9 @@ export function LandingPage() {
         const session = await api<{ authenticated: boolean }>("/auth/session");
         if (!active) return;
         if (!session.authenticated) {
+          const providers = await api<LandingProvider[]>("/offers/providers/public");
+          if (!active) return;
+          setPublicProviders(providers);
           setCatalogAccess("guest");
           return;
         }
@@ -451,9 +462,11 @@ export function LandingPage() {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff0e4] px-3 py-2 text-[11px] font-extrabold tracking-wide text-[#f26500]">
             A SMART WAY TO EARN <ArrowUpRight size={14} aria-hidden="true" />
           </span>
-          <h1 className="my-6 max-w-[680px] text-[clamp(2.5rem,4.8vw,4.5rem)] font-extrabold leading-[.9] tracking-[-.05em] text-[#2c3034] max-[620px]:text-[clamp(2.25rem,10vw,2.75rem)]">
-            Make your<br />next task<br />
-            <span className="relative inline-block italic text-[#ff6b00] after:absolute after:inset-x-0 after:-bottom-2 after:h-1.5 after:-rotate-2 after:rounded-full after:bg-gradient-to-r after:from-[#ff6b00] after:to-[#ff9a37] after:content-['']">count.</span>
+          <h1 className="my-6 max-w-[680px] text-[clamp(2.5rem,4.8vw,4.5rem)] font-extrabold leading-[.9] tracking-[-.05em] text-[#2c3034] max-[620px]:text-[clamp(1.875rem,9.6vw,2.5rem)]">
+            Make your<br />
+            <span className="landing-hero-second-line">next task<br className="landing-hero-mobile-break" />{" "}
+              <span className="relative inline-block italic text-[#ff6b00] after:absolute after:inset-x-0 after:-bottom-2 after:h-1.5 after:-rotate-2 after:rounded-full after:bg-gradient-to-r after:from-[#ff6b00] after:to-[#ff9a37] after:content-['']">count.</span>
+            </span>
           </h1>
           <p className="m-0 max-w-[620px] text-base leading-[1.65] text-[#667078]">
             Start for free and discover flexible offers, from app tasks to surveys. Complete eligible tasks and track provider-verified rewards.
@@ -731,7 +744,11 @@ export function LandingPage() {
           <div>
             <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">LIVE FROM THE CATALOG</span>
             <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">Offers to explore</h2>
-            <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">Live offers from enabled providers, tailored to your account and country.</p>
+            <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">
+              {catalogAccess === "guest"
+                ? "Explore our offerwall partners. Sign in to see offers available to you."
+                : "Live offers from enabled providers, tailored to your account and country."}
+            </p>
           </div>
           {catalogAccess === "authenticated" && (
             <Link className="shrink-0 text-xs font-bold text-[#ef6800] no-underline hover:underline" href="/offers">Browse all offers →</Link>
@@ -744,13 +761,32 @@ export function LandingPage() {
         ) : catalogError ? (
           <Alert className="border-red-200 bg-red-50 text-red-800" variant="destructive" role="alert"><AlertDescription>{catalogError}</AlertDescription></Alert>
         ) : catalogAccess === "guest" ? (
-          <div className="grid place-items-center gap-3 rounded-xl border border-orange-100 bg-white/70 p-8 text-center">
-            <p className="m-0 text-sm text-slate-600">Sign in or create an account to see live offers available for you.</p>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" asChild><Link href="/login">Login</Link></Button>
-              <Button asChild><Link href="/register">Create account <ArrowUpRight size={14} /></Link></Button>
+          publicProviders.length ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {publicProviders.map((provider) => (
+                <Card className="flex min-h-[170px] flex-col border border-[#f1e7e0] p-5 shadow-none" key={provider.id}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="grid size-10 place-items-center rounded-xl bg-[#fff0e4] text-[#f26500]"><Coins size={19} aria-hidden="true" /></span>
+                    <Badge className="uppercase tracking-wide" variant="outline">{provider.category}</Badge>
+                  </div>
+                  <h3 className="mb-1 mt-4 text-lg font-bold text-[#303438]">{provider.name}</h3>
+                  <p className="m-0 text-sm leading-relaxed text-slate-600">{provider.description}</p>
+                  <Link className="mt-auto pt-4 text-xs font-bold text-[#ef6800] no-underline hover:underline" href="/login">Sign in to explore →</Link>
+                </Card>
+              ))}
+              <div className="flex min-h-[170px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-orange-200 bg-white/70 p-5 text-center sm:col-span-2 lg:col-span-3">
+                <p className="m-0 text-sm text-slate-600">Sign in to see offers available for your country and account.</p>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" asChild><Link href="/login">Login</Link></Button>
+                  <Button asChild><Link href="/register">Create account <ArrowUpRight size={14} /></Link></Button>
+                </div>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="rounded-xl border border-orange-100 bg-white/70 p-8 text-center text-sm text-slate-600">
+              Offerwall partners are not available right now. Please check back later.
+            </div>
+          )
         ) : catalogOffers.length ? (
           <>
             {catalogWarning && <p className="mb-3 text-sm text-amber-700" role="status">{catalogWarning}</p>}

@@ -190,6 +190,20 @@
   box-shadow: 0 1px 3px #00000014 !important;
 }
 
+.landing-hero-mobile-break {
+  display: block;
+}
+
+@media (max-width: 620px) {
+  .landing-hero-mobile-break {
+    display: none;
+  }
+
+  .landing-hero-second-line {
+    white-space: nowrap;
+  }
+}
+
 .landing-mobile-menu {
   animation: landing-mobile-menu-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

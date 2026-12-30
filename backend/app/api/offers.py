@@ -61,6 +61,54 @@ from app.schemas.timewall_surveys import TimeWallSurveysRead
 router = APIRouter(prefix="/offers", tags=["offers"])
 
 
+@router.get("/providers/public")
+def public_offer_providers(response: Response) -> list[dict[str, str]]:
+    providers: list[tuple[bool, dict[str, str]]] = [
+        (settings.theoremreach_enabled, {
+            "id": "theoremreach", "name": "TheoremReach", "category": "Surveys",
+            "description": "Answer surveys matched to your profile.",
+        }),
+        (settings.timewall_enabled, {
+            "id": "timewall", "name": "TimeWall", "category": "Surveys",
+            "description": "Find survey opportunities from TimeWall.",
+        }),
+        (settings.moonetix_enabled, {
+            "id": "moonetix", "name": "Moonetix", "category": "Offers",
+            "description": "Explore app, game, and other offer tasks.",
+        }),
+        (settings.offerwall_me_enabled, {
+            "id": "offerwall-me", "name": "Offerwall.me", "category": "Offers",
+            "description": "Discover offers from Offerwall.me.",
+        }),
+        (settings.offerwall_gg_enabled, {
+            "id": "offerwall-gg", "name": "Offerwall.GG", "category": "Offers",
+            "description": "Browse app and game offers from Offerwall.GG.",
+        }),
+        (settings.cpx_research_enabled, {
+            "id": "cpx-research", "name": "CPX Research", "category": "Surveys",
+            "description": "Explore surveys from CPX Research.",
+        }),
+        (settings.bitcotasks_enabled, {
+            "id": "bitcotasks", "name": "BitcoTasks", "category": "Tasks",
+            "description": "Find surveys, videos, and other activities.",
+        }),
+        (settings.offerwall_ad_postback_enabled, {
+            "id": "offerwall-ad", "name": "Offerwall.AD", "category": "Offers",
+            "description": "Explore additional partner offers.",
+        }),
+        (settings.admitad_enabled, {
+            "id": "admitad", "name": "Admitad", "category": "Offers",
+            "description": "Discover shopping and partner offers.",
+        }),
+        (settings.takeads_enabled, {
+            "id": "takeads", "name": "Takeads", "category": "Offers",
+            "description": "Browse offers from participating merchants.",
+        }),
+    ]
+    response.headers["Cache-Control"] = "no-store"
+    return [provider for enabled, provider in providers if enabled]
+
+
 def _offerwall_user_ip(request: Request) -> str | None:
     # Vercel overwrites X-Forwarded-For with the public client address.
     forwarded_for = request.headers.get("x-forwarded-for", "")

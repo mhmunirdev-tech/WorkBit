@@ -13,6 +13,34 @@ from app.integrations.offer_providers.moonetix import (
 from app.services.rate_limit import _hits
 from conftest import activate_package
 
+
+def test_public_offer_providers_lists_only_enabled_providers_without_login(client, monkeypatch):
+    provider_flags = (
+        "theoremreach_enabled",
+        "timewall_enabled",
+        "moonetix_enabled",
+        "offerwall_me_enabled",
+        "offerwall_gg_enabled",
+        "cpx_research_enabled",
+        "bitcotasks_enabled",
+        "offerwall_ad_postback_enabled",
+        "admitad_enabled",
+        "takeads_enabled",
+    )
+    for flag in provider_flags:
+        monkeypatch.setattr(settings, flag, False)
+    monkeypatch.setattr(settings, "offerwall_gg_enabled", True)
+    monkeypatch.setattr(settings, "timewall_enabled", True)
+
+    response = client.get("/api/v1/offers/providers/public")
+
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "no-store"
+    providers = response.json()
+    assert [provider["id"] for provider in providers] == ["timewall", "offerwall-gg"]
+    assert all(set(provider) == {"id", "name", "category", "description"} for provider in providers)
+
+
 def login(client):
     response = client.post("/api/v1/auth/login", json={"email":"workbit-user@example.com", "password":"WorkBitDev123!"})
     assert response.status_code == 200
