@@ -73,15 +73,15 @@ def public_offer_providers(response: Response) -> list[dict[str, str]]:
             "description": "Find survey opportunities from TimeWall.",
         }),
         (settings.moonetix_enabled, {
-            "id": "moonetix", "name": "Moonetix", "category": "Offers",
+            "id": "moonetix", "name": "Moonetix", "category": "Games",
             "description": "Explore app, game, and other offer tasks.",
         }),
         (settings.offerwall_me_enabled, {
-            "id": "offerwall-me", "name": "Offerwall.me", "category": "Offers",
+            "id": "offerwall-me", "name": "Offerwall.me", "category": "Others",
             "description": "Discover offers from Offerwall.me.",
         }),
         (settings.offerwall_gg_enabled, {
-            "id": "offerwall-gg", "name": "Offerwall.GG", "category": "Offers",
+            "id": "offerwall-gg", "name": "Offerwall.GG", "category": "Games",
             "description": "Browse app and game offers from Offerwall.GG.",
         }),
         (settings.cpx_research_enabled, {
@@ -89,19 +89,19 @@ def public_offer_providers(response: Response) -> list[dict[str, str]]:
             "description": "Explore surveys from CPX Research.",
         }),
         (settings.bitcotasks_enabled, {
-            "id": "bitcotasks", "name": "BitcoTasks", "category": "Tasks",
+            "id": "bitcotasks", "name": "BitcoTasks", "category": "Others",
             "description": "Find surveys, videos, and other activities.",
         }),
         (settings.offerwall_ad_postback_enabled, {
-            "id": "offerwall-ad", "name": "Offerwall.AD", "category": "Offers",
+            "id": "offerwall-ad", "name": "Offerwall.AD", "category": "Others",
             "description": "Explore additional partner offers.",
         }),
         (settings.admitad_enabled, {
-            "id": "admitad", "name": "Admitad", "category": "Offers",
+            "id": "admitad", "name": "Admitad", "category": "Others",
             "description": "Discover shopping and partner offers.",
         }),
         (settings.takeads_enabled, {
-            "id": "takeads", "name": "Takeads", "category": "Offers",
+            "id": "takeads", "name": "Takeads", "category": "Others",
             "description": "Browse offers from participating merchants.",
         }),
     ]

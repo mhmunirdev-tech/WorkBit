@@ -38,6 +38,7 @@ def test_public_offer_providers_lists_only_enabled_providers_without_login(clien
     assert response.headers["cache-control"] == "no-store"
     providers = response.json()
     assert [provider["id"] for provider in providers] == ["timewall", "offerwall-gg"]
+    assert [provider["category"] for provider in providers] == ["Surveys", "Games"]
     assert all(set(provider) == {"id", "name", "category", "description"} for provider in providers)
 
 
