@@ -37,7 +37,6 @@ import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Skeleton } from "./ui/skeleton";
-import type { SiteContent } from "../lib/site-content";
 
 type LandingOffer = {
   id: string;

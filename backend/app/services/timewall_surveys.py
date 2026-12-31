@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-from decimal import Decimal
 from urllib.parse import urlsplit
 
 import httpx

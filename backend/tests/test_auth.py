@@ -5,7 +5,7 @@ from starlette.requests import Request
 
 from app.core.errors import unexpected_exception_handler
 from app.database.session import get_db
-from app.main import app
+from app.main import fastapi_app
 from app.models import Role, User
 from app.services import auth as auth_service
 from app.services.email import EmailDeliveryError
@@ -247,7 +247,7 @@ def test_verification_otp_expires(client, monkeypatch):
     )
     assert client.post("/api/v1/auth/register", json=registration()).status_code == 201
 
-    session_generator = app.dependency_overrides[get_db]()
+    session_generator = fastapi_app.dependency_overrides[get_db]()
     db = next(session_generator)
     try:
         token = db.query(AuthToken).filter(AuthToken.purpose == "VERIFY_EMAIL").one()
@@ -267,7 +267,7 @@ def test_duplicate_email(client):
     assert client.post("/api/v1/auth/register", json=registration()).status_code == 400
 
 def test_registration_reports_missing_seeded_user_role(client):
-    session_generator = app.dependency_overrides[get_db]()
+    session_generator = fastapi_app.dependency_overrides[get_db]()
     db = next(session_generator)
     try:
         role = db.scalar(select(Role).where(Role.name == "USER"))
@@ -292,7 +292,7 @@ def test_registration_reports_resend_failure_and_rolls_back(client, monkeypatch)
     assert response.json()["error"]["code"] == "SERVICE_UNAVAILABLE"
     assert "provider unavailable" not in response.text
 
-    session_generator = app.dependency_overrides[get_db]()
+    session_generator = fastapi_app.dependency_overrides[get_db]()
     db = next(session_generator)
     try:
         assert db.scalar(select(Role).where(Role.name == "USER")) is not None

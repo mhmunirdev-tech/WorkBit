@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Check, ImagePlus, RefreshCw, Save, Upload } from "lucide-react";
+import { Check, RefreshCw, Save, Upload } from "lucide-react";
 import { api } from "../lib/api";
 import { defaultSiteContent, type SiteContent } from "../lib/site-content";
 import { showToast } from "../lib/toast";

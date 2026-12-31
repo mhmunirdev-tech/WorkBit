@@ -49,9 +49,9 @@ class OfferwallAdConversionService:
         elif callback.event in REWARD_EVENTS:
             self._approve(db, callback, user, conversion)
         elif callback.event == "conversion.reversed":
-            self._reverse(db, callback, conversion)
+            self._reverse(db, conversion)
         else:
-            self._reject(db, callback, conversion)
+            self._reject(db, conversion)
 
     def _hold(
         self,
@@ -105,7 +105,6 @@ class OfferwallAdConversionService:
     def _reverse(
         self,
         db: Session,
-        callback: OfferwallAdCallback,
         conversion: OfferConversion | None,
     ) -> None:
         if conversion is None:
@@ -134,7 +133,6 @@ class OfferwallAdConversionService:
     def _reject(
         self,
         db: Session,
-        callback: OfferwallAdCallback,
         conversion: OfferConversion | None,
     ) -> None:
         if conversion is None or conversion.status in {"REJECTED", "REVERSED"}:

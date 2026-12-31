@@ -7,7 +7,7 @@ from sqlalchemy.orm import sessionmaker
 os.environ["DATABASE_URL"] = "sqlite:///./test-workbit.db"
 from app.database.base import Base
 from app.database.session import get_db
-from app.main import app
+from app.main import app, fastapi_app
 from app.services import auth as auth_service
 from app.services.seed import seed
 
@@ -31,12 +31,12 @@ def database(monkeypatch):
         db = TestingSession()
         try: yield db
         finally: db.close()
-    app.dependency_overrides[get_db] = override
+    fastapi_app.dependency_overrides[get_db] = override
     import app.services.seed as seed_module
     old = seed_module.SessionLocal; seed_module.SessionLocal = TestingSession
     seed(); seed_module.SessionLocal = old
     yield
-    app.dependency_overrides.clear(); Base.metadata.drop_all(engine)
+    fastapi_app.dependency_overrides.clear(); Base.metadata.drop_all(engine)
 
 @pytest.fixture
 def client():

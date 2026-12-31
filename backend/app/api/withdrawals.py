@@ -7,7 +7,6 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import current_user, require_permission
-from app.core.config import settings
 from app.database.session import get_db
 from app.models import AdminLog, PayoutSettings, User, UserPayoutAccount, WithdrawalRequest
 from app.schemas.withdrawals import (

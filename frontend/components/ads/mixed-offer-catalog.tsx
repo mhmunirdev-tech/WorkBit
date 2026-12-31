@@ -75,6 +75,11 @@ type WalletSnapshot = {
   currency: string;
 };
 
+type PublicOfferProvider = {
+  id: string;
+  surveys_api_enabled?: boolean;
+};
+
 type WallTarget =
   | { kind: "iframe"; url: string }
   | { kind: "bitcotasks" };
@@ -151,6 +156,12 @@ async function loadSource<T>(path: string): Promise<Loaded<T>> {
   }
 }
 
+function loadEnabledSource<T>(enabled: boolean, path: string): Promise<Loaded<T>> {
+  return enabled
+    ? loadSource<T>(path)
+    : Promise.resolve({ kind: "unavailable" });
+}
+
 function interleave(groups: MixedOffer[][]) {
   const mixed: MixedOffer[] = [];
   for (let index = 0; groups.some((group) => index < group.length); index += 1) {
@@ -201,6 +212,7 @@ export function MixedOfferCatalog({
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasLoadError, setHasLoadError] = useState(false);
+  const [accessBlocked, setAccessBlocked] = useState(false);
   const [wallet, setWallet] = useState<WalletSnapshot | null>(null);
   const [walletUnavailable, setWalletUnavailable] = useState(false);
   const [activeWall, setActiveWall] = useState<MixedOffer | null>(null);
@@ -211,7 +223,43 @@ export function MixedOfferCatalog({
   const loadCatalogs = useCallback(async () => {
     setLoading(true);
     setHasLoadError(false);
+    setAccessBlocked(false);
     setActiveWall(null);
+    try {
+      const account = await api<{ status: string; email_verified: boolean }>("/auth/me");
+      if (account.status !== "ACTIVE" || !account.email_verified) {
+        setAccessBlocked(true);
+        setLoading(false);
+        return;
+      }
+    } catch (reason: unknown) {
+      if (reason instanceof ApiError && reason.status === 401) {
+        setLoading(false);
+        return;
+      }
+      if (reason instanceof ApiError && reason.status === 403) {
+        setAccessBlocked(true);
+        setLoading(false);
+        return;
+      }
+      setHasLoadError(true);
+      setLoading(false);
+      return;
+    }
+
+    const publicProviders = await loadSource<PublicOfferProvider[]>("/offers/providers/public");
+    if (publicProviders.kind !== "loaded") {
+      setHasLoadError(true);
+      setLoading(false);
+      return;
+    }
+    const providersById = new Map(
+      publicProviders.data.map((provider) => [provider.id, provider]),
+    );
+    const isProviderEnabled = (id: string) => providersById.has(id);
+    const theoremReachSurveysEnabled =
+      providersById.get("theoremreach")?.surveys_api_enabled ?? true;
+
     const [
       theoremReach,
       moonetix,
@@ -222,13 +270,34 @@ export function MixedOfferCatalog({
       offerwallAd,
       walletResult,
     ] = await Promise.all([
-      loadSource<{ surveys: TheoremReachSurvey[] }>("/offers/providers/theoremreach/surveys"),
-      loadSource<{ offers: MoonetixOffer[] }>("/offers/providers/moonetix/catalog"),
-      loadSource<{ offers: OfferwallMeOffer[] }>("/offers/providers/offerwall-me/catalog"),
-      loadSource<OfferwallGGResponse>("/offers/providers/offerwall-gg/catalog?page=1&limit=50"),
-      loadSource<{ wall_url: string }>("/offers/providers/cpx-research/wall-url"),
-      loadSource<{ api_key: string; sub_id: string; sig?: string }>("/offers/providers/bitcotasks/sdk-config"),
-      loadSource<{ wall_url: string }>("/offers/providers/offerwall-ad/wall-url"),
+      loadEnabledSource<{ surveys: TheoremReachSurvey[] }>(
+        isProviderEnabled("theoremreach") && theoremReachSurveysEnabled,
+        "/offers/providers/theoremreach/surveys",
+      ),
+      loadEnabledSource<{ offers: MoonetixOffer[] }>(
+        isProviderEnabled("moonetix"),
+        "/offers/providers/moonetix/catalog",
+      ),
+      loadEnabledSource<{ offers: OfferwallMeOffer[] }>(
+        isProviderEnabled("offerwall-me"),
+        "/offers/providers/offerwall-me/catalog",
+      ),
+      loadEnabledSource<OfferwallGGResponse>(
+        isProviderEnabled("offerwall-gg"),
+        "/offers/providers/offerwall-gg/catalog?page=1&limit=50",
+      ),
+      loadEnabledSource<{ wall_url: string }>(
+        isProviderEnabled("cpx-research"),
+        "/offers/providers/cpx-research/wall-url",
+      ),
+      loadEnabledSource<{ api_key: string; sub_id: string; sig?: string }>(
+        isProviderEnabled("bitcotasks"),
+        "/offers/providers/bitcotasks/sdk-config",
+      ),
+      loadEnabledSource<{ wall_url: string }>(
+        isProviderEnabled("offerwall-ad"),
+        "/offers/providers/offerwall-ad/wall-url",
+      ),
       loadSource<WalletSnapshot>("/wallet"),
     ]);
 
@@ -342,7 +411,7 @@ export function MixedOfferCatalog({
       });
     }
 
-    if (theoremReach.kind === "unavailable") {
+    if (theoremReach.kind === "unavailable" && isProviderEnabled("theoremreach")) {
       const theoremReachWall = await loadSource<{ wall_url: string }>(
         "/offers/providers/theoremreach/wall-url",
       );
@@ -547,6 +616,14 @@ export function MixedOfferCatalog({
             <Button className="offerwall-gg-retry" onClick={() => void loadCatalogs()} type="button" variant="outline">
               Retry
             </Button>
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {accessBlocked && (
+        <Alert role="status">
+          <AlertDescription>
+            An active, verified account is required to view partner offers.
           </AlertDescription>
         </Alert>
       )}

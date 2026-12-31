@@ -58,11 +58,12 @@ router = APIRouter(prefix="/offers", tags=["offers"])
 
 
 @router.get("/providers/public")
-def public_offer_providers(response: Response) -> list[dict[str, str]]:
-    providers: list[tuple[bool, dict[str, str]]] = [
+def public_offer_providers(response: Response) -> list[dict[str, str | bool]]:
+    providers: list[tuple[bool, dict[str, str | bool]]] = [
         (settings.theoremreach_enabled, {
             "id": "theoremreach", "name": "TheoremReach", "category": "Surveys",
             "description": "Answer surveys matched to your profile.",
+            "surveys_api_enabled": settings.theoremreach_surveys_api_enabled,
         }),
         (settings.timewall_enabled, {
             "id": "timewall", "name": "TimeWall", "category": "Surveys",
@@ -172,7 +173,6 @@ def moonetix_wall_url(
 @router.get("/providers/cpx-research/wall-url")
 def cpx_research_wall_url(
     user: User = Depends(current_user),
-    db: Session = Depends(get_db),
 ) -> JSONResponse:
     if not settings.cpx_research_enabled:
         raise HTTPException(404, "CPX Research is not enabled.")
@@ -186,7 +186,6 @@ def cpx_research_wall_url(
 @router.get("/providers/theoremreach/wall-url")
 def theoremreach_wall_url(
     user: User = Depends(current_user),
-    db: Session = Depends(get_db),
 ) -> JSONResponse:
     if not settings.theoremreach_enabled:
         raise HTTPException(404, "TheoremReach is not enabled.")
@@ -314,7 +313,6 @@ async def offerwall_gg_catalog(
 @router.get("/providers/offerwall-gg/wall-url")
 def offerwall_gg_wall_url(
     user: User = Depends(current_user),
-    db: Session = Depends(get_db),
 ) -> JSONResponse:
     try:
         wall_url = offerwall_gg_adapter.build_wall_url(user.id)

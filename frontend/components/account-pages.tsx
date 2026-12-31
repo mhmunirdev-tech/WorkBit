@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type FormEvent
 import { BadgeCheck, Camera, KeyRound, Save, UserRound } from "lucide-react";
 import { api } from "../lib/api";
 import { useLiveRefresh } from "../lib/use-live-refresh";
-import { formatUsd, formatWbcFromUsd } from "../lib/utils";
 import { Shell, ShellUser, WALLET_UPDATED_EVENT } from "./shell";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -114,10 +113,6 @@ function AccountState({ loading, error }: { loading: boolean; error: string }) {
   }
   if (error) return <Alert className="state error-state" variant="destructive" role="alert"><AlertDescription>{error}</AlertDescription></Alert>;
   return null;
-}
-
-function formatMoney(value: string | number, usdBdtRate: string | number | null) {
-  return formatWbcFromUsd(value, usdBdtRate) ?? formatUsd(value);
 }
 
 function ProfileHeroCard({

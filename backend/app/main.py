@@ -34,42 +34,43 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         return response
 
 configure_logging()
-app = FastAPI(title="WorkBit API", version="0.1.0", docs_url="/docs", openapi_url="/api/v1/openapi.json")
-app.add_middleware(SecurityHeadersMiddleware)
+fastapi_app = FastAPI(title="WorkBit API", version="0.1.0", docs_url="/docs", openapi_url="/api/v1/openapi.json")
+fastapi_app.add_middleware(SecurityHeadersMiddleware)
 frontend_origins = [settings.frontend_origin]
 if settings.environment == "development" and settings.frontend_origin == "http://localhost:3000":
     frontend_origins.append("http://localhost:3001")
 
-app.add_middleware(
-    CORSMiddleware,
+fastapi_app.add_exception_handler(StarletteHTTPException, http_exception_handler)
+fastapi_app.add_exception_handler(Exception, unexpected_exception_handler)
+from fastapi.exceptions import RequestValidationError
+fastapi_app.add_exception_handler(RequestValidationError, validation_exception_handler)
+fastapi_app.include_router(auth_router, prefix="/api/v1")
+fastapi_app.include_router(analytics_router, prefix="/api/v1")
+fastapi_app.include_router(notifications_router, prefix="/api/v1")
+fastapi_app.include_router(banners_router, prefix="/api/v1")
+fastapi_app.include_router(dashboard_router, prefix="/api/v1")
+fastapi_app.include_router(deposits_router, prefix="/api/v1")
+fastapi_app.include_router(fraud_router, prefix="/api/v1")
+fastapi_app.include_router(appeals_router, prefix="/api/v1")
+fastapi_app.include_router(offers_router, prefix="/api/v1")
+fastapi_app.include_router(packages_router, prefix="/api/v1")
+fastapi_app.include_router(postbacks_router, prefix="/api/v1")
+fastapi_app.include_router(profile_router, prefix="/api/v1")
+fastapi_app.include_router(ranks_router, prefix="/api/v1")
+fastapi_app.include_router(wallet_router, prefix="/api/v1")
+fastapi_app.include_router(withdrawals_router, prefix="/api/v1")
+fastapi_app.include_router(users_router, prefix="/api/v1")
+fastapi_app.include_router(support_router, prefix="/api/v1")
+fastapi_app.include_router(marketplace_router, prefix="/api/v1")
+fastapi_app.include_router(tutorials_router, prefix="/api/v1")
+fastapi_app.include_router(site_content_router, prefix="/api/v1")
+@fastapi_app.get("/health", tags=["system"])
+def health() -> dict[str, str]: return {"status": "ok"}
+
+app = CORSMiddleware(
+    app=fastapi_app,
     allow_origins=frontend_origins,
     allow_credentials=True,
     allow_methods=["DELETE", "GET", "POST", "PATCH", "PUT"],
     allow_headers=["Content-Type", "X-CSRF-Token"],
 )
-app.add_exception_handler(StarletteHTTPException, http_exception_handler)
-app.add_exception_handler(Exception, unexpected_exception_handler)
-from fastapi.exceptions import RequestValidationError
-app.add_exception_handler(RequestValidationError, validation_exception_handler)
-app.include_router(auth_router, prefix="/api/v1")
-app.include_router(analytics_router, prefix="/api/v1")
-app.include_router(notifications_router, prefix="/api/v1")
-app.include_router(banners_router, prefix="/api/v1")
-app.include_router(dashboard_router, prefix="/api/v1")
-app.include_router(deposits_router, prefix="/api/v1")
-app.include_router(fraud_router, prefix="/api/v1")
-app.include_router(appeals_router, prefix="/api/v1")
-app.include_router(offers_router, prefix="/api/v1")
-app.include_router(packages_router, prefix="/api/v1")
-app.include_router(postbacks_router, prefix="/api/v1")
-app.include_router(profile_router, prefix="/api/v1")
-app.include_router(ranks_router, prefix="/api/v1")
-app.include_router(wallet_router, prefix="/api/v1")
-app.include_router(withdrawals_router, prefix="/api/v1")
-app.include_router(users_router, prefix="/api/v1")
-app.include_router(support_router, prefix="/api/v1")
-app.include_router(marketplace_router, prefix="/api/v1")
-app.include_router(tutorials_router, prefix="/api/v1")
-app.include_router(site_content_router, prefix="/api/v1")
-@app.get("/health", tags=["system"])
-def health() -> dict[str, str]: return {"status": "ok"}

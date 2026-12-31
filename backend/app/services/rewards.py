@@ -74,7 +74,7 @@ class RewardDecisionService:
             db.commit()
             return decision
 
-        decision_status = self._decision_status(conversion, policy)
+        decision_status = self._decision_status(conversion)
         decision = self._persist_decision(
             db,
             conversion,
@@ -447,7 +447,7 @@ class RewardDecisionService:
             return value / Decimal("100")
         return value
 
-    def _decision_status(self, conversion: OfferConversion, policy: RewardPolicy) -> str:
+    def _decision_status(self, conversion: OfferConversion) -> str:
         if conversion.status in {"REJECTED", "REVERSED", "CHARGEBACK", "FRAUD"}:
             return conversion.status
         if conversion.status == "MANUAL_REVIEW":

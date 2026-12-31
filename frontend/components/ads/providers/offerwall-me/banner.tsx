@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 
 const BANNER_SCRIPT_URL = "https://offerwall.me/api/public/banner-code.js";
-const BANNER_FRAME_ORIGIN = "https://offerwall.me";
 
 export function OfferwallMeBannerPlacement() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -33,7 +32,7 @@ export function OfferwallMeBannerPlacement() {
       script.src = BANNER_SCRIPT_URL;
       script.dataset.placement = placementId;
       script.dataset.size = `${width}x${height}`;
-      script.dataset.frameOrigin = BANNER_FRAME_ORIGIN;
+      script.dataset.frameOrigin = window.location.origin;
       script.addEventListener(
         "error",
         () => console.error("Offerwall.me banner script failed to load."),

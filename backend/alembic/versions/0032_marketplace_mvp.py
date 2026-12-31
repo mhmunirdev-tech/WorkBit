@@ -1,5 +1,7 @@
 """add the first-party marketplace catalog, cart, and orders"""
 
+from uuid import uuid4
+
 from alembic import op
 import sqlalchemy as sa
 

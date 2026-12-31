@@ -40,6 +40,27 @@ def test_public_offer_providers_lists_only_enabled_providers_without_login(clien
     assert all(set(provider) == {"id", "name", "category", "description"} for provider in providers)
 
 
+def test_public_offer_providers_reports_theoremreach_survey_api_availability(client, monkeypatch):
+    for flag in (
+        "theoremreach_enabled",
+        "timewall_enabled",
+        "moonetix_enabled",
+        "offerwall_me_enabled",
+        "offerwall_gg_enabled",
+        "cpx_research_enabled",
+        "bitcotasks_enabled",
+        "offerwall_ad_postback_enabled",
+    ):
+        monkeypatch.setattr(settings, flag, False)
+    monkeypatch.setattr(settings, "theoremreach_enabled", True)
+    monkeypatch.setattr(settings, "theoremreach_surveys_api_enabled", False)
+
+    response = client.get("/api/v1/offers/providers/public")
+
+    assert response.status_code == 200
+    assert response.json()[0]["surveys_api_enabled"] is False
+
+
 def test_removed_partner_store_routes_are_not_registered(client):
     retired_routes = (
         "/api/v1/offers/providers/admitad/catalog",

@@ -17,7 +17,6 @@ from app.models import (
 )
 from app.schemas.marketplace import (
     MarketplaceCartItemAdd,
-    MarketplaceCartItemRead,
     MarketplaceCartItemUpdate,
     MarketplaceCartRead,
     MarketplaceCategoryCreate,

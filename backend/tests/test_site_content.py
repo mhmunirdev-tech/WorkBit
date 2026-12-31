@@ -1,4 +1,25 @@
+from fastapi.testclient import TestClient
+
+from app.core.config import settings
+from app.main import app
+
 from test_tutorial_videos import admin_login
+
+
+def test_unexpected_site_content_error_keeps_cors_headers(monkeypatch):
+    def fail_read(_db):
+        raise RuntimeError("site content storage unavailable")
+
+    monkeypatch.setattr("app.api.site_content._read_site_content", fail_read)
+
+    with TestClient(app, raise_server_exceptions=False) as error_client:
+        response = error_client.get(
+            "/api/v1/public/site-content",
+            headers={"Origin": settings.frontend_origin},
+        )
+
+    assert response.status_code == 500
+    assert response.headers["access-control-allow-origin"] == settings.frontend_origin
 
 
 def test_site_content_defaults_are_public_and_updates_require_admin(client):

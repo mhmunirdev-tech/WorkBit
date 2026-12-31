@@ -6,7 +6,7 @@ from app.api.deps import current_admin, current_user, optional_current_user
 from app.core.config import settings
 from app.database.session import get_db
 from app.models import User
-from app.schemas.auth import EmailRequest, LoginRequest, RegisterRequest, ResetPasswordRequest, TokenRequest, UserResponse, VerifyEmailRequest
+from app.schemas.auth import EmailRequest, LoginRequest, RegisterRequest, ResetPasswordRequest, UserResponse, VerifyEmailRequest
 from app.security.tokens import create_session
 from app.services.analytics import record_login_failure
 from app.services.auth import authenticate, consume_token, issue_token, issue_verification_code, register, user_response, verify_email_code
