@@ -24,8 +24,6 @@ def test_public_offer_providers_lists_only_enabled_providers_without_login(clien
         "cpx_research_enabled",
         "bitcotasks_enabled",
         "offerwall_ad_postback_enabled",
-        "admitad_enabled",
-        "takeads_enabled",
     )
     for flag in provider_flags:
         monkeypatch.setattr(settings, flag, False)
@@ -40,6 +38,18 @@ def test_public_offer_providers_lists_only_enabled_providers_without_login(clien
     assert [provider["id"] for provider in providers] == ["timewall", "offerwall-gg"]
     assert [provider["category"] for provider in providers] == ["Surveys", "Games"]
     assert all(set(provider) == {"id", "name", "category", "description"} for provider in providers)
+
+
+def test_removed_partner_store_routes_are_not_registered(client):
+    retired_routes = (
+        "/api/v1/offers/providers/admitad/catalog",
+        "/api/v1/offers/providers/admitad/campaigns/42/link",
+        "/api/v1/offers/providers/takeads/catalog",
+        "/api/v1/offers/providers/takeads/merchants/123/link",
+    )
+
+    for route in retired_routes:
+        assert client.get(route).status_code == 404
 
 
 def login(client):

@@ -9748,41 +9748,6 @@ body {
   font-size: 12px;
 }
 
-.admitad-search {
-  max-width: 480px;
-}
-
-.admitad-art {
-  background: linear-gradient(135deg, #ffffff, #ffffff);
-}
-
-.admitad-action-list {
-  display: grid;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-  color: #26351f;
-  font-size: 11px;
-  list-style: none;
-}
-
-.admitad-action-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.admitad-action-list strong {
-  color: #26351f;
-}
-
-.admitad-commission-note {
-  max-width: 190px;
-  color: #6f8178;
-  font-size: 10px;
-  line-height: 1.4;
-}
-
 .offers-search-control > span:first-child {
   color: #6f8178;
 }

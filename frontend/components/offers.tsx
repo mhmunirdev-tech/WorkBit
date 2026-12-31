@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Clock3, Gamepad2, Grid2X2, Sparkles } from "lucide-react";
-import { AdmitadCatalog } from "./ads/providers/admitad/catalog";
-import { TakeadsCatalog } from "./ads/providers/takeads/catalog";
 import { MixedOfferCatalog } from "./ads/mixed-offer-catalog";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
@@ -123,19 +121,9 @@ function OffersCatalog({ sponsoredAds }: { sponsoredAds: ReactNode }) {
         <p>More offers are coming soon. We are adding new offer partners and advertisers.</p>
       </section>
       <nav className="offers-tabs" aria-label="Offer sections">
-        <a className="is-active" href="#partner-shopping">Partner deals</a>
-        <a href="#earn-offers">Earn with offers</a>
+        <a className="is-active" href="#earn-offers">Earn with offers</a>
         <a href="#sponsored-ads">Sponsored ads</a>
       </nav>
-      <section className="offers-category-section" id="partner-shopping" aria-labelledby="partner-shopping-title">
-        <header className="offers-category-heading">
-          <p className="eyebrow">PARTNER SHOPPING</p>
-          <h2 id="partner-shopping-title">Stores & deals</h2>
-          <p className="muted">Browse external partner stores. These purchases are not WorkBit earning tasks.</p>
-        </header>
-        <TakeadsCatalog />
-        <AdmitadCatalog />
-      </section>
       <section className="offers-category-section" id="earn-offers" aria-labelledby="earn-offers-title">
         <header className="offers-category-heading">
           <p className="eyebrow">EARN REWARDS</p>
