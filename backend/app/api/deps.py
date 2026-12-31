@@ -20,6 +20,12 @@ def current_user(session: str | None = Cookie(default=None, alias=settings.sessi
         raise HTTPException(403, "This account is unavailable.")
     return user
 
+def current_earning_user(user: User = Depends(current_user)) -> User:
+    """Require a verified, active account before exposing task and earning routes."""
+    if user.status != "ACTIVE" or not user.email_verified:
+        raise HTTPException(403, "An active, verified account is required to complete tasks.")
+    return user
+
 def current_admin(session: str | None = Cookie(default=None, alias=settings.admin_session_cookie_name), db: Session = Depends(get_db)) -> User:
     user_id = read_session(session) if session else None
     user = db.get(User, user_id) if user_id else None

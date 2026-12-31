@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.api.deps import current_user
+from app.api.deps import current_earning_user as current_user
 from app.core.config import settings
 from app.database.session import get_db
 from app.integrations.offer_providers.offerwall_gg import (

@@ -43,6 +43,20 @@ class RewardDecisionService:
             )
             db.commit()
             return decision
+        if user.status != "ACTIVE" or not user.email_verified:
+            decision = self._persist_decision(
+                db,
+                conversion,
+                user,
+                policy,
+                "REJECTED",
+                "The account was not active and verified when the provider confirmed this task.",
+                provider_payout=provider_payout,
+                user_reward=ZERO,
+                platform_share=provider_payout,
+            )
+            db.commit()
+            return decision
 
         user_reward = self._calculate_user_reward(policy, provider_payout)
         platform_share = self._calculate_platform_share(policy, provider_payout, user_reward)
@@ -84,6 +98,13 @@ class RewardDecisionService:
             user = db.get(User, conversion.user_id)
         if not user:
             raise HTTPException(404, "Conversion user not found.")
+        if status == "APPROVED" and (
+            user.status != "ACTIVE" or not user.email_verified
+        ):
+            raise HTTPException(
+                409,
+                "Only active, verified accounts can receive rewards.",
+            )
         wallet = user.wallet
         if wallet is None:
             raise HTTPException(409, "Wallet is unavailable for this reward.")
@@ -147,6 +168,13 @@ class RewardDecisionService:
         wallet = user.wallet if user else None
         if wallet is None:
             raise HTTPException(409, "Wallet is unavailable for this reward.")
+        if status == "APPROVED" and (
+            user.status != "ACTIVE" or not user.email_verified
+        ):
+            raise HTTPException(
+                409,
+                "Only active, verified accounts can receive rewards.",
+            )
         if decision.currency.upper() != wallet.currency.upper():
             raise HTTPException(409, "Reward currency does not match the user's wallet currency.")
         if previous_status == "PENDING" and status == "APPROVED":

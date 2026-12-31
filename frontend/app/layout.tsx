@@ -4,9 +4,11 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/toaster";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
 import { MonetagServiceWorkerCleanup } from "@/components/ads/providers/monetag/service-worker";
+import { SiteContentProvider } from "@/components/site-content-provider";
 import "./styles.css";
 import "./dashboard.css";
 import "./admin-console.css";
+import "./site-content-admin.css";
 import "./landing-modern.css";
 import "./marketplace.css";
 import "./fonts.css";
@@ -42,12 +44,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
+    <html lang="en" data-scroll-behavior="smooth" className="scroll-smooth scroll-pt-20 motion-reduce:scroll-auto">
       <body id="workbit-app" className={`${inter.variable} ${plusJakartaSans.variable}`}>
-        <Toaster />
-        <AnalyticsTracker />
-        <MonetagServiceWorkerCleanup />
-        {children}
+        <SiteContentProvider>
+          <Toaster />
+          <AnalyticsTracker />
+          <MonetagServiceWorkerCleanup />
+          {children}
+        </SiteContentProvider>
       </body>
     </html>
   );

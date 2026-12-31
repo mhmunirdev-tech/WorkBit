@@ -117,6 +117,104 @@ def test_mock_conversion_does_not_reward_without_explicit_opt_in(client, monkeyp
     assert dashboard["available_balance"] == "0E-8"
     assert dashboard["pending_balance"] == "0E-8"
 
+def test_provider_confirmation_does_not_credit_an_unverified_account(client, monkeypatch):
+    from app.core.config import settings
+    from app.database.session import SessionLocal
+
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
+    click_id = create_click(client)
+    db = SessionLocal()
+    try:
+        user = db.scalar(select(User).where(User.email == "workbit-user@example.com"))
+        assert user is not None
+        user.email_verified = False
+        user.status = "PENDING_VERIFICATION"
+        db.commit()
+    finally:
+        db.close()
+
+    response = client.post(
+        "/api/v1/postbacks/mock",
+        json=payload(
+            click_id,
+            transaction="mock-tx-unverified-user",
+            payout="2.00",
+            status="APPROVED",
+        ),
+    )
+
+    assert response.status_code == 202
+    db = SessionLocal()
+    try:
+        decision = db.scalar(
+            select(RewardDecision).where(
+                RewardDecision.conversion_id == response.json()["id"]
+            )
+        )
+        user = db.scalar(select(User).where(User.email == "workbit-user@example.com"))
+        assert decision is not None
+        assert decision.status == "REJECTED"
+        assert decision.user_reward == Decimal("0")
+        assert user is not None and user.wallet is not None
+        assert user.wallet.available_balance == Decimal("0")
+        assert user.wallet.pending_balance == Decimal("0")
+    finally:
+        db.close()
+
+def test_reward_cannot_be_approved_after_account_becomes_unverified(client, monkeypatch):
+    from app.database.session import SessionLocal
+
+    from app.core.config import settings
+    monkeypatch.setattr(settings, "enable_mock_rewards", True)
+    click_id = create_click(client)
+    response = client.post(
+        "/api/v1/postbacks/mock",
+        json=payload(
+            click_id,
+            transaction="mock-tx-verify-before-release",
+            payout="2.00",
+            status="PENDING",
+        ),
+    )
+    assert response.status_code == 202
+    review = client.post(
+        "/api/v1/postbacks/mock",
+        json=payload(
+            click_id,
+            transaction="mock-tx-verify-before-release",
+            payout="2.00",
+            status="MANUAL_REVIEW",
+        ),
+    )
+    assert review.status_code == 202
+    db = SessionLocal()
+    try:
+        decision = db.scalar(
+            select(RewardDecision).where(
+                RewardDecision.conversion_id == response.json()["id"]
+            )
+        )
+        assert decision is not None
+        decision_id = decision.id
+        user = db.scalar(select(User).where(User.email == "workbit-user@example.com"))
+        assert user is not None
+        user.email_verified = False
+        user.status = "PENDING_VERIFICATION"
+        db.commit()
+    finally:
+        db.close()
+
+    admin = client.post(
+        "/api/v1/auth/admin/login",
+        json={"email": "workbit-admin@example.com", "password": "WorkBitDev123!"},
+    )
+    assert admin.status_code == 200
+
+    approval = client.post(f"/api/v1/admin/rewards/{decision_id}/approve")
+
+    assert approval.status_code == 409
+    assert Decimal(client.get("/api/v1/wallet").json()["available_balance"]) == Decimal("0")
+
 
 def test_wallet_and_reward_endpoints_require_auth(client):
     assert client.get("/api/v1/wallet").status_code == 401

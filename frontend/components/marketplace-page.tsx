@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { ArrowRight, Copy, Minus, PackageOpen, Plus, RefreshCw, Search, ShoppingBag, Trash2 } from "lucide-react";
+import { ArrowRight, Copy, Minus, PackageOpen, Percent, Plus, RefreshCw, Search, ShoppingBag, Trash2 } from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { Shell } from "./shell";
@@ -223,11 +223,19 @@ function MarketplaceContent() {
   return (
     <main className="marketplace-page">
       <header className="marketplace-hero">
-        <div>
+        <div className="marketplace-hero-copy">
           <p className="eyebrow">WORKBIT / SHOP</p>
           <h1>Marketplace</h1>
-          <p>Share products with your affiliate link and earn 5% in WBC when a referred order is successfully delivered.</p>
+          <p>Discover useful products, share your affiliate link, and earn when a referred order is successfully delivered.</p>
         </div>
+        <aside className="marketplace-reward-card" aria-label="Affiliate reward">
+          <span className="marketplace-reward-icon" aria-hidden="true"><Percent size={19} /></span>
+          <div>
+            <p className="marketplace-reward-label">AFFILIATE REWARD</p>
+            <strong>5% <span>in WBC</span></strong>
+            <p>Earn after your referral order is delivered.</p>
+          </div>
+        </aside>
         <div className="marketplace-hero-actions">
           <Button variant="outline" type="button" onClick={() => void load()} disabled={loading}><RefreshCw size={15} /> Refresh</Button>
           <Button variant="outline" type="button" onClick={() => void copyReferralLink()}><Copy size={15} /> Earn 5% WBC</Button>
@@ -261,8 +269,27 @@ function MarketplaceContent() {
           {view === "shop" && <>
             <section className="marketplace-toolbar">
               <div className="marketplace-categories">
-                <Button type="button" variant={activeCategory ? "outline" : "default"} onClick={() => setActiveCategory("")}>All products</Button>
-                {categories.map((category) => <Button key={category.id} type="button" variant={activeCategory === category.slug ? "default" : "outline"} onClick={() => setActiveCategory(category.slug)}>{category.name} <span>{category.product_count}</span></Button>)}
+                <Button
+                  type="button"
+                  className={!activeCategory ? "is-active" : undefined}
+                  variant={activeCategory ? "outline" : "default"}
+                  aria-pressed={!activeCategory}
+                  onClick={() => setActiveCategory("")}
+                >
+                  All products
+                </Button>
+                {categories.map((category) => (
+                  <Button
+                    key={category.id}
+                    type="button"
+                    className={activeCategory === category.slug ? "is-active" : undefined}
+                    variant={activeCategory === category.slug ? "default" : "outline"}
+                    aria-pressed={activeCategory === category.slug}
+                    onClick={() => setActiveCategory(category.slug)}
+                  >
+                    {category.name} <span>{category.product_count}</span>
+                  </Button>
+                ))}
               </div>
               <label className="marketplace-search"><Search size={16} /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" aria-label="Search products" /></label>
             </section>

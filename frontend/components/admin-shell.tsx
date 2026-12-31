@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
-import { Activity, ArrowDownToLine, Banknote, ImagePlus, LayoutDashboard, LogOut, Menu, MessageCircle, PackageCheck, Settings2, ShieldAlert, ShieldCheck, ShoppingBag, Users, Video, X } from "lucide-react";
+import { Activity, ArrowDownToLine, Banknote, ChevronDown, FileText, LayoutDashboard, LogOut, Menu, MessageCircle, PackageCheck, Settings2, ShieldAlert, ShieldCheck, ShoppingBag, Users, Video, X } from "lucide-react";
 import { api } from "../lib/api";
 import { showToast } from "../lib/toast";
 import { Avatar, AvatarFallback } from "./ui/avatar";
@@ -32,6 +32,14 @@ const navigationGroups = [
     ],
   },
   {
+    label: "CMS",
+    items: [
+      { href: "/admin/cms", label: "Home content & branding", icon: FileText },
+      { href: "/admin/packages", label: "Package settings", icon: Settings2 },
+      { href: "/admin/tutorials", label: "Tutorial videos", icon: Video },
+    ],
+  },
+  {
     label: "People & trust",
     items: [
       { href: "/admin/users", label: "User registry", icon: Users },
@@ -48,14 +56,6 @@ const navigationGroups = [
     ],
   },
   {
-    label: "Platform configuration",
-    items: [
-      { href: "/admin/packages", label: "Package settings", icon: Settings2 },
-      { href: "/admin/banners", label: "Dashboard banners", icon: ImagePlus },
-      { href: "/admin/tutorials", label: "Tutorial videos", icon: Video },
-    ],
-  },
-  {
     label: "Marketplace",
     items: [
       { href: "/admin/marketplace", label: "Products & orders", icon: ShoppingBag },
@@ -63,11 +63,21 @@ const navigationGroups = [
   },
 ];
 
+const expandableNavigationGroups = new Set(["CMS", "People & trust"]);
+
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
   const router = useRouter();
+  const activeExpandableGroups = navigationGroups
+    .filter((group) =>
+      group.label === "CMS" && group.items.some((item) =>
+        pathname === item.href || pathname.startsWith(`${item.href}/`),
+      ),
+    )
+    .map((group) => group.label);
   const [identity, setIdentity] = useState<AdminIdentity | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedNavigationGroups, setExpandedNavigationGroups] = useState<string[]>(() => activeExpandableGroups);
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
 
@@ -144,39 +154,99 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       )}
       <aside className={`app-sidebar admin-sidebar${menuOpen ? " is-open" : ""}`}>
         <Link className="brand" href="/admin" onClick={() => setMenuOpen(false)}>
-          <i aria-hidden="true">W</i> WorkBit
+          <i aria-hidden="true">W</i>
+          <span className="admin-brand-copy">
+            <strong>WorkBit</strong>
+            <small className="tagline">Platform operations</small>
+          </span>
         </Link>
-        <p className="tagline">Platform operations</p>
+        <div className="admin-sidebar-divider" aria-hidden="true" />
         <nav id="admin-navigation" aria-label="Admin navigation">
-          {navigationGroups.map((group) => (
-            <div className="admin-nav-group" key={group.label}>
-              <p className="nav-caption">{group.label}</p>
-              {group.items.map((item) => {
-                const active = pathname === item.href ||
-                  (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));
-                return (
-                  <Link
-                    className={`app-nav-link${active ? " is-active" : ""}`}
-                    href={item.href}
-                    prefetch={false}
-                    aria-current={active ? "page" : undefined}
-                    key={item.href}
-                    onClick={() => setMenuOpen(false)}
+          {navigationGroups.map((group) => {
+            if (expandableNavigationGroups.has(group.label)) {
+              const expanded = expandedNavigationGroups.includes(group.label);
+              const GroupIcon = group.label === "CMS" ? FileText : Users;
+              const submenuId = `admin-navigation-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+              const groupIsActive = group.items.some((item) =>
+                pathname === item.href || pathname.startsWith(`${item.href}/`),
+              );
+
+              return (
+                <div className="admin-nav-group" key={group.label}>
+                  <button
+                    className={`app-nav-link admin-group-toggle${groupIsActive ? " is-active" : ""}`}
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={submenuId}
+                    onClick={() =>
+                      setExpandedNavigationGroups((groups) =>
+                        expanded
+                          ? groups.filter((label) => label !== group.label)
+                          : [...groups, group.label],
+                      )
+                    }
                   >
-                    <span className="nav-icon" aria-hidden="true"><item.icon size={17} /></span>
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
-          ))}
+                    <span className="nav-icon" aria-hidden="true"><GroupIcon size={17} /></span>
+                    {group.label}
+                    <ChevronDown className="admin-group-chevron" size={16} aria-hidden="true" />
+                  </button>
+                  {expanded && (
+                    <div className="admin-nav-submenu" id={submenuId}>
+                      {group.items.map((item) => {
+                        const active = pathname === item.href ||
+                          pathname.startsWith(`${item.href}/`);
+                        return (
+                          <Link
+                            className={`app-nav-link${active ? " is-active" : ""}`}
+                            href={item.href}
+                            prefetch={false}
+                            aria-current={active ? "page" : undefined}
+                            key={item.href}
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            <span className="nav-icon" aria-hidden="true"><item.icon size={17} /></span>
+                            {item.label}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <div className="admin-nav-group" key={group.label}>
+                  <p className="nav-caption">{group.label}</p>
+                  {group.items.map((item) => {
+                    const active = pathname === item.href ||
+                      (item.href !== "/admin" && pathname.startsWith(`${item.href}/`));
+                    return (
+                      <Link
+                        className={`app-nav-link${active ? " is-active" : ""}`}
+                        href={item.href}
+                        prefetch={false}
+                        aria-current={active ? "page" : undefined}
+                        key={item.href}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <span className="nav-icon" aria-hidden="true"><item.icon size={17} /></span>
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+              </div>
+            );
+          })}
         </nav>
         <div className="sidebar-spacer" />
         {logoutError && <p className="logout-error" role="alert">{logoutError}</p>}
         <div className="sidebar-account">
-          <Avatar className="user-avatar" aria-hidden="true">
-            <AvatarFallback>{initials || "AD"}</AvatarFallback>
-          </Avatar>
+          <span className="admin-avatar-wrap">
+            <Avatar className="user-avatar" aria-hidden="true">
+              <AvatarFallback>{initials || "AD"}</AvatarFallback>
+            </Avatar>
+          </span>
           <span className="sidebar-user-copy">
             <strong>{identity?.full_name || "Loading profile…"}</strong>
             <small>{identity?.roles.join(", ") || "Loading role…"}</small>

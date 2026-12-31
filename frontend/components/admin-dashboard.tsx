@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowUpRight, Banknote, ImagePlus, ShieldCheck, Users } from "lucide-react";
+import { ArrowUpRight, Banknote, ShieldCheck, Users } from "lucide-react";
 import { api } from "../lib/api";
 import { useLiveRefresh } from "../lib/use-live-refresh";
 import { formatUsd } from "../lib/utils";
@@ -82,7 +82,6 @@ export function AdminDashboard() {
           <p>{identity ? `Operational data for ${identity.full_name}.` : "Operational metrics and activity."}</p>
         </div>
         <div className="admin-dashboard-header-actions">
-          <Button variant="outline" asChild><Link href="/admin/banners"><ImagePlus size={16} /> Manage banners</Link></Button>
           <div className="admin-dashboard-live"><span />Live platform data</div>
         </div>
       </header>

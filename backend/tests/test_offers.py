@@ -4,7 +4,7 @@ import hmac
 
 from sqlalchemy import select
 
-from app.models import AdNetwork, Offer, OfferNetwork
+from app.models import AdNetwork, Offer, OfferNetwork, User
 from app.core.config import settings
 from app.integrations.offer_providers.moonetix import (
     MoonetixCallbackError,
@@ -98,6 +98,25 @@ def test_demo_offers_are_available_for_the_account_country(client):
 def test_click_requires_authentication(client):
     assert client.post("/api/v1/offers/mock-game/click").status_code == 401
     assert client.post("/api/v1/offers/mock-game/redirect").status_code == 401
+
+def test_unverified_user_cannot_start_an_offer_task(client):
+    from app.database.session import SessionLocal
+
+    login(client)
+    _hits.clear()
+    db = SessionLocal()
+    try:
+        user = db.scalar(select(User).where(User.email == "workbit-user@example.com"))
+        assert user is not None
+        user.email_verified = False
+        user.status = "PENDING_VERIFICATION"
+        db.commit()
+    finally:
+        db.close()
+
+    response = client.post("/api/v1/offers/mock-game/click")
+
+    assert response.status_code == 403
 
 def test_unconfigured_provider_never_redirects(client):
     login(client)

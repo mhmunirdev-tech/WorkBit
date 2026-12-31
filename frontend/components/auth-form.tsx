@@ -79,11 +79,11 @@ export function AuthForm({
         const requestedPath = new URLSearchParams(window.location.search).get("returnTo");
         const requestedPathname = requestedPath?.split("?")[0].replace(/\/+$/, "") || "";
         const isAdminLogin = defaultDestination === "/admin";
+        const isAdminPath =
+          requestedPathname === "/admin" || requestedPathname.startsWith("/admin/");
         const safeRequestedPath = isAdminLogin
-          ? requestedPathname === "/admin" || requestedPathname.startsWith("/admin/")
-            ? requestedPathname === "/admin/login" ? null : requestedPath
-            : null
-          : requestedPathname === "/login" || requestedPathname === "/admin/login"
+          ? isAdminPath && requestedPathname !== "/admin/login" ? requestedPath : null
+          : requestedPathname === "/login" || isAdminPath
             ? null
             : requestedPath;
         const destination =

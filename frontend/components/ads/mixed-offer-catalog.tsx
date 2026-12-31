@@ -10,6 +10,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import { Skeleton } from "../ui/skeleton";
 import { BitcoTasksOfferWall } from "./providers/bitcotasks/wall";
 
@@ -106,6 +107,17 @@ type OfferwallGroups = {
   hostedWalls: MixedOffer[];
 };
 
+type MixedOfferCatalogProps = {
+  search: string;
+  onSearchChange: (value: string) => void;
+  minimumReward: string;
+  onMinimumRewardChange: (value: string) => void;
+  category: string;
+  onCategoryChange: (value: string) => void;
+  additionalOfferCount: number;
+  additionalOffersLoading: boolean;
+};
+
 const emptyGroups: OfferwallGroups = {
   surveys: [],
   apps: [],
@@ -159,15 +171,38 @@ function offerIcon(category: string) {
   return <Sparkles aria-hidden="true" />;
 }
 
-export function MixedOfferCatalog() {
+function matchesCategory(offer: MixedOffer, category: string) {
+  if (category === "All") return true;
+  const searchableCategory = `${offer.category} ${offer.tags.join(" ")}`.toLocaleLowerCase();
+  const matchesKnownCategory =
+    /game/.test(searchableCategory) ||
+    /survey/.test(searchableCategory) ||
+    /app|mobile/.test(searchableCategory) ||
+    /sign.?up|register|account creation/.test(searchableCategory);
+
+  if (category === "GAME") return /game/.test(searchableCategory);
+  if (category === "SURVEY") return /survey/.test(searchableCategory);
+  if (category === "APP") return /app|mobile/.test(searchableCategory);
+  if (category === "SIGNUP") return /sign.?up|register|account creation/.test(searchableCategory);
+  return category === "OTHER" && !matchesKnownCategory;
+}
+
+export function MixedOfferCatalog({
+  search,
+  onSearchChange,
+  minimumReward,
+  onMinimumRewardChange,
+  category,
+  onCategoryChange,
+  additionalOfferCount,
+  additionalOffersLoading,
+}: MixedOfferCatalogProps) {
   const [groups, setGroups] = useState<OfferwallGroups>(emptyGroups);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasLoadError, setHasLoadError] = useState(false);
   const [wallet, setWallet] = useState<WalletSnapshot | null>(null);
   const [walletUnavailable, setWalletUnavailable] = useState(false);
-  const [search, setSearch] = useState("");
-  const [minimumReward, setMinimumReward] = useState("");
   const [activeWall, setActiveWall] = useState<MixedOffer | null>(null);
   const [ggPage, setGgPage] = useState(1);
   const [ggPages, setGgPages] = useState(1);
@@ -384,9 +419,11 @@ export function MixedOfferCatalog() {
       const matchesMinimumReward =
         !hasMinimumReward ||
         (offer.rewardUsd !== null && Number(offer.rewardUsd) >= minReward);
-      return matchesSearch && matchesMinimumReward;
+      return matchesSearch && matchesMinimumReward && matchesCategory(offer, category);
     });
-  }, [minimumReward, mixedOffers, search]);
+  }, [category, minimumReward, mixedOffers, search]);
+  const totalVisibleOffers = visibleOffers.length + additionalOfferCount;
+  const offerCountLoading = loading || additionalOffersLoading;
 
   const loadMoreOffers = useCallback(async () => {
     setLoadingMore(true);
@@ -438,7 +475,7 @@ export function MixedOfferCatalog() {
       <div className="mixed-offer-controls">
         <div className="mixed-offer-filter-heading">
           <span className="mixed-offer-filter-icon"><SlidersHorizontal aria-hidden="true" size={17} /></span>
-          <span><strong>Find an offer</strong><small>Search or set a minimum reward</small></span>
+          <span><strong>Find an offer</strong><small>Filter by category, search, or minimum reward</small></span>
         </div>
         <label className="mixed-offer-search">
           <span className="sr-only">Search all offers</span>
@@ -446,7 +483,7 @@ export function MixedOfferCatalog() {
           <Input
             type="search"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search offers"
           />
         </label>
@@ -459,23 +496,40 @@ export function MixedOfferCatalog() {
               min="0"
               step="0.01"
               value={minimumReward}
-              onChange={(event) => setMinimumReward(event.target.value)}
+              onChange={(event) => onMinimumRewardChange(event.target.value)}
               placeholder="Any amount"
             />
             <span className="mixed-offer-currency">USD</span>
           </span>
         </label>
+        <label className="mixed-offer-category">
+          <span>Category</span>
+          <Select value={category} onValueChange={onCategoryChange}>
+            <SelectTrigger aria-label="Offer category filter" className="mixed-offer-category-trigger">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="All">All categories</SelectItem>
+              <SelectItem value="GAME">Games</SelectItem>
+              <SelectItem value="SURVEY">Surveys</SelectItem>
+              <SelectItem value="APP">Apps</SelectItem>
+              <SelectItem value="SIGNUP">Sign-ups</SelectItem>
+              <SelectItem value="OTHER">Other</SelectItem>
+            </SelectContent>
+          </Select>
+        </label>
         <div className="mixed-offer-actions">
           <span className="mixed-offer-count" aria-live="polite">
-            <strong>{loading ? "…" : visibleOffers.length}</strong>
-            <span>{loading ? "Loading" : visibleOffers.length === 1 ? "offer found" : "offers found"}</span>
+            <strong>{offerCountLoading ? "…" : totalVisibleOffers}</strong>
+            <span>{offerCountLoading ? "Loading" : totalVisibleOffers === 1 ? "offer found" : "offers found"}</span>
           </span>
-          {(search || minimumReward) && (
+          {(search || minimumReward || category !== "All") && (
             <button
               className="mixed-offer-clear"
               onClick={() => {
-                setSearch("");
-                setMinimumReward("");
+                onSearchChange("");
+                onMinimumRewardChange("");
+                onCategoryChange("All");
               }}
               type="button"
             >
@@ -612,8 +666,20 @@ export function MixedOfferCatalog() {
       ) : (
         <div className="offerwall-gg-empty">
           <Sparkles aria-hidden="true" />
-          <strong>{mixedOffers.length ? "No matching offers" : "No offers available right now"}</strong>
-          <span>{mixedOffers.length ? "Try a different search or reward filter." : "Check back later for new offers."}</span>
+          <strong>
+            {mixedOffers.length
+              ? "No matching partner offers"
+              : additionalOfferCount
+                ? "No partner offers available right now"
+                : "No offers available right now"}
+          </strong>
+          <span>
+            {mixedOffers.length
+              ? "Try a different search or reward filter."
+              : additionalOfferCount
+                ? "Matching WorkBit catalog offers are listed below."
+                : "Check back later for new offers."}
+          </span>
         </div>
       )}
 

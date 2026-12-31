@@ -1158,10 +1158,10 @@ textarea:focus,
 }
 
 /* One button style everywhere: no shadows, no alternate button palettes. */
-:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
-:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
-:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]),
-:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]) {
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop),
+:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop),
+:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop),
+:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop) {
   min-height: 42px !important;
   border: 1px solid transparent !important;
   border-radius: 12px !important;
@@ -1173,10 +1173,10 @@ textarea:focus,
   transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease !important;
 }
 
-:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
-:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
-:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover,
-:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):hover {
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):hover,
+:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):hover,
+:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):hover,
+:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):hover {
   border-color: transparent !important;
   background: linear-gradient(135deg, var(--brand-green-dark) 0%, var(--brand-green) 55%, var(--brand-orange) 125%) !important;
   box-shadow: none !important;
@@ -1184,10 +1184,10 @@ textarea:focus,
   transform: translateY(-1px);
 }
 
-:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
-:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
-:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active,
-:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(:disabled):active {
+:root body :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):active,
+:root body .app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):active,
+:root body .admin-app-content :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):active,
+:root body .auth-page :is(button, .ui-button, [type="button"], [type="submit"], [type="reset"]):not(.mobile-menu-backdrop):not(:disabled):active {
   box-shadow: none !important;
   transform: translateY(0);
 }
@@ -1252,7 +1252,7 @@ textarea:focus,
 
 /* No button or button-like control may cast a shadow in any state. */
 :root body :is(
-  button,
+  button:not(.mobile-menu-backdrop),
   .ui-button,
   .button,
   .btn,
@@ -1262,7 +1262,7 @@ textarea:focus,
   input[type="reset"]
 ),
 :root body :is(
-  button,
+  button:not(.mobile-menu-backdrop),
   .ui-button,
   .button,
   .btn,
@@ -1272,7 +1272,7 @@ textarea:focus,
   input[type="reset"]
 ):hover,
 :root body :is(
-  button,
+  button:not(.mobile-menu-backdrop),
   .ui-button,
   .button,
   .btn,
@@ -1703,7 +1703,7 @@ textarea:focus,
   input[type="button"],
   input[type="submit"],
   input[type="reset"]
-) {
+):not(.mobile-menu-backdrop) {
   background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
@@ -1717,7 +1717,7 @@ textarea:focus,
   input[type="button"],
   input[type="submit"],
   input[type="reset"]
-):not(:disabled):hover,
+):not(.mobile-menu-backdrop):not(:disabled):hover,
 :root body :is(
   button,
   .ui-button,
@@ -1726,7 +1726,7 @@ textarea:focus,
   input[type="button"],
   input[type="submit"],
   input[type="reset"]
-):not(:disabled):focus,
+):not(.mobile-menu-backdrop):not(:disabled):focus,
 :root body :is(
   button,
   .ui-button,
@@ -1735,7 +1735,7 @@ textarea:focus,
   input[type="button"],
   input[type="submit"],
   input[type="reset"]
-):not(:disabled):active {
+):not(.mobile-menu-backdrop):not(:disabled):active {
   background: #fb5607 !important;
   background-image: none !important;
   color: #fff !important;
@@ -2687,3 +2687,31 @@ html,
 }
 
 /* Responsive landing typography scale. */
+
+@media (max-width: 800px) {
+  #workbit-app .app-shell > button.mobile-menu-toggle,
+  #workbit-app .app-shell > button.mobile-menu-toggle:not(:disabled):hover,
+  #workbit-app .app-shell > button.mobile-menu-toggle:not(:disabled):focus,
+  #workbit-app .app-shell > button.mobile-menu-toggle:not(:disabled):active {
+    border: 1px solid rgb(251 86 7 / 18%) !important;
+    background: rgb(251 86 7 / 12%) !important;
+    background-image: none !important;
+    color: #e94d00 !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transform: none !important;
+  }
+
+  #workbit-app .app-shell > button.mobile-menu-backdrop,
+  #workbit-app .app-shell > button.mobile-menu-backdrop:not(:disabled):hover,
+  #workbit-app .app-shell > button.mobile-menu-backdrop:not(:disabled):focus,
+  #workbit-app .app-shell > button.mobile-menu-backdrop:not(:disabled):active {
+    border: 0 !important;
+    background: rgb(251 86 7 / 14%) !important;
+    background-image: none !important;
+    color: transparent !important;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transform: none !important;
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
 import {
@@ -28,6 +29,7 @@ import {
 } from "lucide-react";
 import { AAdsBannerPlacement } from "./ads/providers/a-ads/banner";
 import { ApiError, api } from "../lib/api";
+import { useSiteContent } from "./site-content-provider";
 import { formatUsd } from "../lib/utils";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Badge } from "./ui/badge";
@@ -35,6 +37,7 @@ import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Skeleton } from "./ui/skeleton";
+import type { SiteContent } from "../lib/site-content";
 
 type LandingOffer = {
   id: string;
@@ -116,15 +119,17 @@ function formatCompactNumber(value: number, maximumFractionDigits = 1): string {
 }
 
 const steps = [
-  { number: "01", title: "Choose an offer", copy: "Explore opportunities available for your country and device.", icon: Smartphone },
-  { number: "02", title: "Complete the task", copy: "Follow the offer requirements and complete the activity.", icon: Check },
-  { number: "03", title: "Get verified", copy: "The provider confirms the conversion before WorkBit records a reward.", icon: ShieldCheck },
-  { number: "04", title: "Track your reward", copy: "See pending and available amounts in your account ledger.", icon: Gift },
+  { number: "01", icon: Smartphone },
+  { number: "02", icon: Check },
+  { number: "03", icon: ShieldCheck },
+  { number: "04", icon: Gift },
 ];
 
 const packageIcons = [Gem, Star, Crown, Crown, Rocket, Gem];
 
 export function LandingPage() {
+  const { content: siteContent, error: siteContentError } = useSiteContent();
+  const sections = siteContent.sections;
   const [catalogOffers, setCatalogOffers] = useState<LandingOffer[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState("");
@@ -348,8 +353,14 @@ export function LandingPage() {
     if (key === "registered_users") {
       return formatCompactNumber(publicStats.registered_users);
     }
-    if (key === "user_rating") return "—";
-    return "—";
+    if (key === "user_rating") return sections.stats.rating_value;
+    return sections.stats.trust_value;
+  }
+
+  function statLabel(key: (typeof publicStatItems)[number]["key"]): string {
+    if (key === "registered_users") return sections.stats.registered_users_label;
+    if (key === "user_rating") return sections.stats.rating_label;
+    return sections.stats.trust_label;
   }
 
   function formatDuration(days: number): string {
@@ -391,26 +402,32 @@ export function LandingPage() {
   }
 
   return (
-    <main id="top" className="min-h-screen overflow-x-clip bg-white text-[#292d31]">
-      <header id="landing-header" className="sticky top-0 z-50 h-20 w-full border-b border-[#f3ece7] bg-white/95 shadow-md backdrop-blur-md">
+    <main id="top" className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#292d31]">
+      <header id="landing-header" style={{ order: 0 }} className="sticky top-0 z-50 h-20 w-full border-b border-[#f3ece7] bg-white/95 shadow-md backdrop-blur-md">
         <div className="mx-auto flex h-full w-full max-w-[1248px] items-center justify-between px-6">
           <Link className="inline-flex shrink-0 items-center gap-2 font-extrabold tracking-tight text-[#292d31]" href="/" aria-label="WorkBit home">
-            <i className="grid size-8 place-items-center rounded-lg bg-[#ff7100] text-sm not-italic text-white">W</i>
-            <span className="text-xl">WorkBit</span>
+            {siteContent.brand.header_logo_url ? (
+              <Image className="h-10 w-auto max-w-[180px] object-contain" src={siteContent.brand.header_logo_url} alt={siteContent.brand.site_name} width={180} height={48} unoptimized />
+            ) : (
+              <>
+                <i className="grid size-8 place-items-center rounded-lg bg-[#ff7100] text-sm not-italic text-white">W</i>
+                <span className="text-xl">{siteContent.brand.site_name}</span>
+              </>
+            )}
           </Link>
           <nav id="landing-navigation" className="hidden items-center gap-8 text-sm font-semibold md:flex" aria-label="Main navigation">
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={(event) => navigateToSection(event, "top")}>Home</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={(event) => navigateToSection(event, "offers")}>Offers</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works")}>How it works</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={(event) => navigateToSection(event, "faq")}>FAQ</a>
-            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={(event) => navigateToSection(event, "tutorials")}>Tutorials</a>
+            <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={(event) => navigateToSection(event, "top")}>{siteContent.header.home_label}</a>
+            {sections.offers_faq.visible && <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={(event) => navigateToSection(event, "offers")}>{siteContent.header.offers_label}</a>}
+            {sections.how_it_works.visible && <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works")}>{siteContent.header.how_it_works_label}</a>}
+            {sections.offers_faq.visible && <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={(event) => navigateToSection(event, "faq")}>{siteContent.header.faq_label}</a>}
+            {sections.tutorials.visible && <a className="py-2 text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={(event) => navigateToSection(event, "tutorials")}>{siteContent.header.tutorials_label}</a>}
           </nav>
           <div className="hidden items-center gap-2 md:flex">
-            <Button variant="outline" asChild><Link href="/login">Login</Link></Button>
-            <Button asChild><Link href="/register">Register <ArrowUpRight size={15} /></Link></Button>
+            <Button variant="outline" asChild><Link href="/login">{siteContent.header.login_label}</Link></Button>
+            <Button asChild><Link href="/register">{siteContent.header.register_label} <ArrowUpRight size={15} /></Link></Button>
           </div>
           <Button
-            className="md:hidden"
+            className="landing-mobile-menu-toggle md:hidden"
             variant="ghost"
             size="icon"
             type="button"
@@ -426,9 +443,15 @@ export function LandingPage() {
           </Button>
         </div>
       </header>
+      {siteContentError && (
+        <Alert className="mx-auto mt-3 w-[calc(100%-3rem)] max-w-[1248px]" variant="destructive" role="status">
+          <AlertDescription>Using the saved default page content because site settings could not be loaded: {siteContentError}</AlertDescription>
+        </Alert>
+      )}
       {mobileMenuVisible && (
         <div
           id="landing-mobile-navigation"
+          style={{ order: 0 }}
           className={`landing-mobile-menu fixed inset-0 z-[60] flex h-dvh w-screen flex-col bg-white px-6 pb-6 md:hidden ${mobileMenuOpen ? "" : "is-closing"}`}
           role="dialog"
           aria-modal="true"
@@ -439,62 +462,80 @@ export function LandingPage() {
         >
           <div className="flex h-20 shrink-0 items-center justify-between">
             <Link className="inline-flex items-center gap-2 font-extrabold tracking-tight text-[#292d31]" href="/" aria-label="WorkBit home" onClick={() => setMobileMenuOpen(false)}>
-              <i className="grid size-8 place-items-center rounded-lg bg-[#ff7100] text-sm not-italic text-white">W</i>
-              <span className="text-xl">WorkBit</span>
+              {siteContent.brand.header_logo_url ? (
+                <Image className="h-10 w-auto max-w-[180px] object-contain" src={siteContent.brand.header_logo_url} alt={siteContent.brand.site_name} width={180} height={48} unoptimized />
+              ) : (
+                <>
+                  <i className="grid size-8 place-items-center rounded-lg bg-[#ff7100] text-sm not-italic text-white">W</i>
+                  <span className="text-xl">{siteContent.brand.site_name}</span>
+                </>
+              )}
             </Link>
             <Button variant="ghost" size="icon" type="button" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)}>
               <X size={21} aria-hidden="true" />
             </Button>
           </div>
           <nav className="mt-10 flex flex-col" aria-label="Main navigation">
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={(event) => navigateToSection(event, "top", true)}>Home</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={(event) => navigateToSection(event, "offers", true)}>Offers</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works", true)}>How it works</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={(event) => navigateToSection(event, "faq", true)}>FAQ</a>
-            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={(event) => navigateToSection(event, "tutorials", true)}>Tutorials</a>
+            <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#top" onClick={(event) => navigateToSection(event, "top", true)}>{siteContent.header.home_label}</a>
+            {sections.offers_faq.visible && <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#offers" onClick={(event) => navigateToSection(event, "offers", true)}>{siteContent.header.offers_label}</a>}
+            {sections.how_it_works.visible && <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works", true)}>{siteContent.header.how_it_works_label}</a>}
+            {sections.offers_faq.visible && <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#faq" onClick={(event) => navigateToSection(event, "faq", true)}>{siteContent.header.faq_label}</a>}
+            {sections.tutorials.visible && <a className="border-b border-[#f3ece7] py-4 text-xl font-semibold text-[#34383c] no-underline hover:text-[#f26500]" href="#tutorials" onClick={(event) => navigateToSection(event, "tutorials", true)}>{siteContent.header.tutorials_label}</a>}
           </nav>
           <div className="mt-auto grid grid-cols-2 gap-3">
-            <Button variant="outline" asChild><Link href="/login" onClick={() => setMobileMenuOpen(false)}>Login</Link></Button>
-            <Button asChild><Link href="/register" onClick={() => setMobileMenuOpen(false)}>Register <ArrowUpRight size={15} /></Link></Button>
+            <Button variant="outline" asChild><Link href="/login" onClick={() => setMobileMenuOpen(false)}>{siteContent.header.login_label}</Link></Button>
+            <Button asChild><Link href="/register" onClick={() => setMobileMenuOpen(false)}>{siteContent.header.register_label} <ArrowUpRight size={15} /></Link></Button>
           </div>
         </div>
       )}
 
-      <section className="relative mx-auto grid min-h-[570px] w-full max-w-[1248px] grid-cols-1 items-center gap-8 overflow-hidden bg-[radial-gradient(ellipse_at_76%_48%,rgba(255,229,199,0.58),transparent_36%)] px-6 py-16 sm:py-20 md:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] md:gap-7 max-[700px]:grid-cols-1">
+      <section
+        style={{ order: sections.hero.sort_order, display: sections.hero.visible ? undefined : "none" }}
+        className="relative mx-auto grid min-h-[570px] w-full max-w-[1248px] grid-cols-1 items-center gap-8 overflow-hidden bg-[radial-gradient(ellipse_at_76%_48%,rgba(255,229,199,0.58),transparent_36%)] px-6 py-16 sm:py-20 md:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] md:gap-7 max-[700px]:grid-cols-1"
+      >
         <div className="relative z-10 max-w-[620px] motion-safe:animate-fade-up motion-reduce:animate-none">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff0e4] px-3 py-2 text-[11px] font-extrabold tracking-wide text-[#f26500]">
-            A SMART WAY TO EARN <ArrowUpRight size={14} aria-hidden="true" />
+            {sections.hero.badge} <ArrowUpRight size={14} aria-hidden="true" />
           </span>
           <h1 className="my-6 max-w-[680px] text-[clamp(2.5rem,4.8vw,4.5rem)] font-extrabold leading-[.9] tracking-[-.05em] text-[#2c3034] max-[620px]:text-[clamp(1.875rem,9.6vw,2.5rem)]">
-            Make your<br />
-            <span className="landing-hero-second-line">next task<br className="landing-hero-mobile-break" />{" "}
-              <span className="relative inline-block italic text-[#ff6b00] after:absolute after:inset-x-0 after:-bottom-2 after:h-1.5 after:-rotate-2 after:rounded-full after:bg-gradient-to-r after:from-[#ff6b00] after:to-[#ff9a37] after:content-['']">count.</span>
+            {sections.hero.title_line_one}<br />
+            <span className="landing-hero-second-line">{sections.hero.title_line_two}<br className="landing-hero-mobile-break" />{" "}
+              <span className="relative inline-block italic text-[#ff6b00] after:absolute after:inset-x-0 after:-bottom-2 after:h-1.5 after:-rotate-2 after:rounded-full after:bg-gradient-to-r after:from-[#ff6b00] after:to-[#ff9a37] after:content-['']">{sections.hero.title_highlight}</span>
             </span>
           </h1>
           <p className="m-0 max-w-[620px] text-base leading-[1.65] text-[#667078]">
-            Start for free and discover flexible offers, from app tasks to surveys. Complete eligible tasks and track provider-verified rewards.
+            {sections.hero.description}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3.5 max-[380px]:flex-col max-[380px]:items-stretch">
             <Button className="min-h-12 min-w-[180px] rounded-full bg-gradient-to-r from-[#ff7100] to-[#ff8a00] px-6 text-base font-bold shadow-[0_10px_24px_rgba(255,111,0,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(255,111,0,0.3)]" asChild>
-              <Link href="/register">Get Started <ArrowUpRight size={16} /></Link>
+              <Link href={sections.hero.primary_button_url}>{sections.hero.primary_button_label} <ArrowUpRight size={16} /></Link>
             </Button>
             <Button className="min-h-12 min-w-[180px] rounded-full border border-[#f1e6de] bg-white/90 px-6 text-base font-bold text-[#303438] shadow-[0_8px_20px_rgba(55,40,30,0.07)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white" variant="outline" asChild>
-              <Link href="/offers"><Gamepad2 size={16} className="text-[#f36b00]" />Explore Offers</Link>
+              <Link href={sections.hero.secondary_button_url}><Gamepad2 size={16} className="text-[#f36b00]" />{sections.hero.secondary_button_label}</Link>
             </Button>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-y-2 text-xs font-semibold text-[#6a7278] sm:text-sm">
-            <span className="inline-flex items-center gap-1.5 pr-3"><Check size={13} className="text-[#ff7100]" />No purchase required</span>
-            <span className="inline-flex items-center gap-1.5 border-l border-[#ff8a00] px-3"><ShieldCheck size={13} className="text-[#ff7100]" />Provider verified</span>
-            <span className="inline-flex items-center gap-1.5 border-l border-[#ff8a00] pl-3"><WalletCards size={13} className="text-[#ff7100]" />Track every reward</span>
+            {sections.hero.trust_points.map((point, index) => {
+              const Icon = [Check, ShieldCheck, WalletCards][index];
+              return (
+                <span className={`inline-flex items-center gap-1.5 ${index === 0 ? "pr-3" : index === 2 ? "border-l border-[#ff8a00] pl-3" : "border-l border-[#ff8a00] px-3"}`} key={`${index}-${point}`}>
+                  <Icon size={13} className="text-[#ff7100]" />{point}
+                </span>
+              );
+            })}
           </div>
         </div>
 
         <span aria-hidden="true" className="pointer-events-none absolute left-[25%] top-0 h-[72px] w-[92px] bg-[radial-gradient(circle,#f8cdbb_3.5px,transparent_4px)] bg-[length:22px_22px] opacity-60" />
         <span aria-hidden="true" className="pointer-events-none absolute right-0 top-[44%] hidden h-[72px] w-[92px] bg-[radial-gradient(circle,#f8cdbb_3.5px,transparent_4px)] bg-[length:22px_22px] opacity-60 md:block" />
-        <div
+        {siteContent.brand.hero_image_url ? (
+          <div className="relative z-0 flex h-[420px] w-full items-center justify-center md:h-[490px] max-[620px]:h-[390px]">
+            <Image className="h-full w-full object-contain" src={siteContent.brand.hero_image_url} alt={siteContent.brand.hero_image_alt} width={760} height={640} unoptimized />
+          </div>
+        ) : <div
           className="relative z-0 h-[420px] w-full motion-safe:animate-fade-up motion-reduce:animate-none md:h-[490px] max-[700px]:mt-3 max-[620px]:h-[390px]"
           role="img"
-          aria-label="WorkBitBD sample dashboard on a smartphone with a wallet and reward cards. Sample illustration only."
+          aria-label={siteContent.brand.hero_image_alt}
         >
           <div aria-hidden="true" className="absolute inset-[7%_-3%_8%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,149,51,0.28),rgba(255,221,186,0.2)_42%,transparent_72%)] blur-2xl" />
           <div aria-hidden="true" className="absolute bottom-[3%] left-[5%] z-[1] h-[48px] w-[91%] rounded-[50%] border border-[#ffd5a1] bg-gradient-to-b from-white via-[#fff8f1] to-[#ffe5ca] shadow-[0_15px_24px_-9px_rgba(200,88,12,0.42)]" />
@@ -562,35 +603,38 @@ export function LandingPage() {
           <div className="absolute bottom-[17%] right-[-4%] z-[6] flex min-h-[58px] items-center gap-2 rounded-[15px] border border-white/80 bg-white/90 px-3 py-2 text-[#f36b00] shadow-[0_12px_28px_rgba(100,58,25,0.12)] backdrop-blur-md motion-safe:animate-float motion-safe:[animation-delay:1.5s]">
             <Gift size={32} /><strong className="text-xs text-[#303438] sm:text-sm">Get Rewards</strong>
           </div>
-        </div>
+        </div>}
       </section>
 
-      <section className="mx-auto my-16 w-[calc(100%-3rem)] max-w-[960px] rounded-full border border-white/90 bg-white/75 px-5 py-4 shadow-[0_14px_42px_rgba(74,49,32,0.1)] backdrop-blur-xl max-[620px]:w-[calc(100%-2rem)] max-[620px]:rounded-3xl">
+      <section
+        style={{ order: sections.stats.sort_order, display: sections.stats.visible ? undefined : "none" }}
+        className="mx-auto my-16 w-[calc(100%-3rem)] max-w-[960px] rounded-full border border-white/90 bg-white/75 px-5 py-4 shadow-[0_14px_42px_rgba(74,49,32,0.1)] backdrop-blur-xl max-[620px]:w-[calc(100%-2rem)] max-[620px]:rounded-3xl"
+      >
         <div className="mt-0 grid grid-cols-3 max-[620px]:grid-cols-1">
           {statsError ? (
             <p className="col-span-full m-0 py-4 text-center text-sm text-red-600" role="status">{statsError}</p>
           ) : publicStats ? (
-            publicStatItems.map(({ key, label, icon: Icon }) => (
+            publicStatItems.map(({ key, icon: Icon }) => (
               <Card className="mt-0 flex min-h-[72px] items-center border-0 border-r border-[#eadfd8] bg-transparent px-6 py-1 shadow-none last:border-r-0 max-[620px]:min-h-[68px] max-[620px]:border-r-0 max-[620px]:border-b max-[620px]:px-2 max-[620px]:last:border-b-0" key={key}>
                 <div className="flex min-w-0 items-start gap-2">
                   <Icon className="mt-0.5 size-8 shrink-0 text-[#ff7100]" strokeWidth={2} aria-hidden="true" />
                   <div className="flex min-w-0 flex-col gap-1">
                     <strong className={`min-w-0 leading-tight text-[#303438] ${key === "trust" ? "text-base sm:text-lg" : "text-xl sm:text-2xl"}`}>
-                      {key === "registered_users" ? formatStat(key) : key === "user_rating" ? "Not published" : "Provider verified"}
+                      {formatStat(key)}
                     </strong>
-                    <span className="text-sm text-[#747b80]">{label}</span>
+                    <span className="text-sm text-[#747b80]">{statLabel(key)}</span>
                   </div>
                 </div>
               </Card>
             ))
           ) : (
-            publicStatItems.map(({ key, label }) => (
+            publicStatItems.map(({ key }) => (
               <Card className="mt-0 flex min-h-[72px] items-center border-0 border-r border-[#eadfd8] bg-transparent px-6 py-1 shadow-none last:border-r-0 max-[620px]:min-h-[68px] max-[620px]:border-r-0 max-[620px]:border-b max-[620px]:px-2 max-[620px]:last:border-b-0" key={key} aria-hidden="true">
                 <div className="flex items-start gap-2">
                   <Skeleton className="mt-0.5 size-8 shrink-0 rounded-full" />
                   <div className="flex min-w-0 flex-col gap-1">
                     <Skeleton className="h-5 w-14" />
-                    <span className="text-sm text-[#747b80]">{label}</span>
+                    <span className="text-sm text-[#747b80]">{statLabel(key)}</span>
                   </div>
                 </div>
               </Card>
@@ -599,15 +643,19 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="w-full border-y border-[#f4e3d6] bg-[radial-gradient(ellipse_at_top_right,rgba(255,229,207,0.35),transparent_42%),linear-gradient(135deg,#fffdfb_0%,#fffbf7_100%)] py-16 sm:py-20" id="earning-packages">
+      <section
+        style={{ order: sections.packages.sort_order, display: sections.packages.visible ? undefined : "none" }}
+        className="w-full border-y border-[#f4e3d6] bg-[radial-gradient(ellipse_at_top_right,rgba(255,229,207,0.35),transparent_42%),linear-gradient(135deg,#fffdfb_0%,#fffbf7_100%)] py-16 sm:py-20"
+        id="earning-packages"
+      >
         <div className="mx-auto w-full max-w-[1248px] px-5 sm:px-8">
           <div className="mb-5 flex items-end justify-between gap-5 max-[620px]:items-start max-[620px]:flex-col">
           <div className="max-w-[680px]">
-            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">CHOOSE YOUR ACCESS</span>
-            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">Optional Packages</h2>
-            <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">Packages are optional. Offers and earnings depend on eligibility and provider confirmation.</p>
+            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">{sections.packages.eyebrow}</span>
+            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">{sections.packages.title}</h2>
+            <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">{sections.packages.description}</p>
           </div>
-          <Link className="shrink-0 text-xs font-bold text-[#ef6800] no-underline hover:underline" href="/packages">Package details <span aria-hidden="true">→</span></Link>
+          <Link className="shrink-0 text-xs font-bold text-[#ef6800] no-underline hover:underline" href="/packages">{sections.packages.details_link_label} <span aria-hidden="true">→</span></Link>
           </div>
           {packagesLoading ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading earning packages">
@@ -666,42 +714,53 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-[1248px] px-6 py-16 sm:py-20" id="how-it-works">
+      <section
+        style={{ order: sections.how_it_works.sort_order, display: sections.how_it_works.visible ? undefined : "none" }}
+        className="mx-auto w-full max-w-[1248px] px-6 py-16 sm:py-20"
+        id="how-it-works"
+      >
         <div className="mb-8 text-center">
-          <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">SIMPLE BY DESIGN</span>
-          <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">From offer to verified reward</h2>
-          <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">Know what happens at each step, before you get started.</p>
+          <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">{sections.how_it_works.eyebrow}</span>
+          <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">{sections.how_it_works.title}</h2>
+          <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">{sections.how_it_works.description}</p>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ number, title, copy, icon: Icon }) => (
-            <Card className="min-h-[148px] rounded-xl border border-[#f1e7e0] p-4 shadow-none" key={number}>
-              <div className="flex items-center justify-between text-[#ff7100]">
-                <span className="flex size-12 shrink-0 items-center justify-center" aria-hidden="true">
-                  <Icon size={32} />
-                </span>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#ff7100] text-sm font-extrabold text-white">{number}</span>
-              </div>
-              <h3 className="mb-1 mt-2.5 text-base font-bold text-[#303438] sm:text-lg">{title}</h3>
-              <p className="m-0 text-sm leading-relaxed text-[#71797e]">{copy}</p>
-            </Card>
-          ))}
+          {sections.how_it_works.steps.map(({ title, description }, index) => {
+            const Icon = steps[index]?.icon ?? Check;
+            return (
+              <Card className="min-h-[148px] rounded-xl border border-[#f1e7e0] p-4 shadow-none" key={`${index}-${title}`}>
+                <div className="flex items-center justify-between text-[#ff7100]">
+                  <span className="flex size-12 shrink-0 items-center justify-center" aria-hidden="true">
+                    <Icon size={32} />
+                  </span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#ff7100] text-sm font-extrabold text-white">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mb-1 mt-2.5 text-base font-bold text-[#303438] sm:text-lg">{title}</h3>
+                <p className="m-0 text-sm leading-relaxed text-[#71797e]">{description}</p>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
-      <section className="w-full bg-[#fff8f2] py-16 sm:py-20" id="faq">
+      <section
+        style={{ order: sections.offers_faq.sort_order, display: sections.offers_faq.visible ? undefined : "none" }}
+        className="w-full bg-[#fff8f2] py-16 sm:py-20"
+        id="faq"
+      >
         <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-6 px-6 lg:grid-cols-2">
         <Card id="offers" className="relative flex min-h-[205px] items-center overflow-hidden rounded-[17px] border border-[#f5e4d7] bg-gradient-to-r from-[#fff0e2] via-[#fff8f1] to-white p-[22px] shadow-none">
           <div className="relative z-10 ml-auto w-2/3 max-[480px]:ml-0 max-[480px]:w-full">
-            <span className="inline-flex rounded-full bg-white/70 px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">MORE WAYS TO EARN</span>
-            <h2 className="mb-1 mt-2 text-[clamp(1.4rem,2.5vw,1.875rem)] font-bold leading-tight tracking-tight text-[#303438]">Offers to explore</h2>
-            <p className="mb-3 mt-0 text-sm leading-relaxed text-[#70787d]">Find eligible tasks for your country and device, then track verified rewards in one place.</p>
+            <span className="inline-flex rounded-full bg-white/70 px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">{sections.offers_faq.offers_eyebrow}</span>
+            <h2 className="mb-1 mt-2 text-[clamp(1.4rem,2.5vw,1.875rem)] font-bold leading-tight tracking-tight text-[#303438]">{sections.offers_faq.offers_title}</h2>
+            <p className="mb-3 mt-0 text-sm leading-relaxed text-[#70787d]">{sections.offers_faq.offers_description}</p>
             <Button variant="outline" className="min-h-[30px] rounded-full border-white bg-white px-3 text-[11px] text-[#e96700]" asChild>
-              <Link href="/offers">Explore all offers <ArrowUpRight size={14} /></Link>
+              <Link href="/offers">{sections.offers_faq.offers_button_label} <ArrowUpRight size={14} /></Link>
             </Button>
             <div className="mt-3 flex flex-wrap gap-3 text-[10px] text-[#737b80]">
-              <Link className="inline-flex items-center gap-1 text-[#737b80] no-underline" href="/offers"><Smartphone size={18} className="text-[#ff7100]" />Apps</Link>
-              <Link className="inline-flex items-center gap-1 text-[#737b80] no-underline" href="/offers"><Gamepad2 size={18} className="text-[#ff7100]" />Games</Link>
-              <Link className="inline-flex items-center gap-1 text-[#737b80] no-underline" href="/offers"><Smile size={18} className="text-[#ff7100]" />Surveys</Link>
+              <Link className="inline-flex items-center gap-1 text-[#737b80] no-underline" href="/offers"><Smartphone size={18} className="text-[#ff7100]" />{sections.offers_faq.apps_label}</Link>
+              <Link className="inline-flex items-center gap-1 text-[#737b80] no-underline" href="/offers"><Gamepad2 size={18} className="text-[#ff7100]" />{sections.offers_faq.games_label}</Link>
+              <Link className="inline-flex items-center gap-1 text-[#737b80] no-underline" href="/offers"><Smile size={18} className="text-[#ff7100]" />{sections.offers_faq.surveys_label}</Link>
             </div>
           </div>
           <div aria-hidden="true" className="absolute bottom-3 left-[8%] flex size-[104px] rotate-[-5deg] items-center justify-center text-[#ff7100] max-[480px]:hidden">
@@ -711,46 +770,31 @@ export function LandingPage() {
         </Card>
         <div className="min-w-0">
           <div className="mb-3">
-            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">FREQUENTLY ASKED QUESTIONS</span>
-            <h2 className="mb-0 mt-2 max-w-[400px] text-[clamp(1.4rem,2.4vw,1.875rem)] font-bold leading-tight tracking-tight text-[#303438]">Know what is pending. Know what is available.</h2>
+            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">{sections.offers_faq.faq_eyebrow}</span>
+            <h2 className="mb-0 mt-2 max-w-[400px] text-[clamp(1.4rem,2.4vw,1.875rem)] font-bold leading-tight tracking-tight text-[#303438]">{sections.offers_faq.faq_title}</h2>
           </div>
           <Accordion className="flex flex-col gap-0" type="single" collapsible>
-            <AccordionItem className="border-0 border-b border-[#eee8e3] px-3" value="reward">
-              <AccordionTrigger className="min-h-[42px] rounded-none border-0 bg-transparent py-3 text-left text-sm font-semibold text-[#464c50] shadow-none hover:bg-transparent sm:text-base">When does a reward appear?</AccordionTrigger>
-              <AccordionContent className="pb-2 text-sm leading-relaxed text-[#737b80]">After a provider reports a conversion and it passes server-side validation, WorkBit records the reward decision. Some rewards may remain pending.</AccordionContent>
-            </AccordionItem>
-            <AccordionItem className="border-0 border-b border-[#eee8e3] px-3" value="eligibility">
-              <AccordionTrigger className="min-h-[42px] rounded-none border-0 bg-transparent py-3 text-left text-sm font-semibold text-[#464c50] shadow-none hover:bg-transparent sm:text-base">Can every offer be completed?</AccordionTrigger>
-              <AccordionContent className="pb-2 text-sm leading-relaxed text-[#737b80]">Availability and requirements vary by provider, country, and device. Review the offer details before starting.</AccordionContent>
-            </AccordionItem>
-            <AccordionItem className="border-0 border-b border-[#eee8e3] px-3" value="payment">
-              <AccordionTrigger className="min-h-[42px] rounded-none border-0 bg-transparent py-3 text-left text-sm font-semibold text-[#464c50] shadow-none hover:bg-transparent sm:text-base">Does completing a task guarantee payment?</AccordionTrigger>
-              <AccordionContent className="pb-2 text-sm leading-relaxed text-[#737b80]">No. The provider must confirm the conversion and the reward must satisfy the applicable policy.</AccordionContent>
-            </AccordionItem>
-            <AccordionItem className="border-0 border-b border-[#eee8e3] px-3" value="package">
-              <AccordionTrigger className="min-h-[42px] rounded-none border-0 bg-transparent py-3 text-left text-sm font-semibold text-[#464c50] shadow-none hover:bg-transparent sm:text-base">Do I need to buy a package to start?</AccordionTrigger>
-              <AccordionContent className="pb-2 text-sm leading-relaxed text-[#737b80]">No. You can explore and complete eligible provider offers without purchasing a package. Packages are optional.</AccordionContent>
-            </AccordionItem>
-            <AccordionItem className="border-0 border-b border-[#eee8e3] px-3" value="activity">
-              <AccordionTrigger className="min-h-[42px] rounded-none border-0 bg-transparent py-3 text-left text-sm font-semibold text-[#464c50] shadow-none hover:bg-transparent sm:text-base">Where can I see reward activity?</AccordionTrigger>
-              <AccordionContent className="pb-2 text-sm leading-relaxed text-[#737b80]">Sign in to view wallet balances, reward decisions, and ledger transactions associated with your account.</AccordionContent>
-            </AccordionItem>
+            {sections.offers_faq.faq_items.map((item, index) => (
+              <AccordionItem className="border-0 border-b border-[#eee8e3] px-3" key={`faq-${index}`} value={`faq-${index}`}>
+                <AccordionTrigger className="min-h-[42px] rounded-none border-0 bg-transparent py-3 text-left text-sm font-semibold text-[#464c50] shadow-none hover:bg-transparent sm:text-base">{item.question}</AccordionTrigger>
+                <AccordionContent className="pb-2 text-sm leading-relaxed text-[#737b80]">{item.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
           </Accordion>
         </div>
         </div>
       </section>
 
-      <AAdsBannerPlacement />
+      <div style={{ order: sections.catalog.sort_order, display: sections.catalog.visible ? undefined : "none" }}>
+        <AAdsBannerPlacement />
 
       <section id="live-offer-catalog" className="mx-auto w-full max-w-[1248px] px-6 py-16 sm:py-20">
         <div className="mb-5 flex items-end justify-between gap-5 max-[620px]:items-start max-[620px]:flex-col">
           <div>
-            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">LIVE FROM THE CATALOG</span>
-            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">Offers to explore</h2>
+            <span className="inline-flex rounded-full bg-[#fff0e4] px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">{sections.catalog.eyebrow}</span>
+            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">{sections.catalog.title}</h2>
             <p className="m-0 text-[13px] leading-relaxed text-[#747b80]">
-              {catalogAccess === "guest"
-                ? "Explore our offerwall partners. Sign in to see offers available to you."
-                : "Live offers from enabled providers, tailored to your account and country."}
+              {sections.catalog.description}
             </p>
           </div>
           {catalogAccess === "authenticated" && (
@@ -820,13 +864,18 @@ export function LandingPage() {
           </div>
         )}
       </section>
+      </div>
 
-      <section className="w-full border-t border-[#f2e5da] bg-[linear-gradient(135deg,#fffaf6_0%,#fff4e9_100%)] py-16 sm:py-20" id="tutorials">
+      <section
+        style={{ order: sections.tutorials.sort_order, display: sections.tutorials.visible ? undefined : "none" }}
+        className="w-full border-t border-[#f2e5da] bg-[linear-gradient(135deg,#fffaf6_0%,#fff4e9_100%)] py-16 sm:py-20"
+        id="tutorials"
+      >
         <div className="mx-auto w-full max-w-[1248px] px-6">
           <div className="mb-6 text-center">
-            <span className="inline-flex rounded-full bg-white/80 px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">OUR TUTORIALS</span>
-            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">Learn how WorkBit works</h2>
-            <p className="m-0 text-sm leading-relaxed text-[#747b80]">Quick guides to help you get started and make the most of WorkBit.</p>
+            <span className="inline-flex rounded-full bg-white/80 px-3 py-1.5 text-xs font-extrabold tracking-wide text-[#f26500]">{sections.tutorials.eyebrow}</span>
+            <h2 className="mb-1 mt-2 text-[clamp(1.875rem,3.2vw,2.625rem)] font-bold leading-tight tracking-tight text-[#303438]">{sections.tutorials.title}</h2>
+            <p className="m-0 text-sm leading-relaxed text-[#747b80]">{sections.tutorials.description}</p>
           </div>
           {tutorialVideosError ? (
             <p className="m-0 text-center text-sm text-red-700" role="alert">{tutorialVideosError}</p>
@@ -850,15 +899,24 @@ export function LandingPage() {
         </div>
       </section>
 
-      <footer className="w-full border-t border-[#f2e5da] bg-white">
+      <footer
+        style={{ order: sections.footer.sort_order, display: sections.footer.visible ? undefined : "none" }}
+        className="w-full border-t border-[#f2e5da] bg-white"
+      >
         <div className="mx-auto w-full max-w-[1248px] px-6 py-16 sm:py-20">
         <div className="grid grid-cols-1 gap-7 border-b border-[#efdfd2] pb-6 sm:grid-cols-2 lg:grid-cols-[minmax(190px,1.5fr)_repeat(3,minmax(110px,.8fr))]">
           <div>
             <Link className="inline-flex items-center gap-2 font-extrabold tracking-tight text-[#292d31] no-underline" href="/">
-              <i className="grid size-8 place-items-center rounded-lg bg-[#ff7100] text-sm not-italic text-white">W</i>
-              <span className="text-xl">WorkBit</span>
+              {siteContent.brand.footer_logo_url ? (
+                <Image className="h-10 w-auto max-w-[190px] object-contain" src={siteContent.brand.footer_logo_url} alt={siteContent.brand.site_name} width={190} height={48} unoptimized />
+              ) : (
+                <>
+                  <i className="grid size-8 place-items-center rounded-lg bg-[#ff7100] text-sm not-italic text-white">W</i>
+                  <span className="text-xl">{siteContent.brand.site_name}</span>
+                </>
+              )}
             </Link>
-            <p className="mb-3 mt-2 text-sm leading-relaxed text-[#737b80]">Work. Complete. Earn.<br />A clearer way to track provider-verified rewards.</p>
+            <p className="mb-3 mt-2 text-sm leading-relaxed text-[#737b80]">{sections.footer.tagline}<br />{sections.footer.description}</p>
             <div className="flex gap-2" aria-label="Social channels">
               <span className="grid size-7 place-items-center rounded-full border border-[#ebe8e5] text-sm" role="img" aria-label="Facebook">f</span>
               <span className="grid size-7 place-items-center rounded-full border border-[#ebe8e5] text-xs" role="img" aria-label="YouTube">▶</span>
@@ -866,29 +924,29 @@ export function LandingPage() {
             </div>
           </div>
           <div className="flex flex-col gap-3 text-base text-[#6f777d]">
-            <strong className="mb-1 text-base text-[#303438]">Explore</strong>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/offers">Browse offers</Link>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/trust">Trust center</Link>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/packages">Optional packages</Link>
-            <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works")}>How it works</a>
+            <strong className="mb-1 text-base text-[#303438]">{sections.footer.explore_heading}</strong>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/offers">{sections.footer.browse_offers_label}</Link>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/trust">{sections.footer.trust_center_label}</Link>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/packages">{sections.footer.packages_label}</Link>
+            {sections.how_it_works.visible && <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#how-it-works" onClick={(event) => navigateToSection(event, "how-it-works")}>{sections.footer.how_it_works_label}</a>}
           </div>
           <div className="flex flex-col gap-3 text-base text-[#6f777d]">
-            <strong className="mb-1 text-base text-[#303438]">Your account</strong>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/register">Create account</Link>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/login">Log in</Link>
-            <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#faq" onClick={(event) => navigateToSection(event, "faq")}>FAQs</a>
+            <strong className="mb-1 text-base text-[#303438]">{sections.footer.account_heading}</strong>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/register">{sections.footer.create_account_label}</Link>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/login">{sections.footer.login_label}</Link>
+            {sections.offers_faq.visible && <a className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="#faq" onClick={(event) => navigateToSection(event, "faq")}>{sections.footer.faq_label}</a>}
           </div>
           <div className="flex flex-col gap-3 text-base text-[#6f777d]">
-            <strong className="mb-1 text-base text-[#303438]">Policies</strong>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/terms">Terms of service</Link>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/privacy">Privacy policy</Link>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/reward-policy">Reward policy</Link>
-            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/withdrawal-policy">Withdrawal policy</Link>
+            <strong className="mb-1 text-base text-[#303438]">{sections.footer.policies_heading}</strong>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/terms">{sections.footer.terms_label}</Link>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/privacy">{sections.footer.privacy_label}</Link>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/reward-policy">{sections.footer.reward_policy_label}</Link>
+            <Link className="text-[#6f777d] no-underline hover:text-[#ef6800]" href="/withdrawal-policy">{sections.footer.withdrawal_policy_label}</Link>
           </div>
         </div>
         <div className="flex flex-wrap items-start justify-between gap-3 pt-4 text-xs leading-relaxed text-[#747b80]">
-          <small>Rewards depend on offer eligibility, provider validation, and applicable policy. No earnings are guaranteed.</small>
-          <span>© {new Date().getFullYear()} WorkBit</span>
+          <small>{sections.footer.disclaimer}</small>
+          <span>© {new Date().getFullYear()} {siteContent.brand.site_name}</span>
         </div>
         </div>
       </footer>

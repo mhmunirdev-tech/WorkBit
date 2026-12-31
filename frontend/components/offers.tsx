@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Clock3, Gamepad2, Grid2X2, Search, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock3, Gamepad2, Grid2X2, Sparkles } from "lucide-react";
 import { AdmitadCatalog } from "./ads/providers/admitad/catalog";
 import { TakeadsCatalog } from "./ads/providers/takeads/catalog";
 import { MixedOfferCatalog } from "./ads/mixed-offer-catalog";
@@ -142,7 +142,16 @@ function OffersCatalog({ sponsoredAds }: { sponsoredAds: ReactNode }) {
           <h2 id="earn-offers-title">Surveys, games & tasks</h2>
           <p className="muted">Complete eligible partner activities. WorkBit rewards require provider confirmation.</p>
         </header>
-        <MixedOfferCatalog />
+        <MixedOfferCatalog
+          search={search}
+          onSearchChange={setSearch}
+          minimumReward={minimumReward}
+          onMinimumRewardChange={setMinimumReward}
+          category={category}
+          onCategoryChange={setCategory}
+          additionalOfferCount={isDevelopment ? visibleOffers.length : 0}
+          additionalOffersLoading={isDevelopment && loading}
+        />
       </section>
       <section className="offers-category-section" id="sponsored-ads" aria-labelledby="sponsored-ads-title">
         <header className="offers-category-heading">
@@ -162,10 +171,7 @@ function OffersCatalog({ sponsoredAds }: { sponsoredAds: ReactNode }) {
             <span aria-live="polite">{loading ? "Loading offers..." : `${visibleOffers.length} ${visibleOffers.length === 1 ? "offer" : "offers"}`}</span>
           </div>
           <section className="offer-controls" aria-label="Offer filters">
-            <Label className="search-control offers-search-control"><span>Search offers</span><span className="offers-search-input"><Search aria-hidden="true" size={16} /><Input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search offers" /></span></Label>
-            <Label>Category<Select value={category} onValueChange={setCategory}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{categories.map((item) => <SelectItem key={item} value={item}>{item === "All" ? "All categories" : item[0] + item.slice(1).toLowerCase()}</SelectItem>)}</SelectContent></Select></Label>
             <Label>Device<Select value={device || "ANY"} onValueChange={(value) => setDevice(value === "ANY" ? "" : value)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="ANY">Any device</SelectItem><SelectItem value="WEB">Web</SelectItem><SelectItem value="IOS">iOS</SelectItem><SelectItem value="ANDROID">Android</SelectItem></SelectContent></Select></Label>
-            <Label>Minimum reward<Input type="number" inputMode="decimal" min="0" step="0.01" value={minimumReward} onChange={(event) => setMinimumReward(event.target.value)} placeholder="Any amount" /></Label>
             <Label>Maximum time (minutes)<Input type="number" inputMode="numeric" min="1" max="1440" step="1" value={maximumTime} onChange={(event) => setMaximumTime(event.target.value)} placeholder="Any duration" /></Label>
             <Label>Sort by<Select value={sortBy} onValueChange={setSortBy}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="featured">Featured</SelectItem><SelectItem value="reward">Highest reward</SelectItem><SelectItem value="time">Shortest time</SelectItem></SelectContent></Select></Label>
           </section>

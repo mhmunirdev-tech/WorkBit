@@ -190,6 +190,20 @@
   box-shadow: 0 1px 3px #00000014 !important;
 }
 
+#workbit-app #landing-header .landing-mobile-menu-toggle {
+  border: 1px solid rgb(251 86 7 / 14%) !important;
+  border-radius: 12px !important;
+  background: rgb(251 86 7 / 10%) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgb(251 86 7 / 8%) !important;
+  color: #e94d00 !important;
+}
+
+#workbit-app #landing-header .landing-mobile-menu-toggle:hover {
+  background: rgb(251 86 7 / 16%) !important;
+}
+
 .landing-hero-mobile-break {
   display: block;
 }
