@@ -240,7 +240,20 @@ export function AdminSiteContent() {
           />
         </label>
       </div>
-      {url ? <Image className="site-content-image-preview" src={url} alt={`${label} preview`} width={240} height={100} unoptimized /> : <span className="site-content-image-empty">No image selected</span>}
+      {url ? (
+        <span className="site-content-image-preview-frame">
+          <Image
+            className="site-content-image-preview"
+            src={url}
+            alt={`${label} preview`}
+            fill
+            sizes="240px"
+            unoptimized
+          />
+        </span>
+      ) : (
+        <span className="site-content-image-empty">No image selected</span>
+      )}
       <ContentField
         label={`${label} URL`}
         value={url ?? ""}

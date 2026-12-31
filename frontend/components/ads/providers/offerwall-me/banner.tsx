@@ -32,7 +32,6 @@ export function OfferwallMeBannerPlacement() {
       script.src = BANNER_SCRIPT_URL;
       script.dataset.placement = placementId;
       script.dataset.size = `${width}x${height}`;
-      script.dataset.frameOrigin = window.location.origin;
       script.addEventListener(
         "error",
         () => console.error("Offerwall.me banner script failed to load."),

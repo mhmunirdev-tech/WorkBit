@@ -24,6 +24,14 @@ type TheoremReachSurvey = {
   entry_url: string;
 };
 
+type TimeWallSurvey = {
+  id: string;
+  title: string;
+  estimated_time_minutes: number;
+  estimated_user_reward_usd: string;
+  entry_url: string;
+};
+
 type MoonetixOffer = {
   id: string;
   title: string;
@@ -102,7 +110,7 @@ type MixedOffer = {
 type Loaded<T> =
   | { kind: "loaded"; data: T }
   | { kind: "unavailable" }
-  | { kind: "failed" };
+  | { kind: "failed"; status: number };
 
 type OfferwallGroups = {
   surveys: MixedOffer[];
@@ -152,7 +160,10 @@ async function loadSource<T>(path: string): Promise<Loaded<T>> {
     if (reason instanceof ApiError && reason.status === 404) {
       return { kind: "unavailable" };
     }
-    return { kind: "failed" };
+    return {
+      kind: "failed",
+      status: reason instanceof ApiError ? reason.status : 0,
+    };
   }
 }
 
@@ -212,6 +223,7 @@ export function MixedOfferCatalog({
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasLoadError, setHasLoadError] = useState(false);
+  const [failedProviders, setFailedProviders] = useState<string[]>([]);
   const [accessBlocked, setAccessBlocked] = useState(false);
   const [wallet, setWallet] = useState<WalletSnapshot | null>(null);
   const [walletUnavailable, setWalletUnavailable] = useState(false);
@@ -223,6 +235,7 @@ export function MixedOfferCatalog({
   const loadCatalogs = useCallback(async () => {
     setLoading(true);
     setHasLoadError(false);
+    setFailedProviders([]);
     setAccessBlocked(false);
     setActiveWall(null);
     try {
@@ -250,6 +263,11 @@ export function MixedOfferCatalog({
     const publicProviders = await loadSource<PublicOfferProvider[]>("/offers/providers/public");
     if (publicProviders.kind !== "loaded") {
       setHasLoadError(true);
+      if (publicProviders.kind === "failed") {
+        setFailedProviders([
+          publicProviders.status ? `Provider list: ${publicProviders.status}` : "Provider list: network error",
+        ]);
+      }
       setLoading(false);
       return;
     }
@@ -262,6 +280,7 @@ export function MixedOfferCatalog({
 
     const [
       theoremReach,
+      timeWall,
       moonetix,
       offerwallMe,
       offerwallGG,
@@ -273,6 +292,10 @@ export function MixedOfferCatalog({
       loadEnabledSource<{ surveys: TheoremReachSurvey[] }>(
         isProviderEnabled("theoremreach") && theoremReachSurveysEnabled,
         "/offers/providers/theoremreach/surveys",
+      ),
+      loadEnabledSource<{ surveys: TimeWallSurvey[] }>(
+        isProviderEnabled("timewall"),
+        "/offers/providers/timewall/surveys",
       ),
       loadEnabledSource<{ offers: MoonetixOffer[] }>(
         isProviderEnabled("moonetix"),
@@ -303,22 +326,39 @@ export function MixedOfferCatalog({
 
     const nextGroups: OfferwallGroups = {
       ...emptyGroups,
-      surveys: theoremReach.kind === "loaded"
-        ? theoremReach.data.surveys.map((survey) => ({
-          id: `survey-${survey.id}`,
-          title: survey.title,
-          description: "Complete an eligible survey and answer the questions honestly.",
-          category: "Survey",
-          imageUrl: null,
-          tags: [
-            ...(survey.estimated_time_minutes ? [`${survey.estimated_time_minutes} min`] : []),
-            ...(survey.rank > 0 ? [`Rank ${survey.rank}`] : []),
-          ],
-          rewardUsd: survey.user_reward_usd,
-          estimatedTimeMinutes: survey.estimated_time_minutes,
-          destination: { kind: "link", url: survey.entry_url },
-        }))
-        : [],
+      surveys: [
+        ...(theoremReach.kind === "loaded"
+          ? theoremReach.data.surveys.map((survey) => ({
+            id: `survey-${survey.id}`,
+            title: survey.title,
+            description: "Complete an eligible survey and answer the questions honestly.",
+            category: "Survey",
+            imageUrl: null,
+            tags: [
+              ...(survey.estimated_time_minutes ? [`${survey.estimated_time_minutes} min`] : []),
+              ...(survey.rank > 0 ? [`Rank ${survey.rank}`] : []),
+            ],
+            rewardUsd: survey.user_reward_usd,
+            estimatedTimeMinutes: survey.estimated_time_minutes,
+            destination: { kind: "link" as const, url: survey.entry_url },
+          }))
+          : []),
+        ...(timeWall.kind === "loaded"
+          ? timeWall.data.surveys.map((survey) => ({
+            id: `timewall-survey-${survey.id}`,
+            title: survey.title,
+            description: "Complete an eligible survey and answer the questions honestly.",
+            category: "Survey",
+            imageUrl: null,
+            tags: [
+              ...(survey.estimated_time_minutes ? [`${survey.estimated_time_minutes} min`] : []),
+            ],
+            rewardUsd: survey.estimated_user_reward_usd,
+            estimatedTimeMinutes: survey.estimated_time_minutes,
+            destination: { kind: "link" as const, url: survey.entry_url },
+          }))
+          : []),
+      ],
       apps: moonetix.kind === "loaded"
         ? moonetix.data.offers.map((offer) => ({
           id: `app-${offer.id}`,
@@ -411,8 +451,9 @@ export function MixedOfferCatalog({
       });
     }
 
+    let theoremReachWall: Loaded<{ wall_url: string }> = { kind: "unavailable" };
     if (theoremReach.kind === "unavailable" && isProviderEnabled("theoremreach")) {
-      const theoremReachWall = await loadSource<{ wall_url: string }>(
+      theoremReachWall = await loadSource<{ wall_url: string }>(
         "/offers/providers/theoremreach/wall-url",
       );
       if (theoremReachWall.kind === "loaded") {
@@ -430,19 +471,28 @@ export function MixedOfferCatalog({
           },
         });
       }
-      if (theoremReachWall.kind === "failed") setHasLoadError(true);
     }
 
-    const failedSources = [
-      theoremReach,
-      moonetix,
-      offerwallMe,
-      offerwallGG,
-      cpxWall,
-      bitcoTasks,
-      offerwallAd,
-    ].filter((source) => source.kind === "failed").length;
-    if (failedSources > 0) setHasLoadError(true);
+    const sources: Array<[string, Loaded<unknown>]> = [
+      ["TheoremReach", theoremReach],
+      ["TimeWall", timeWall],
+      ["Moonetix", moonetix],
+      ["Offerwall.me", offerwallMe],
+      ["Offerwall.GG", offerwallGG],
+      ["CPX Research", cpxWall],
+      ["BitcoTasks", bitcoTasks],
+      ["Offerwall.AD", offerwallAd],
+      ["TheoremReach wall", theoremReachWall],
+    ];
+    const failures = sources
+      .filter(([, source]) => source.kind === "failed")
+      .map(([name, source]) =>
+        `${name}: ${source.kind === "failed" && source.status ? source.status : "network error"}`,
+      );
+    if (failures.length > 0) {
+      setHasLoadError(true);
+      setFailedProviders(failures);
+    }
     nextGroups.hostedWalls = hostedWalls;
     setGroups(nextGroups);
     setWallet(walletResult.kind === "loaded" ? walletResult.data : null);
@@ -612,7 +662,8 @@ export function MixedOfferCatalog({
       {hasLoadError && (
         <Alert className="offerwall-gg-error" variant="destructive">
           <AlertDescription>
-            Some offers could not be loaded. Please retry.
+            Some offers could not be loaded
+            {failedProviders.length > 0 ? ` (${failedProviders.join(", ")})` : ""}. Please retry.
             <Button className="offerwall-gg-retry" onClick={() => void loadCatalogs()} type="button" variant="outline">
               Retry
             </Button>
@@ -671,8 +722,8 @@ export function MixedOfferCatalog({
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     src={offer.imageUrl}
-                    width={300}
-                    height={200}
+                    fill
+                    sizes="(max-width: 700px) 100vw, 300px"
                     unoptimized
                   />
                 ) : (

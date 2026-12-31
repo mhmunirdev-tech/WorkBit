@@ -10,11 +10,10 @@ export function AuthShowcase() {
         <Image
           src="/images/auth-background.png"
           alt="A WorkBit member working at a laptop, with secure account and community symbols"
-          width={1536}
-          height={1024}
+          fill
+          sizes="(max-width: 700px) 100vw, 50vw"
           priority
           unoptimized
-          sizes="(max-width: 700px) 100vw, 50vw"
         />
       </div>
       <div className="auth-showcase-copy">

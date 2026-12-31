@@ -529,7 +529,14 @@ export function LandingPage() {
         <span aria-hidden="true" className="pointer-events-none absolute right-0 top-[44%] hidden h-[72px] w-[92px] bg-[radial-gradient(circle,#f8cdbb_3.5px,transparent_4px)] bg-[length:22px_22px] opacity-60 md:block" />
         {siteContent.brand.hero_image_url ? (
           <div className="relative z-0 flex h-[420px] w-full items-center justify-center md:h-[490px] max-[620px]:h-[390px]">
-            <Image className="h-full w-full object-contain" src={siteContent.brand.hero_image_url} alt={siteContent.brand.hero_image_alt} width={760} height={640} unoptimized />
+            <Image
+              className="h-full w-full object-contain"
+              src={siteContent.brand.hero_image_url}
+              alt={siteContent.brand.hero_image_alt}
+              fill
+              sizes="(max-width: 700px) 100vw, 50vw"
+              unoptimized
+            />
           </div>
         ) : <div
           className="relative z-0 h-[420px] w-full motion-safe:animate-fade-up motion-reduce:animate-none md:h-[490px] max-[700px]:mt-3 max-[620px]:h-[390px]"

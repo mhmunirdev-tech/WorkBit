@@ -88,7 +88,56 @@ function ProductArtwork({ product }: { product: Product | CartItem }) {
   if (!images.length && !videoUrl) {
     return <div className="marketplace-product-art" aria-hidden="true"><ShoppingBag size={30} /></div>;
   }
-  return <div className="marketplace-product-media">{images.length > 0 ? <Image className="marketplace-product-image" src={images[0]} alt="" width={600} height={400} unoptimized /> : <video className="marketplace-product-video" src={videoUrl || undefined} muted playsInline controls preload="metadata" />}{images.length > 1 && <div className="marketplace-product-thumbnails">{images.slice(1).map((image) => <Image key={image} src={image} alt="" width={150} height={64} unoptimized />)}</div>}{videoUrl && images.length > 0 && <video className="marketplace-product-video" src={videoUrl} muted playsInline controls preload="metadata" />}</div>;
+  return (
+    <div className="marketplace-product-media">
+      {images.length > 0 ? (
+        <div className="marketplace-product-image-frame">
+          <Image
+            className="marketplace-product-image"
+            src={images[0]}
+            alt=""
+            fill
+            sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            unoptimized
+          />
+        </div>
+      ) : (
+        <video
+          className="marketplace-product-video"
+          src={videoUrl || undefined}
+          muted
+          playsInline
+          controls
+          preload="metadata"
+        />
+      )}
+      {images.length > 1 && (
+        <div className="marketplace-product-thumbnails">
+          {images.slice(1).map((image) => (
+            <div className="marketplace-product-thumbnail-frame" key={image}>
+              <Image
+                src={image}
+                alt=""
+                fill
+                sizes="(max-width: 700px) 50vw, 16vw"
+                unoptimized
+              />
+            </div>
+          ))}
+        </div>
+      )}
+      {videoUrl && images.length > 0 && (
+        <video
+          className="marketplace-product-video"
+          src={videoUrl}
+          muted
+          playsInline
+          controls
+          preload="metadata"
+        />
+      )}
+    </div>
+  );
 }
 
 function MarketplaceContent() {
