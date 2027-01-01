@@ -8,6 +8,8 @@ from app.security.tokens import read_session
 def optional_current_user(session: str | None = Cookie(default=None, alias=settings.session_cookie_name), db: Session = Depends(get_db)) -> User | None:
     user_id = read_session(session) if session else None
     user = db.get(User, user_id) if user_id else None
+    if user and not user.email_verified:
+        return None
     if user and user.status in {"SUSPENDED", "BANNED", "PENDING_REVIEW"}:
         raise HTTPException(403, "This account is unavailable.")
     return user
@@ -16,6 +18,8 @@ def current_user(session: str | None = Cookie(default=None, alias=settings.sessi
     user_id = read_session(session) if session else None
     user = db.get(User, user_id) if user_id else None
     if not user: raise HTTPException(401)
+    if not user.email_verified:
+        raise HTTPException(403, "Verify your email address before using this account.")
     if user.status in {"SUSPENDED", "BANNED", "PENDING_REVIEW"}:
         raise HTTPException(403, "This account is unavailable.")
     return user
@@ -30,6 +34,8 @@ def current_admin(session: str | None = Cookie(default=None, alias=settings.admi
     user_id = read_session(session) if session else None
     user = db.get(User, user_id) if user_id else None
     if not user: raise HTTPException(401)
+    if not user.email_verified:
+        raise HTTPException(403, "Verify your email address before using this account.")
     if user.status in {"SUSPENDED", "BANNED", "PENDING_REVIEW"}:
         raise HTTPException(403, "This account is unavailable.")
     if not {"ADMIN", "SUPER_ADMIN"}.intersection(role.name for role in user.roles):

@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from sqlalchemy import select
 
-from app.models import OfferConversion, RewardDecision, RewardPolicy, User, WalletTransaction
+from app.models import OfferConversion, RewardDecision, RewardPolicy, User, Wallet, WalletTransaction
 from app.services.rewards import reward_decision_service
 from conftest import activate_package
 
@@ -198,6 +198,7 @@ def test_reward_cannot_be_approved_after_account_becomes_unverified(client, monk
         decision_id = decision.id
         user = db.scalar(select(User).where(User.email == "workbit-user@example.com"))
         assert user is not None
+        user_id = user.id
         user.email_verified = False
         user.status = "PENDING_VERIFICATION"
         db.commit()
@@ -213,7 +214,14 @@ def test_reward_cannot_be_approved_after_account_becomes_unverified(client, monk
     approval = client.post(f"/api/v1/admin/rewards/{decision_id}/approve")
 
     assert approval.status_code == 409
-    assert Decimal(client.get("/api/v1/wallet").json()["available_balance"]) == Decimal("0")
+    assert client.get("/api/v1/wallet").status_code == 403
+    db = SessionLocal()
+    try:
+        wallet = db.scalar(select(Wallet).where(Wallet.user_id == user_id))
+        assert wallet is not None
+        assert wallet.available_balance == Decimal("0")
+    finally:
+        db.close()
 
 
 def test_wallet_and_reward_endpoints_require_auth(client):

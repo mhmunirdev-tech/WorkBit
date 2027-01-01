@@ -5,11 +5,11 @@ from sqlalchemy.orm import Session
 from app.api.deps import current_admin, current_user, optional_current_user
 from app.core.config import settings
 from app.database.session import get_db
-from app.models import User
-from app.schemas.auth import EmailRequest, LoginRequest, RegisterRequest, ResetPasswordRequest, UserResponse, VerifyEmailRequest
+from app.models import PendingRegistration, User
+from app.schemas.auth import EmailRequest, LoginRequest, RegisterRequest, RegistrationPendingResponse, ResetPasswordRequest, UserResponse, VerifyEmailRequest
 from app.security.tokens import create_session
 from app.services.analytics import record_login_failure
-from app.services.auth import authenticate, consume_token, issue_token, issue_verification_code, register, user_response, verify_email_code
+from app.services.auth import authenticate, consume_token, issue_pending_registration_code, issue_token, issue_verification_code, purge_expired_pending_registrations, register, user_response, verify_email_code
 from app.services.email import EmailDeliveryError, email_service
 from app.services.fraud import fraud_service
 from app.services.rate_limit import enforce_cooldown
@@ -20,6 +20,20 @@ OTP_RESEND_COOLDOWN_SECONDS = 60
 def send_verification_code(db: Session, user: User) -> None:
     try:
         email_service.send_verification(user.email, issue_verification_code(db, user))
+    except EmailDeliveryError as error:
+        db.rollback()
+        raise HTTPException(
+            503,
+            "Verification email could not be delivered. Check the email provider configuration and try again.",
+        ) from error
+    db.commit()
+
+def send_pending_registration_code(db: Session, pending: PendingRegistration) -> None:
+    try:
+        email_service.send_verification(
+            pending.email,
+            issue_pending_registration_code(pending),
+        )
     except EmailDeliveryError as error:
         db.rollback()
         raise HTTPException(
@@ -54,17 +68,17 @@ def authenticate_for_login(data: LoginRequest, request: Request, db: Session, lo
             record_failed_signin(db, str(data.email), request, login_type)
         raise
 
-@router.post("/register", response_model=UserResponse, status_code=201)
+@router.post("/register", response_model=RegistrationPendingResponse, status_code=202)
 def create_account(
     data: RegisterRequest,
-    request: Request,
     db: Session = Depends(get_db),
 ):
-    user = register(
-        db,
-        data,
-        request.client.host if request.client else None,
-    ); logging.info("registration user_id=%s", user.id); return user_response(user)
+    pending = register(db, data)
+    logging.info("registration verification requested")
+    return {
+        "email": pending.email,
+        "message": "A verification code was sent. Your account will be created after email verification.",
+    }
 @router.post("/login", response_model=UserResponse)
 def login(data: LoginRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     user = authenticate_for_login(data, request, db, "user")
@@ -97,14 +111,31 @@ def session_status(
 @router.get("/admin/me", response_model=UserResponse)
 def admin_me(user: User = Depends(current_admin)): return user_response(user)
 @router.post("/verify-email")
-def verify_email(data: VerifyEmailRequest, db: Session = Depends(get_db)):
-    verify_email_code(db, str(data.email), data.code)
+def verify_email(
+    data: VerifyEmailRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    verify_email_code(
+        db,
+        str(data.email),
+        data.code,
+        ip_address=request.client.host if request.client else None,
+        password=data.password,
+    )
     return {"success": True, "message": "Email verified."}
 
 @router.post("/request-verification", status_code=202)
 def request_verification(data: EmailRequest, request: Request, db: Session = Depends(get_db)):
     email = str(data.email).lower()
     check_resend_cooldown(request, email)
+    purge_expired_pending_registrations(db)
+    pending = db.scalar(
+        select(PendingRegistration).where(PendingRegistration.email == email)
+    )
+    if pending:
+        send_pending_registration_code(db, pending)
+        return {"success": True, "message": "If the account needs verification, a code has been sent."}
     user = db.scalar(select(User).where(User.email == email))
     if user and not user.email_verified:
         send_verification_code(db, user)

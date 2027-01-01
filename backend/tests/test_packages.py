@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
-from conftest import activate_package, configure_payout_rate
+from conftest import activate_package, configure_payout_rate, verify_registration
 
 
 def login(client, email="workbit-user@example.com"):
@@ -22,7 +22,8 @@ def register_referred_user(client, email):
             "terms_accepted": True,
         },
     )
-    assert response.status_code == 201
+    assert response.status_code == 202
+    assert verify_registration(client, email, password="WorkBitDev123!").status_code == 200
 
     from sqlalchemy import select
 
@@ -33,9 +34,8 @@ def register_referred_user(client, email):
     try:
         user = db.scalar(select(User).where(User.email == email))
         assert user is not None
-        user.status = "ACTIVE"
-        user.email_verified = True
-        db.commit()
+        assert user.status == "ACTIVE"
+        assert user.email_verified is True
     finally:
         db.close()
 

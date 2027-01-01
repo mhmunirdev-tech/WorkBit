@@ -12,13 +12,19 @@ from app.services import auth as auth_service
 from app.services.seed import seed
 
 security_codes = []
+verification_codes = []
 
 engine = create_engine("sqlite:///./test-workbit.db", connect_args={"check_same_thread": False})
 TestingSession = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
 @pytest.fixture(autouse=True)
 def database(monkeypatch):
-    monkeypatch.setattr(auth_service.email_service, "send_verification", lambda recipient, token: None)
+    verification_codes.clear()
+    monkeypatch.setattr(
+        auth_service.email_service,
+        "send_verification",
+        lambda recipient, code: verification_codes.append((recipient, code)),
+    )
     monkeypatch.setattr(auth_service.email_service, "send_password_reset", lambda recipient, token: None)
     security_codes.clear()
     monkeypatch.setattr(
@@ -42,6 +48,23 @@ def database(monkeypatch):
 def client():
     with TestClient(app) as client:
         yield client
+
+
+def verify_registration(client, email, password="StrongPassword123"):
+    code = next(
+        code
+        for recipient, code in reversed(verification_codes)
+        if recipient.lower() == email.lower()
+    )
+    return client.post(
+        "/api/v1/auth/verify-email",
+        json={
+            "email": email,
+            "code": code,
+            "password": password,
+            "confirm_password": password,
+        },
+    )
 
 
 def activate_package(client, payment_reference="PYTESTPAY001"):

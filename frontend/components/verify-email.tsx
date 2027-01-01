@@ -10,10 +10,19 @@ import { Card } from "./ui/card";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { AuthShowcase } from "./auth-showcase";
+import { PasswordInput } from "./ui/password-input";
 
-export function VerifyEmail({ email: initialEmail }: { email: string }) {
+export function VerifyEmail({
+  email: initialEmail,
+  isNewRegistration,
+}: {
+  email: string;
+  isNewRegistration: boolean;
+}) {
   const [email, setEmail] = useState(initialEmail);
   const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [state, setState] = useState<"pending" | "success">("pending");
   const [message, setMessage] = useState("");
@@ -25,8 +34,16 @@ export function VerifyEmail({ email: initialEmail }: { email: string }) {
       const invalidField = form.querySelector(":invalid");
       const message = invalidField instanceof HTMLInputElement && invalidField.type === "email"
         ? "Enter a valid email address."
-        : "Enter the six-digit verification code.";
+        : invalidField instanceof HTMLInputElement && invalidField.name === "password"
+          ? "Choose a strong password with at least eight characters."
+          : invalidField instanceof HTMLInputElement && invalidField.name === "confirm_password"
+            ? "Confirm your password."
+            : "Enter the six-digit verification code.";
       setMessage(message);
+      return;
+    }
+    if (isNewRegistration && password !== confirmPassword) {
+      setMessage("Your passwords do not match.");
       return;
     }
     setBusy(true);
@@ -34,7 +51,13 @@ export function VerifyEmail({ email: initialEmail }: { email: string }) {
     try {
       const result = await api<{ message: string }>("/auth/verify-email", {
         method: "POST",
-        body: JSON.stringify({ email, code }),
+        body: JSON.stringify({
+          email,
+          code,
+          ...(isNewRegistration
+            ? { password, confirm_password: confirmPassword }
+            : {}),
+        }),
       });
       setState("success");
       setMessage(result.message);
@@ -115,6 +138,34 @@ export function VerifyEmail({ email: initialEmail }: { email: string }) {
                 className="verification-code-input"
               />
             </Label>
+            {isNewRegistration && (
+              <>
+                <Label>
+                  Choose a password
+                  <PasswordInput
+                    name="password"
+                    autoComplete="new-password"
+                    required
+                    minLength={8}
+                    maxLength={128}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                  />
+                </Label>
+                <Label>
+                  Confirm password
+                  <PasswordInput
+                    name="confirm_password"
+                    autoComplete="new-password"
+                    required
+                    minLength={8}
+                    maxLength={128}
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                  />
+                </Label>
+              </>
+            )}
             <Button className="primary" disabled={busy || code.length !== 6}>
               {busy ? "Please wait…" : "Verify email"}
             </Button>

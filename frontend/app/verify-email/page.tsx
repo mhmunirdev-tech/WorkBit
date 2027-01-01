@@ -9,8 +9,16 @@ export const metadata: Metadata = {
 export default async function VerifyEmailPage({
   searchParams,
 }: {
-  searchParams: Promise<{ email?: string | string[] }>;
+  searchParams: Promise<{
+    email?: string | string[];
+    registration?: string | string[];
+  }>;
 }) {
-  const { email } = await searchParams;
-  return <VerifyEmail email={typeof email === "string" ? email : ""} />;
+  const { email, registration } = await searchParams;
+  return (
+    <VerifyEmail
+      email={typeof email === "string" ? email : ""}
+      isNewRegistration={registration === "1"}
+    />
+  );
 }

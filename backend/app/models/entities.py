@@ -48,6 +48,26 @@ class User(Base):
     wallet: Mapped[Wallet] = relationship(back_populates="user", uselist=False, cascade="all, delete-orphan")
     roles: Mapped[list[Role]] = relationship(secondary=user_roles, back_populates="users")
 
+
+class PendingRegistration(Base):
+    __tablename__ = "pending_registrations"
+    __table_args__ = (
+        Index("ix_pending_registrations_expires_at", "expires_at"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uuid)
+    email: Mapped[str] = mapped_column(String(320), unique=True)
+    full_name: Mapped[str] = mapped_column(String(120))
+    country: Mapped[str] = mapped_column(String(2))
+    phone_number: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    referral_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    terms_accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    terms_version: Mapped[str] = mapped_column(String(32))
+    code_hash: Mapped[str] = mapped_column(String(64))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    attempt_count: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class Profile(Base):
     __tablename__ = "profiles"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uuid)

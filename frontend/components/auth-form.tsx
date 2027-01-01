@@ -62,10 +62,6 @@ export function AuthForm({
       return;
     }
     const data = new FormData(form);
-    if (mode === "register" && data.get("password") !== data.get("confirmPassword")) {
-      setMessage("Your passwords do not match.");
-      return;
-    }
     setBusy(true);
     setMessage("");
 
@@ -117,8 +113,6 @@ export function AuthForm({
         body: JSON.stringify({
           full_name: data.get("fullName"),
           email,
-          password: data.get("password"),
-          confirm_password: data.get("confirmPassword"),
           country: selectedCountry,
           phone_number: localPhone ? `+${countryData.phone[0]}${localPhone}` : null,
           referral_code: referralCode || null,
@@ -127,11 +121,11 @@ export function AuthForm({
       });
       showToast({
         title: "Verification code sent",
-        description: "Your account is ready. Check your email for the verification code.",
+        description: "Check your email and enter the code to create your account.",
         variant: "success",
         kind: "otp-sent",
       });
-      router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+      router.push(`/verify-email?email=${encodeURIComponent(email)}&registration=1`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "The request could not be completed.";
       setMessage(message);
@@ -239,31 +233,22 @@ export function AuthForm({
               </span>
             </Label>
           )}
-          {mode !== "forgot" && (
+          {mode === "login" && (
             <Label className="auth-field">
               <span className="auth-field-label">Password</span>
               <span className="auth-input-shell">
                 <LockKeyhole aria-hidden="true" />
-                <PasswordInput name="password" aria-label="Password" autoComplete={mode === "register" ? "new-password" : "current-password"} required minLength={8} placeholder="Password" />
+                <PasswordInput name="password" aria-label="Password" autoComplete="current-password" required minLength={8} placeholder="Password" />
               </span>
             </Label>
           )}
           {mode === "register" && (
-            <>
-              <Label className="auth-field">
-                <span className="auth-field-label">Confirm password</span>
-                <span className="auth-input-shell">
-                  <LockKeyhole aria-hidden="true" />
-                  <PasswordInput name="confirmPassword" aria-label="Confirm password" autoComplete="new-password" required minLength={8} placeholder="Confirm password" />
-                </span>
-              </Label>
-              <Label className="check policy-acceptance">
-                <Checkbox name="terms" required />
-                <span>
-                  I accept the <Link href="/terms">Terms of Service</Link> and <Link href="/privacy">Privacy Policy</Link>.
-                </span>
-              </Label>
-            </>
+            <Label className="check policy-acceptance">
+              <Checkbox name="terms" required />
+              <span>
+                I accept the <Link href="/terms">Terms of Service</Link> and <Link href="/privacy">Privacy Policy</Link>.
+              </span>
+            </Label>
           )}
           <Button className="primary" disabled={busy}>
             {busy

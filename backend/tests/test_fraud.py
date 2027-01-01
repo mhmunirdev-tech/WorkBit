@@ -3,11 +3,11 @@ from sqlalchemy import select
 from app.core.config import settings
 from app.models import AdminLog, FraudEvent, User
 from app.security.tokens import create_session
-from conftest import TestingSession, security_codes
+from conftest import TestingSession, security_codes, verify_registration
 
 
 def _register(client, email):
-    return client.post(
+    response = client.post(
         "/api/v1/auth/register",
         json={
             "full_name": "Fraud Test",
@@ -18,6 +18,9 @@ def _register(client, email):
             "terms_accepted": True,
         },
     )
+    if response.status_code == 202:
+        assert verify_registration(client, email, password="FraudTest123!").status_code == 200
+    return response
 
 
 def _admin(client):
@@ -31,7 +34,7 @@ def _admin(client):
 def test_shared_ip_is_recorded_as_signal_without_restricting_accounts(client):
     for suffix in range(3):
         response = _register(client, f"fraud-shared-{suffix}@example.com")
-        assert response.status_code == 201
+        assert response.status_code == 202
 
     db = TestingSession()
     try:
@@ -43,7 +46,7 @@ def test_shared_ip_is_recorded_as_signal_without_restricting_accounts(client):
         assert [event.risk_level for event in events] == ["LOW", "LOW", "MEDIUM"]
         assert all(event.status == "OPEN" for event in events)
         assert all(
-            db.get(User, event.user_id).status == "PENDING_VERIFICATION"
+            db.get(User, event.user_id).email_verified
             for event in events
         )
         assert events[-1].ip_hash
@@ -99,7 +102,7 @@ def test_fraud_review_and_account_restore_are_authorized_and_audited(client):
 
     _admin(client)
     response = _register(client, "fraud-review@example.com")
-    assert response.status_code == 201
+    assert response.status_code == 202
     event_id = client.get(
         "/api/v1/admin/fraud/events?risk_level=LOW"
     ).json()[0]["id"]
@@ -111,7 +114,13 @@ def test_fraud_review_and_account_restore_are_authorized_and_audited(client):
     assert review.status_code == 200
     assert review.json()["status"] == "UNDER_REVIEW"
 
-    user_id = response.json()["id"]
+    db = TestingSession()
+    try:
+        user_id = db.scalar(
+            select(User.id).where(User.email == "fraud-review@example.com")
+        )
+    finally:
+        db.close()
     assert client.post(
         "/api/v1/auth/login",
         json={"email": "fraud-review@example.com", "password": "FraudTest123!"},
@@ -127,15 +136,13 @@ def test_fraud_review_and_account_restore_are_authorized_and_audited(client):
         f"/api/v1/admin/fraud/users/{user_id}/status",
         json={"status": "ACTIVE", "reason": "Review completed; account restored."},
     )
-    assert restored.status_code == 409
+    assert restored.status_code == 200
 
-    db = TestingSession()
-    try:
-        user = db.get(User, user_id)
-        user.email_verified = True
-        db.commit()
-    finally:
-        db.close()
+    suspended_again = client.post(
+        f"/api/v1/admin/fraud/users/{user_id}/status",
+        json={"status": "SUSPENDED", "reason": "Verify appeal handling."},
+    )
+    assert suspended_again.status_code == 200
 
     requested = client.post(
         "/api/v1/fraud/appeals/request-code",
